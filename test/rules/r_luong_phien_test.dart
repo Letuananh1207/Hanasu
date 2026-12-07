@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hanasu/core/speech/speech.dart';
@@ -5,6 +7,7 @@ import 'package:hanasu/core/widgets/mic_button.dart';
 import 'package:hanasu/core/utils/clock.dart';
 import 'package:hanasu/features/cards/data/card_repository.dart';
 import 'package:hanasu/features/cards/data/models/card.dart';
+import 'package:hanasu/features/practice/data/kanji_radicals.dart';
 import 'package:hanasu/features/practice/logic/practice_notifier.dart';
 import 'package:hanasu/features/practice/logic/practice_view_state.dart';
 import 'package:hanasu/features/practice/ui/practice_screen.dart';
@@ -31,6 +34,9 @@ class Harness {
         speechRecognizerProvider.overrideWithValue(speech),
         targetMatcherProvider.overrideWithValue(FakeMatcher()),
         modelVoiceProvider.overrideWithValue(voice),
+        kanjiRadicalsProvider.overrideWithValue(
+          const AsyncData(MapKanjiRadicals({'諦': '言'})),
+        ),
       ],
     );
     await tester.pump();
@@ -143,7 +149,7 @@ void main() {
     expect(h.view!.phase, PracticePhase.passed);
     expect((await h.stored(1)).tier, CardTier.tier1);
     await h.advance();
-    expect(h.view, isNull);
+    expect(h.view!.sessionDone, isTrue);
   });
 
   testWidgets('R-PHIEN-5: trượt lần 3 → rời phiên (FailDoneLast)', (tester) async {
@@ -159,7 +165,7 @@ void main() {
       expect(h.view!.phase, i < 3 ? PracticePhase.failDone : PracticePhase.failDoneLast);
       await h.advance();
     }
-    expect(h.view, isNull);
+    expect(h.view!.sessionDone, isTrue);
   });
 
   testWidgets('R-CHAM-9, R-NHAC-4: "Tôi đã nói đúng" ở lần thử đầu → đạt nhờ gợi ý, rời phiên', (tester) async {
@@ -173,7 +179,7 @@ void main() {
     final c = await h.stored(1);
     expect((c.tier, c.intervalStep, c.tier3PassDays, c.dueDate), (CardTier.tier3, 2, 1, day(1)));
     await h.advance();
-    expect(h.view, isNull);
+    expect(h.view!.sessionDone, isTrue);
   });
 
   testWidgets('R-CHAM-9: "Tôi đã nói đúng" ở lần làm lại → chỉ rời phiên, trượt lần đầu giữ nguyên', (tester) async {
@@ -193,7 +199,7 @@ void main() {
     await tester.pump();
     expect((await h.stored(1)).tier, CardTier.tier1);
     await h.advance();
-    expect(h.view, isNull);
+    expect(h.view!.sessionDone, isTrue);
   });
 
   testWidgets('Màn Luyện: thao tác mic thật gọi notifier', (tester) async {
@@ -207,7 +213,101 @@ void main() {
     await tester.pump();
     expect(h.view!.phase, PracticePhase.passed);
     await h.advance();
-    // Hết thẻ: chỉ còn header (hết phiên chưa có thiết kế).
+    expect(find.text('Xong hôm nay'), findsOneWidget);
     expect(find.byType(MicButton), findsNothing);
+  });
+
+  testWidgets('R-CHAM-6: mở gợi ý lần lượt 3 mức, thẻ luôn đủ 3 hàng, mở hết thì nút tắt', (tester) async {
+    final h = Harness(tester, [card()]);
+    await h.start();
+    expect(h.view!.hints, isNull);
+    expect(find.text('Gợi ý'), findsOneWidget);
+
+    await tester.tap(find.text('Gợi ý'));
+    await tester.pump();
+    expect(h.view!.hintsOpened, 1);
+    expect(find.text('あ…'), findsOneWidget);
+    expect(find.text('Âm đầu'), findsOneWidget);
+    expect(find.text('Bộ kanji'), findsOneWidget);
+    expect(find.text('Số mora'), findsOneWidget);
+    expect(find.bySemanticsLabel('Chưa mở'), findsNWidgets(2));
+    expect(find.text('言'), findsNothing);
+
+    await tester.tap(find.text('Gợi ý tiếp'));
+    await tester.pump();
+    expect(find.text('言'), findsOneWidget);
+    expect(find.bySemanticsLabel('Chưa mở'), findsOneWidget);
+
+    await tester.tap(find.text('Gợi ý tiếp'));
+    await tester.pump();
+    expect(find.text('5 mora'), findsOneWidget);
+    expect(find.bySemanticsLabel('Chưa mở'), findsNothing);
+    expect(find.text('Hết gợi ý'), findsOneWidget);
+    expect(find.text('Lần nói này là lần cuối'), findsOneWidget);
+    await tester.tap(find.text('Hết gợi ý'));
+    await tester.pump();
+    expect(h.view!.hintsOpened, 3);
+  });
+
+  testWidgets('R-CHAM-6: không mở gợi ý khi đang nghe; tầng 2 mở gợi ý thì giờ vẫn chạy', (tester) async {
+    final h = Harness(tester, [card(tier: CardTier.tier2)]);
+    await h.start();
+    h.n.openHint();
+    await tester.pump(const Duration(seconds: 1));
+    expect(h.view!.hintsOpened, 1);
+    expect(h.view!.timeRemaining, lessThan(1));
+    await h.n.holdStart();
+    h.n.openHint();
+    await tester.pump();
+    expect(h.view!.hintsOpened, 1);
+  });
+
+  testWidgets('Thả mic → "Đang nhận dạng…", mic và Gợi ý tắt, có kết quả thì chấm', (tester) async {
+    final h = Harness(tester, [card(), card(id: 2, target: '気を配る')]);
+    await h.start();
+    h.speech
+      ..gate = Completer<void>()
+      ..say.add('諦めました');
+    await h.n.holdStart();
+    final end = h.n.holdEnd();
+    await tester.pump();
+    expect(h.view!.phase, PracticePhase.recognizing);
+    expect(find.text('Đang nhận dạng…'), findsOneWidget);
+    expect(tester.widget<MicButton>(find.byType(MicButton)).enabled, isFalse);
+    h.speech.gate!.complete();
+    await end;
+    await tester.pump();
+    expect(h.view!.phase, PracticePhase.passed);
+  });
+
+  testWidgets('R-PHIEN-2: thẻ cuối → "Xong từ cuối cùng…", rồi hết phiên, không tự về', (tester) async {
+    final h = Harness(tester, [card()]);
+    await h.start();
+    await h.say('諦めました');
+    expect(h.view!.lastCard, isTrue);
+    expect(h.view!.progress, 1);
+    expect(find.text('Xong từ cuối cùng…'), findsOneWidget);
+    expect(tester.widget<MicButton>(find.byType(MicButton)).enabled, isFalse);
+    expect(find.text('Gợi ý'), findsNothing);
+    await h.advance();
+    expect(h.view!.sessionDone, isTrue);
+    expect(find.text('Xong hôm nay'), findsOneWidget);
+    expect(find.text('Hẹn gặp lại ngày mai.'), findsOneWidget);
+    expect(find.text('Về Trang chủ'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 10));
+    expect(find.text('Xong hôm nay'), findsOneWidget);
+  });
+
+  testWidgets('R-PHIEN-2: thẻ trượt còn quay lại thì chưa phải thẻ cuối', (tester) async {
+    final h = Harness(tester, [card()]);
+    await h.start();
+    h.n
+      ..openHint()
+      ..openHint()
+      ..openHint();
+    await h.say('はい');
+    await h.say('諦める');
+    expect(h.view!.phase, PracticePhase.failDone);
+    expect(h.view!.lastCard, isFalse);
   });
 }

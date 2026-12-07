@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:hanasu/core/speech/speech.dart';
 import 'package:hanasu/core/utils/clock.dart';
 
@@ -17,12 +19,16 @@ final class FakeRecognizer implements SpeechRecognizer {
   bool listening = false;
   int cancels = 0;
 
+  /// Đặt vào để giữ kết quả nhận dạng lại (trạng thái "Đang nhận dạng…") đến khi hoàn thành.
+  Completer<void>? gate;
+
   @override
   Future<void> start() async => listening = true;
 
   @override
   Future<String> stop() async {
     listening = false;
+    await gate?.future;
     return say.removeAt(0);
   }
 

@@ -34,7 +34,43 @@ enum AppIconKind {
   speaker(
     '<path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
     1.8,
-  );
+  ),
+
+  /// Thẻ (hai thẻ chồng) — Kết nối Anki, nét 1.8.
+  cards(
+    '<rect x="4" y="7" width="13" height="13" rx="2.5"/><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"/>',
+    1.8,
+  ),
+
+  /// Khoá (quyền AnkiDroid), nét 1.8.
+  lock(
+    '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+    1.8,
+  ),
+
+  /// Điện thoại (iOS chưa hỗ trợ), nét 1.8.
+  phone('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>', 1.8),
+
+  /// Cảnh báo (vòng tròn + chấm than), nét 1.8.
+  warning('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.2"/>', 1.8),
+
+  /// Cảnh báo, nét 2 (dòng lỗi dưới ô chọn trường).
+  warningBold('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.2"/>', 2),
+
+  /// Đồng bộ (hai mũi tên vòng), nét 1.8.
+  sync(
+    '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M4 4v4h4M20 20v-4h-4"/>',
+    1.8,
+  ),
+
+  /// Chevron phải, nét 1.8.
+  chevronRight('<path d="M9 6l6 6-6 6"/>', 1.8),
+
+  /// Chevron xuống, nét 1.8.
+  chevronDown('<path d="M6 9l6 6 6-6"/>', 1.8),
+
+  /// Dấu tích trong ô tích tròn / vòng "đã kết nối", nét 2.5.
+  tick('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.5);
 
   const AppIconKind(this.body, this.strokeWidth);
 

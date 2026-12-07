@@ -33,8 +33,10 @@ nội dung gợi ý, log speech-to-text.
 |---|---|---|---|
 | R-VAO-1 | Thẻ Anki được vào app khi interval ≥ 21 ngày [TK] | interval 21 → vào; interval 20 → không vào | ok |
 | R-VAO-2 | Tối đa 5 từ mới mỗi ngày; số còn lại chờ sang hôm sau [TK] | ngày 1 có 8 thẻ đủ điều kiện → 5 thẻ vào ngày 1, 3 thẻ vào ngày 2 | ok |
-| R-VAO-3 | Đồng bộ với Anki tự động, chạy ngầm, không cần người dùng bấm | không có nút "Đồng bộ"; thẻ mature mới tự xuất hiện ở lần mở app sau | sửa |
+| R-VAO-3 | Đồng bộ với Anki tự động, chạy ngầm, không cần người dùng bấm | không có nút "Đồng bộ"; thẻ mature mới tự xuất hiện ở lần mở app sau | ok (logic; cần thử máy với AnkiDroid) |
 | R-VAO-4 | Thẻ là từ hoặc cụm; từ đích là cả cụm | thẻ `気を配る` → từ đích `気を配る`, không phải `配る` | ok |
+| R-VAO-5 | Nội dung thẻ lấy từ các trường Anki theo cách ghép người dùng chọn cho từng note type (từ đích, cách đọc, nghĩa, tình huống); bỏ thẻ HTML; tình huống lấy từ một trường (mỗi dòng một tình huống) hoặc nhiều trường; chỉ đọc thẻ trong các deck người dùng chọn; chưa chọn deck → không đồng bộ | note type `Core` ghép `Expression`→từ đích, `Situations`→tình huống; trường `Situations` = `A<br>B<br>C` → 3 tình huống A, B, C | ok (logic; cần thử máy với AnkiDroid) |
+| R-VAO-6 | Đồng bộ cập nhật nội dung thẻ đã có (từ, cách đọc, nghĩa, tình huống) theo Anki, **giữ nguyên** tiến độ (tầng, `intervalStep`, `tier3PassDays`, ngày đến hạn, ngày vào) | thẻ tầng 2 có 1 tình huống, người dùng thêm 2 tình huống trong Anki → lần mở app sau có 3 tình huống, vẫn tầng 2, ngày đến hạn không đổi | ok (logic; cần thử máy với AnkiDroid) |
 
 ## Đề bài và chấm điểm (R-CHAM) — SPEC §1, §4
 
@@ -45,7 +47,7 @@ nội dung gợi ý, log speech-to-text.
 | R-CHAM-3 | Đạt khi speech-to-text tìm thấy từ đích trước khi hết giờ, so theo **dạng gốc** (phân tích hình thái) và **cách đọc**, không so mặt chữ | đích `諦める`: nói "途中で諦めました" → đạt; nói "あきらめた" → đạt; nói "やめました" → chưa đạt | sửa |
 | R-CHAM-4 | Không chấm ngữ pháp, không chấm phát âm | "途中で諦めるました" (chia sai) vẫn đạt vì có `諦める` | sửa |
 | R-CHAM-5 | Giới hạn thời gian cố định: tầng 1 không có · tầng 2: 3 giây · tầng 3: 8 giây [TK] | tầng 2 nói đúng ở giây 3,5 → trượt; tầng 1 nói đúng ở giây 30 → đạt | ok |
-| R-CHAM-6 | Gợi ý có 3 mức, mở lần lượt: âm đầu → bộ kanji → số mora | `諦める`: mức 1 "あ…" · mức 2 bộ `言` · mức 3 "5 mora" | sửa |
+| R-CHAM-6 | Gợi ý có 3 mức, mở lần lượt: âm đầu → bộ kanji → số mora. **Âm đầu** = mora đầu của cách đọc + "…" (âm ghép `きょ` là một mora). **Bộ kanji** = bộ thủ Khang Hy của chữ kanji đầu tiên trong từ đích (dữ liệu KANJIDIC2); từ không có kanji → "—". **Số mora** = số mora của cách đọc: kana nhỏ `ゃゅょぁぃぅぇぉゎ` (cả katakana) không tính riêng; `っ`, `ん`, `ー` tính một. Thẻ gợi ý luôn hiện đủ 3 hàng, mức chưa mở là vạch xám (thiết kế 2026-12-08.3) | `諦める` (あきらめる): mức 1 "あ…" · mức 2 bộ `言` · mức 3 "5 mora"; `今日` (きょう): "きょ…" · `人` · "2 mora"; `がっこう`: "が…" · "—" · "4 mora" | ok |
 | R-CHAM-7 | Trượt khi đã mở hết 3 gợi ý mà chưa nói được, hoặc hết giờ | tầng 3, hết 8 giây chưa có từ đích → trượt | ok |
 | R-CHAM-8 | Phải nói thành tiếng; không có nút tự đánh giá ("Good"), nút Bỏ qua hay Tiếp. Ngoại lệ duy nhất: nút "Tôi đã nói đúng" ở màn trượt (R-CHAM-9) | màn Luyện lúc chờ nói / đang nghe / đạt chỉ có Đóng, mic, Gợi ý | ok |
 | R-CHAM-9 | Nút chữ nhỏ "Tôi đã nói đúng" **chỉ** hiện trên màn trượt. Bấm → kết quả trượt được **thay hẳn** bằng đạt nhờ gợi ý (R-TANG-3, R-LICH-4): không lùi tầng, không reset `intervalStep` / `tier3PassDays`, không chèn lại trong phiên, gặp lại hôm sau. Không bao giờ giúp lên tầng. Bấm ở **lần làm lại** trong phiên (thẻ đã trượt lần đầu) → chỉ cho thẻ rời phiên, kết quả trượt lần đầu giữ nguyên (R-TANG-5) | tầng 3, `intervalStep` 2, `tier3PassDays` 1, trượt vì STT nghe sai, bấm "Tôi đã nói đúng" ngày 11 → vẫn tầng 3, `intervalStep` 2, `tier3PassDays` 1, không quay lại trong phiên, đến hạn ngày 12 | ok |
@@ -62,6 +64,7 @@ nội dung gợi ý, log speech-to-text.
 | R-TANG-5 | Mỗi thẻ chỉ được tính một lần mỗi phiên; làm lại sau khi trượt không giúp lên tầng | tầng 2 trượt (→ tầng 1), làm lại trong phiên đạt không gợi ý → vẫn tầng 1 | ok |
 | R-TANG-6 | Tốt nghiệp khi đạt tầng 3 không gợi ý ở 3 ngày khác nhau, mỗi lần một tình huống khác | đạt tầng 3 ngày 4 (A), 11 (B), 25 (C) → `graduated` | ok |
 | R-TANG-7 | Sau tốt nghiệp: kiểm tra lại sau 30 ngày, đề tầng 3. Đạt (kể cả nhờ gợi ý) → vẫn `graduated`, khoảng tới lần kiểm tra sau nhân đôi 30 → 60 → 120 → 240 ngày… Trượt → về tầng 2 [TK] | tốt nghiệp ngày 25 → kiểm tra ngày 55; đạt → ngày 115; đạt nhờ gợi ý → ngày 235; trượt ở lần nào → tầng 2 | ok |
+| R-TANG-8 | Thẻ có **ít hơn 3** tình huống không lên tầng 3: ở tầng 2 đạt không gợi ý → giữ tầng 2, lịch ôn vẫn giãn theo dãy (R-LICH-1). Bổ sung đủ tình huống trong Anki (R-VAO-6) → lần đạt sau lên tầng 3 | tầng 2, `intervalStep` 1, 2 tình huống, đạt ngày 1 → vẫn tầng 2, `intervalStep` 2, đến hạn ngày 4; có đủ 3 tình huống, đạt ngày 4 → tầng 3 | ok |
 
 ## Lịch ôn (R-LICH) — SPEC §6
 
@@ -108,10 +111,13 @@ nội dung gợi ý, log speech-to-text.
 | Trượt có reset không | có: `intervalStep` = 0; trượt tầng 3 → tầng 2 và `tier3PassDays` = 0 | R-LICH-2, R-TANG-4 |
 | Đạt nhờ gợi ý | giữ nguyên `intervalStep` và `tier3PassDays` | R-LICH-4 |
 | Mốc đổi ngày | 4:00 sáng giờ máy, giống Anki | R-LICH-5 |
+| Dữ liệu bộ kanji (gợi ý mức 2) | đóng gói bảng bộ thủ Khang Hy rút từ KANJIDIC2 (EDRDG, CC BY-SA 4.0) vào app — `assets/data/kanji_radicals.json`, sinh bằng `tool/gen_kanji_radicals.py` | R-CHAM-6 |
 | "Tôi đã nói đúng" ở lần làm lại trong phiên | chỉ cho thẻ rời phiên; kết quả trượt lần đầu giữ nguyên | R-CHAM-9, R-TANG-5 |
 | STT nghe sai (SPEC §8) | nút chữ nhỏ "Tôi đã nói đúng" chỉ ở màn trượt, tính như đạt nhờ gợi ý; chỉ log văn bản STT, không lưu âm thanh | R-CHAM-8, R-CHAM-9, R-CHAM-10 |
 | "Số từ hôm nay" gồm gì | thẻ đến hạn (kể cả tốt nghiệp đến kiểm tra) + từ mới hôm nay (≤ 5); thẻ chèn lại không cộng; trừ sau lần thử đầu tiên | R-PHIEN-6 |
 | Bấm "Tôi đã nói đúng" | thay hẳn kết quả trượt bằng đạt nhờ gợi ý: không lùi tầng, không reset, không chèn lại, gặp lại hôm sau | R-CHAM-9 |
 | Người học không nhắc lại | app chờ, không tự chuyển, không giới hạn giờ; thoát bằng X | R-NHAC-1 |
 | Câu nhắc lại cần chứa từ đích? | có, cùng bộ so khớp; không khớp lần 1 → phát mẫu lại, lần 2 → chấp nhận; "Tôi đã nói đúng" kết thúc bước này; không ảnh hưởng lịch ôn | R-NHAC-2…5 |
+| Thẻ Anki thiếu tình huống (< 3) | tình huống nhập trong Anki (trường riêng); thiếu thì dừng ở tầng 2 tới khi đủ | R-TANG-8, R-VAO-6 |
+| Chọn thẻ Anki nào, trường nào | người dùng tự chọn deck và ghép trường cho từng note type (app đoán sẵn theo tên trường) | R-VAO-5 |
 | Sau 14 ngày `intervalStep` giữ 14? | không cần quyết: tốt nghiệp xảy ra trước khi vượt 14 ngày (tối đa 1 → 3 → 7 → 14), sau đó theo R-TANG-7 | — |

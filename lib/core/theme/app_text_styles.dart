@@ -60,6 +60,15 @@ abstract final class AppTextStyles {
     color: AppColors.textPrimary,
   );
 
+  /// Giá trị gợi ý tiếng Nhật (âm đầu, bộ kanji) trong thẻ gợi ý. Chưa có token — số đo theo HTML `Hint*` (20/500).
+  static const hintJa = TextStyle(
+    fontFamily: AppFonts.japanese,
+    fontSize: 20,
+    fontWeight: FontWeight.w500,
+    fontVariations: [FontVariation('wght', 500)],
+    color: AppColors.textPrimary,
+  );
+
   static const sentenceJa = TextStyle(
     fontFamily: AppFonts.japanese,
     fontSize: 18,
@@ -128,6 +137,16 @@ abstract final class AppTextStyles {
     fontWeight: FontWeight.w400,
     fontVariations: [FontVariation('wght', 400)],
     color: AppColors.textSecondary,
+  );
+
+  /// Nhãn ô chọn trường (Kết nối Anki).
+  static const label = TextStyle(
+    fontFamily: AppFonts.latin,
+    fontFamilyFallback: AppFonts.fallback,
+    fontSize: 14,
+    fontWeight: FontWeight.w500,
+    fontVariations: [FontVariation('wght', 500)],
+    color: AppColors.textPrimary,
   );
 
   /// Chữ 話 trong logo.

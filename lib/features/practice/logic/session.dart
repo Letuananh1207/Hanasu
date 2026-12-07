@@ -29,7 +29,8 @@ final class Session {
   bool get isFirstAttempt => current != null && !_fails.containsKey(current);
 
   /// Số thẻ chưa thử lần nào — "số từ hôm nay" giảm dần trong phiên (R-PHIEN-6); thẻ chèn lại không tính.
-  int get remainingNew => _queue.toSet().where((id) => !_fails.containsKey(id)).length;
+  int get remainingNew =>
+      _queue.toSet().where((id) => !_fails.containsKey(id)).length;
 
   /// Tiến độ 0–1: phần thẻ đã thử ít nhất một lần.
   double get progress => total == 0 ? 1 : (total - remainingNew) / total;

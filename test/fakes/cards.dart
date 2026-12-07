@@ -11,18 +11,20 @@ const situationC = 'Tình huống C';
 Card card({
   int id = 1,
   String target = '諦める',
+  String reading = 'あきらめる',
   CardTier tier = CardTier.tier1,
   int tier3PassDays = 0,
   int intervalStep = 0,
   DateTime? due,
   DateTime? addedOn,
+  List<String> situations = const [situationA, situationB, situationC],
 }) =>
     Card(
       ankiNoteId: id,
       target: target,
-      reading: 'あきらめる',
+      reading: reading,
       meaningVi: 'từ bỏ, bỏ cuộc',
-      situationsVi: const [situationA, situationB, situationC],
+      situationsVi: situations,
       tier: tier,
       tier3PassDays: tier3PassDays,
       intervalStep: intervalStep,

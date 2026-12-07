@@ -14,4 +14,7 @@ abstract final class AppColors {
   static const success = Color(0xFF0B7A52);
   static const successTint = Color(0xFFDCEFE7);
   static const successText = Color(0xFF0B5D3F);
+
+  /// Lớp phủ dưới khay (textPrimary, độ mờ 40%).
+  static const scrim = Color(0x661A1A1A);
 }

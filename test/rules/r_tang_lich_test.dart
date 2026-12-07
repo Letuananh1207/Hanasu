@@ -22,6 +22,21 @@ void main() {
       expect(c.tier3PassDays, 2);
     });
 
+    test('R-TANG-8: thẻ < 3 tình huống dừng ở tầng 2, lịch ôn vẫn giãn; đủ tình huống → lên tầng 3', () {
+      final few = card(
+        tier: CardTier.tier2,
+        intervalStep: 1,
+        situations: const [situationA, situationB],
+      );
+      final c = applyResult(few, pass, day(1));
+      expect(c.tier, CardTier.tier2);
+      expect(c.intervalStep, 2);
+      expect(c.dueDate, day(4));
+
+      final enough = card(tier: CardTier.tier2, intervalStep: 2);
+      expect(applyResult(enough, pass, day(4)).tier, CardTier.tier3);
+    });
+
     test('R-TANG-3: đạt nhờ gợi ý → giữ tầng, gặp lại hôm sau', () {
       final c = applyResult(card(tier: CardTier.tier2, intervalStep: 1), hint, day(5));
       expect(c.tier, CardTier.tier2);

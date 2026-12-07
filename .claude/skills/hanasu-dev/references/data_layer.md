@@ -1,6 +1,7 @@
 # Tầng dữ liệu (`features/<f>/data/`)
 
-Chưa có code mẫu, chưa chọn gói lưu trữ / mạng. Quy ước đã chốt:
+Lưu trữ: SQLite qua drift (`decisions/0002-luu-the-drift.md`). Code mẫu: `lib/features/cards/data/`
+(`card_repository.dart`, `drift_card_repository.dart`); bảng ở `lib/core/db/app_database.dart`. Quy ước đã chốt:
 
 - Không import gói UI Flutter (`E-UIIMPORT`), không import `logic/`, `ui/` (`E-LAYER`).
 - Mỗi repository có **lớp trừu tượng + một bản thật + provider**, để test ghi đè bằng bản giả:
@@ -12,10 +13,12 @@ abstract interface class CardRepository {
   Future<void> save(Card card);
 }
 
-final cardRepositoryProvider = Provider<CardRepository>(
-  (ref) => throw UnimplementedError('ghi đè trong main hoặc test'),
-);
+// mặc định: bản trong bộ nhớ (test); app thật ghi đè bằng bản drift trong lib/app/bootstrap.dart
+final cardRepositoryProvider =
+    Provider<CardRepository>((ref) => InMemoryCardRepository());
 ```
+
+- Bảng drift khai ở `lib/core/db/app_database.dart` (một DB cho cả app), sửa xong chạy `dart run build_runner build`; không sửa tay `*.g.dart`.
 
 - Model `Card` theo SPEC §2: `target`, `reading`, `meaningVi`, `situationsVi` (≥ 3), `tier` (1 · 2 · 3 · graduated),
   `tier3PassDays` (0–3), `intervalStep`, `dueDate`, `ankiNoteId`.

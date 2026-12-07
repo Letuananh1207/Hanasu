@@ -4,7 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'models/card.dart';
 
-/// Kho thẻ trên máy. Bản lưu thật chưa chọn (đợt 2, `docs/tasks/2026-12-07-logic-loi.md`).
+/// Kho thẻ trên máy. Bản thật: `DriftCardRepository` (ghi đè trong `app/bootstrap.dart`).
 abstract interface class CardRepository {
   /// Thẻ đến hạn tính đến ngày học [day] (kể cả thẻ tốt nghiệp đến lịch kiểm tra lại).
   Future<List<Card>> dueCards(DateTime day);
@@ -19,7 +19,7 @@ abstract interface class CardRepository {
   Future<void> save(Card card);
 }
 
-/// Kho trong bộ nhớ — mặc định tới khi chọn cách lưu thật; app mới cài không có thẻ nào.
+/// Kho trong bộ nhớ — mặc định cho test; app thật dùng `DriftCardRepository`.
 final class InMemoryCardRepository implements CardRepository {
   InMemoryCardRepository([Iterable<Card> cards = const []]) {
     for (final c in cards) {

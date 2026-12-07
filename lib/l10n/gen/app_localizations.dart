@@ -243,6 +243,438 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chưa khớp, nghe lại rồi nhắc lại'**
   String get practiceRepeatMismatch;
+
+  /// Tiêu đề khay Cài đặt (Settings).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt'**
+  String get settingsTitle;
+
+  /// Dòng trong khay Cài đặt và tiêu đề khay Kết nối Anki (Settings, Anki*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối Anki'**
+  String get ankiTitle;
+
+  /// Trạng thái dưới "Kết nối Anki" trong khay Cài đặt (Settings).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối'**
+  String get ankiStatusNotConnected;
+
+  /// Trạng thái dưới "Kết nối Anki" trong khay Cài đặt khi đã lưu cấu hình.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã kết nối'**
+  String get ankiStatusConnected;
+
+  /// Dòng phụ dưới tiêu đề khay ở bước chọn deck (AnkiLoading, AnkiDecks*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Bước 1/2 · Chọn deck'**
+  String get ankiStepDecks;
+
+  /// Dòng phụ dưới tiêu đề khay ở bước ghép trường (AnkiMapping*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Bước 2/2 · Ghép trường'**
+  String get ankiStepFields;
+
+  /// Tiêu đề khi máy Android chưa cài AnkiDroid (AnkiNotInstalled).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần cài AnkiDroid'**
+  String get ankiNotInstalledTitle;
+
+  /// Mô tả (AnkiNotInstalled).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hanasu lấy từ bạn đã thuộc trong AnkiDroid. Cài AnkiDroid và đồng bộ bộ thẻ của bạn vào máy này, rồi quay lại đây.'**
+  String get ankiNotInstalledBody;
+
+  /// Nút chính mở trang AnkiDroid trên Google Play (AnkiNotInstalled).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Google Play'**
+  String get ankiOpenPlayStore;
+
+  /// Nút chữ kiểm tra lại AnkiDroid (AnkiNotInstalled).
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã cài, kiểm tra lại'**
+  String get ankiCheckAgain;
+
+  /// Tiêu đề trên iOS (AnkiIos).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa hỗ trợ iPhone'**
+  String get ankiIosTitle;
+
+  /// Mô tả (AnkiIos).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện Hanasu chỉ đọc được thẻ từ AnkiDroid trên Android. Bản cho iPhone sẽ có sau.'**
+  String get ankiIosBody;
+
+  /// Nút đóng khay trên iOS (AnkiIos).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã hiểu'**
+  String get ankiGotIt;
+
+  /// Tiêu đề khi chưa cấp quyền (AnkiPermission).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép đọc thẻ AnkiDroid'**
+  String get ankiPermissionTitle;
+
+  /// Mô tả (AnkiPermission).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hanasu chỉ đọc deck và thẻ để biết từ nào bạn đã thuộc. Không sửa gì trong Anki.'**
+  String get ankiPermissionBody;
+
+  /// Nút chính mở hộp thoại quyền hệ thống (AnkiPermission).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép'**
+  String get ankiAllow;
+
+  /// Tiêu đề khi đã từ chối quyền (AnkiPermissionDenied).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có quyền đọc AnkiDroid'**
+  String get ankiDeniedTitle;
+
+  /// Mô tả (AnkiPermissionDenied).
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã từ chối quyền này. Mở cài đặt ứng dụng Hanasu, vào Quyền, rồi bật quyền truy cập AnkiDroid.'**
+  String get ankiDeniedBody;
+
+  /// Nút chính mở cài đặt ứng dụng của hệ thống (AnkiPermissionDenied).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở cài đặt ứng dụng'**
+  String get ankiOpenAppSettings;
+
+  /// Nút thử lại (AnkiPermissionDenied: nút chữ; AnkiError: nút chính).
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử lại'**
+  String get ankiRetry;
+
+  /// Dòng dưới vòng xoay khi đang tải deck / note type (AnkiLoading).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đọc deck từ AnkiDroid…'**
+  String get ankiLoading;
+
+  /// Tiêu đề khi đọc AnkiDroid lỗi (AnkiError).
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được AnkiDroid'**
+  String get ankiErrorTitle;
+
+  /// Mô tả (AnkiError).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở AnkiDroid một lần để nó sẵn sàng, rồi thử lại. Nếu vẫn lỗi, hãy cập nhật AnkiDroid.'**
+  String get ankiErrorBody;
+
+  /// Hướng dẫn đầu bước chọn deck (AnkiDecks*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn deck có từ bạn muốn luyện nói. Chọn deck cha là gồm cả deck con.'**
+  String get ankiDecksIntro;
+
+  /// Nút chính sang bước ghép trường; tắt khi chưa chọn deck (AnkiDecks*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục'**
+  String get ankiContinue;
+
+  /// Dòng đầu bước ghép trường (AnkiMapping, AnkiMappingMulti).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hanasu đã đoán sẵn theo tên trường. Sửa nếu chưa đúng.'**
+  String get ankiGuessed;
+
+  /// Nhãn ô chọn trường từ đích, bắt buộc (AnkiMapping*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ đích'**
+  String get ankiFieldTarget;
+
+  /// Nhãn ô chọn trường nghĩa, bắt buộc (AnkiMapping*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghĩa tiếng Việt'**
+  String get ankiFieldMeaning;
+
+  /// Nhãn ô chọn trường cách đọc (AnkiMapping*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách đọc'**
+  String get ankiFieldReading;
+
+  /// Nhãn ô chọn trường tình huống, chọn nhiều (AnkiMapping*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Tình huống'**
+  String get ankiFieldSituations;
+
+  /// Thêm sau nhãn ô không bắt buộc (AnkiMapping*).
+  ///
+  /// In vi, this message translates to:
+  /// **'(không bắt buộc)'**
+  String get ankiOptional;
+
+  /// Chữ trong ô chọn trường khi chưa chọn (AnkiMappingMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn trường'**
+  String get ankiChooseField;
+
+  /// Dòng lỗi dưới ô bắt buộc còn trống (AnkiMappingMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần chọn trường cho mục này'**
+  String get ankiFieldRequired;
+
+  /// Ghi chú dưới ô Tình huống; cụm "ít nhất 3 tình huống" in đậm (R-TANG-8, R-VAO-6) (AnkiMapping*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi dòng trong trường là một tình huống. Thẻ cần ít nhất 3 tình huống mới lên tầng 3; thiếu thì dừng ở tầng 2 — thêm trong Anki, lần mở app sau tự cập nhật.'**
+  String get ankiSituationsNote;
+
+  /// Nhãn thẻ mẫu (AnkiMapping, AnkiMappingMulti).
+  ///
+  /// In vi, this message translates to:
+  /// **'Thẻ mẫu theo cách ghép này'**
+  String get ankiPreviewLabel;
+
+  /// Nút chính lưu cách ghép (AnkiMapping*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu'**
+  String get ankiSave;
+
+  /// Sau tên note type chưa ghép đủ, trong tab và trong AnkiConnected.
+  ///
+  /// In vi, this message translates to:
+  /// **'chưa ghép'**
+  String get ankiNoteTypeUnmapped;
+
+  /// Khối cảnh báo (AnkiMappingMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa ghép đủ. Thẻ thuộc note type này sẽ không vào Hanasu cho tới khi chọn đủ Từ đích và Nghĩa tiếng Việt.'**
+  String get ankiUnmappedWarning;
+
+  /// Hướng dẫn khay chọn trường cho Tình huống (AnkiFieldPicker).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một hoặc nhiều trường. Mỗi dòng trong một trường là một tình huống.'**
+  String get ankiPickerSituationsHint;
+
+  /// Nút chính đóng khay chọn trường (AnkiFieldPicker).
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong'**
+  String get ankiDone;
+
+  /// Giá trị mẫu khi trường của thẻ mẫu trống (AnkiFieldPicker).
+  ///
+  /// In vi, this message translates to:
+  /// **'(trống)'**
+  String get ankiFieldEmptySample;
+
+  /// Dấu đầu khay khi đã kết nối (AnkiConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã kết nối AnkiDroid'**
+  String get ankiConnected;
+
+  /// Tiêu đề khối deck (AnkiConnected); nhãn trợ năng danh sách deck.
+  ///
+  /// In vi, this message translates to:
+  /// **'Deck'**
+  String get ankiDecksHeading;
+
+  /// Tiêu đề khối cách ghép (AnkiConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách ghép'**
+  String get ankiMappingHeading;
+
+  /// Nút chữ về bước chọn deck (AnkiConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi deck'**
+  String get ankiChangeDecks;
+
+  /// Nút chữ về bước ghép trường (AnkiConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi cách ghép'**
+  String get ankiChangeMapping;
+
+  /// Sau tên deck cha đã chọn (AnkiConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'(gồm deck con)'**
+  String get ankiIncludesChildren;
+
+  /// Dòng thông tin (AnkiConnected), R-VAO-3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hanasu tự đồng bộ với Anki mỗi lần mở app.'**
+  String get ankiAutoSync;
+
+  /// Dòng thông tin (AnkiConnected), R-VAO-1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ những thẻ bạn đã nhớ chắc trong Anki (khoảng cách ôn từ 21 ngày) mới vào Hanasu.'**
+  String get ankiMatureOnly;
+
+  /// Dòng phụ dưới deck cha đã chọn — đếm deck con, không phải số thẻ (AnkiDecks).
+  ///
+  /// In vi, this message translates to:
+  /// **'{count, plural, other{Gồm {count} deck con}}'**
+  String ankiDeckChildren(int count);
+
+  /// Dòng chỉ note type đang ghép; tên in đậm (AnkiMapping, AnkiFieldPicker).
+  ///
+  /// In vi, this message translates to:
+  /// **'Note type {name}'**
+  String ankiNoteType(String name);
+
+  /// Tiêu đề khay chọn trường; field = nhãn ô, vd. Tình huống (AnkiFieldPicker).
+  ///
+  /// In vi, this message translates to:
+  /// **'Trường cho {field}'**
+  String ankiPickerTitle(String field);
+
+  /// Cụm in đậm trong ankiSituationsNote — phải trùng nguyên văn một đoạn của ankiSituationsNote (thiết kế không có khoá riêng).
+  ///
+  /// In vi, this message translates to:
+  /// **'ít nhất 3 tình huống'**
+  String get devAnkiSituationsBold;
+
+  /// Câu dưới số 0 ở Trang chủ (HomeEmpty), R-VAO-1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay không còn từ nào để nói. Từ bạn đã nhớ chắc trong Anki (ôn cách nhau từ 21 ngày) sẽ tự vào đây.'**
+  String get homeEmptyNote;
+
+  /// Thay số từ khi đồng bộ Anki lần đầu (HomeSyncing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang lấy từ của bạn từ Anki…'**
+  String get homeSyncing;
+
+  /// Tiêu đề Trang chủ khi chưa kết nối Anki (HomeNotConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối Anki để bắt đầu'**
+  String get homeConnectTitle;
+
+  /// Mô tả (HomeNotConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hanasu lấy những từ bạn đã thuộc trong AnkiDroid và giúp bạn nói được chúng.'**
+  String get homeConnectBody;
+
+  /// Dải dưới đáy Trang chủ khi lần đồng bộ gần nhất lỗi (HomeSyncFailed).
+  ///
+  /// In vi, this message translates to:
+  /// **'Không đọc được Anki lần này. Đang dùng từ đã có.'**
+  String get homeSyncFailed;
+
+  /// Mô tả khi không đọc được Anki và chưa có từ nào (HomeReadError).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở AnkiDroid một lần để nó sẵn sàng, rồi thử lại.'**
+  String get homeReadErrorBody;
+
+  /// Dòng trên mic sau khi thả, chờ kết quả nhận dạng (PracticeRecognizing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang nhận dạng…'**
+  String get practiceRecognizing;
+
+  /// Nút gợi ý khi đã mở 1–2 mức (HintOne, HintTwo, HintTimed).
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý tiếp'**
+  String get practiceHintNext;
+
+  /// Nút gợi ý (tắt) khi đã mở đủ 3 mức (HintAll).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết gợi ý'**
+  String get practiceHintNone;
+
+  /// Dòng trên mic khi đã mở hết 3 gợi ý, tầng 1 (HintAll), R-CHAM-7.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần nói này là lần cuối'**
+  String get practiceLastTry;
+
+  /// Nhãn gợi ý mức 1 (Hint*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm đầu'**
+  String get hintFirstSound;
+
+  /// Nhãn gợi ý mức 2 (Hint*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Bộ kanji'**
+  String get hintRadical;
+
+  /// Nhãn gợi ý mức 3 (Hint*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Số mora'**
+  String get hintMora;
+
+  /// Giá trị gợi ý mức 3, vd. "5 mora" (Hint*).
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} mora'**
+  String hintMoraCount(int count);
+
+  /// Nhãn trợ năng vạch thay giá trị gợi ý chưa mở (Hint*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa mở'**
+  String get hintLocked;
+
+  /// Dòng trên mic sau kết quả của thẻ cuối phiên (SessionLastCard).
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong từ cuối cùng…'**
+  String get practiceLastCardDone;
+
+  /// Tiêu đề khi hết phiên (SessionDone).
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong hôm nay'**
+  String get sessionDoneTitle;
+
+  /// Dòng dưới tiêu đề hết phiên (SessionDone).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hẹn gặp lại ngày mai.'**
+  String get sessionDoneBody;
+
+  /// Nút chính khi hết phiên (SessionDone).
+  ///
+  /// In vi, this message translates to:
+  /// **'Về Trang chủ'**
+  String get sessionBackHome;
 }
 
 class _AppLocalizationsDelegate

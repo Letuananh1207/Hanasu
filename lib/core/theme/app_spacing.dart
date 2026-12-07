@@ -1,6 +1,8 @@
 /// Khoảng cách, bo góc, kích thước. Nguồn: `design/tokens/design_tokens.json` (`spacing`, `radius`, `size`).
 abstract final class AppSpacing {
+  static const s2 = 2.0;
   static const s4 = 4.0;
+  static const s6 = 6.0;
   static const s8 = 8.0;
   static const s10 = 10.0;
   static const s12 = 12.0;
@@ -19,6 +21,9 @@ abstract final class AppSpacing {
 
   /// Lề ngang nội dung Trang chủ.
   static const s32 = 32.0;
+
+  /// Lề dưới khay; thụt deck con.
+  static const s34 = 34.0;
   static const s40 = 40.0;
 
   /// Lề dưới footer màn Luyện.
@@ -34,6 +39,9 @@ abstract final class AppRadius {
   static const logo = 9.0;
   static const iconButton = 12.0;
 
+  /// Ô chọn trường, khối cảnh báo, ô icon dòng Cài đặt.
+  static const field = 12.0;
+
   /// Thẻ kết quả.
   static const card = 20.0;
 
@@ -48,6 +56,9 @@ abstract final class AppSizes {
   /// Vòng ngoài nút mic (màu `AppColors.surfaceMuted`).
   static const micRing = 10.0;
 
+  /// Vòng ngoài tối đa khi mic đang nghe (design `micRingListening`).
+  static const micRingListening = 22.0;
+
   /// Đường kính vòng thời gian; chạy theo chiều kim đồng hồ từ đỉnh, không hiện số.
   static const timerRing = 116.0;
   static const timerStroke = 4.0;
@@ -61,6 +72,20 @@ abstract final class AppSizes {
   static const iconHeader = 22.0;
   static const iconHint = 18.0;
 
-  /// Vòng tròn dấu tích "Đạt".
+  /// Vòng tròn dấu tích "Đạt"; ô tích tròn của dòng chọn.
   static const badge = 22.0;
+
+  /// Nút chính trong khay.
+  static const buttonHeight = 52.0;
+
+  /// Cao tối thiểu dòng chọn deck / trường.
+  static const listRow = 52.0;
+
+  /// Khay cao: khoảng từ đỉnh màn.
+  static const sheetTop = 48.0;
+  static const sheetHandleWidth = 36.0;
+  static const sheetHandleHeight = 4.0;
+
+  /// Vòng icon khối thông báo.
+  static const messageIcon = 64.0;
 }

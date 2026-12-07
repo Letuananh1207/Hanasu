@@ -1,6 +1,6 @@
 # Phiếu: Kết nối Anki — chọn deck, ghép trường
 
-- Ngày: 2026-12-07 · Trạng thái: đã vẽ (2026-12-08.1)
+- Ngày: 2026-12-07 · Trạng thái: đã áp (2026-12-08.1)
 - Đợi: kế hoạch `docs/tasks/2026-12-07-dot-2-dich-vu-that.md` (nhiệm vụ 2.8). Liên quan phiếu
   `2026-12-07-cai-dat.md` (mở từ đâu) và `2026-12-07-trang-chu-trong.md` (Trang chủ khi chưa kết nối Anki).
 

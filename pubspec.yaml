@@ -40,6 +40,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_svg: ^2.3.4
+  drift: ^2.34.4
+  drift_flutter: ^0.3.1
 
 dev_dependencies:
   flutter_test:
@@ -51,6 +53,8 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  drift_dev: ^2.34.0
+  build_runner: ^2.15.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -63,6 +67,11 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Bộ thủ kanji cho gợi ý (R-CHAM-6) — KANJIDIC2, EDRDG, CC BY-SA 4.0. Sinh lại: tool/gen_kanji_radicals.py
+  assets:
+    - assets/data/kanji_radicals.json
+    - assets/data/KANJIDIC2_LICENSE.txt
 
   # Font theo design/DESIGN.md — bản variable (OFL, giấy phép trong assets/fonts/).
   # Độ đậm đặt bằng fontVariations trong lib/core/theme/app_text_styles.dart.

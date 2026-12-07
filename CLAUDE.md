@@ -20,6 +20,7 @@ hỏi người dùng, không tự đặt (SPEC §7: không nút bỏ qua, điể
 | File | Tạo lại |
 |---|---|
 | `lib/l10n/gen/*` | `flutter gen-l10n` (sửa `lib/l10n/app_vi.arb`) |
+| `lib/**/*.g.dart` | `dart run build_runner build` (bảng drift, sửa file `.dart` cùng tên) |
 
 ## Lệnh thường dùng
 
@@ -56,8 +57,8 @@ Sổ `docs/testing/quy_tac.md`. Đổi hành vi nghiệp vụ: sửa sổ trư�
 
 ## Thiết kế trước, code sau
 
-Giao diện chưa có thiết kế → không dựng tạm; soạn phiếu `/ui-apply phieu <yêu cầu>`. Hiện thiết kế gốc chưa có:
-Đang nghe ở tầng 1, gợi ý đã mở, hết phiên, Cài đặt (xem `design/docs/screen_specs.md`).
+Giao diện chưa có thiết kế → không dựng tạm; soạn phiếu `/ui-apply phieu <yêu cầu>`. Phiếu đang mở và tiến độ áp:
+`docs/phieu_thiet_ke/`, `docs/thiet_ke_da_ap.md`.
 
 ## Khi thiết kế được cập nhật
 

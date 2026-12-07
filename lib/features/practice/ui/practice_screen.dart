@@ -15,14 +15,16 @@ import '../../../core/widgets/timer_ring.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../logic/practice_notifier.dart';
 import '../logic/practice_view_state.dart';
+import 'widgets/hint_card.dart';
+import 'widgets/session_done.dart';
 
-/// Màn Luyện (design `Practice`, `Timed`, `Sentence`, `Fail*`): đề bài, mic giữ để nói, Gợi ý; kết quả hiện tại chỗ.
+/// Màn Luyện (design `Practice`, `Timed`, `Sentence`, `Fail*`, `Hint*`, `Session*`): đề bài, mic giữ để nói, Gợi ý; kết quả hiện tại chỗ.
 /// Chỉ có Đóng, mic, Gợi ý — không Bỏ qua / Tiếp / tự đánh giá (R-CHAM-8); ngoại lệ duy nhất là nút
 /// "Tôi đã nói đúng" trên màn trượt (R-CHAM-9).
 class PracticeScreen extends ConsumerWidget {
   const PracticeScreen({super.key, this.onClose});
 
-  /// Bấm Đóng (X) → về Trang chủ. Router truyền vào.
+  /// Bấm Đóng (X) hoặc "Về Trang chủ" lúc hết phiên → về Trang chủ. Router truyền vào.
   final VoidCallback? onClose;
 
   @override
@@ -58,19 +60,22 @@ class PracticeScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            // Chưa có thẻ: trạng thái trống / hết phiên chưa có thiết kế — chỉ còn header.
-            if (view != null) ...[
+            if (view != null && view.sessionDone)
+              Expanded(child: SessionDone(onBackHome: onClose))
+            else if (view != null) ...[
               Expanded(
                 child: _Body(
                   view,
-                  onReplay: () => ref.read(practiceProvider.notifier).replayModel(),
+                  onReplay: () =>
+                      ref.read(practiceProvider.notifier).replayModel(),
                   onClaimCorrect: () =>
                       ref.read(practiceProvider.notifier).claimCorrect(),
                 ),
               ),
               _Footer(
                 view,
-                onHoldStart: () => ref.read(practiceProvider.notifier).holdStart(),
+                onHoldStart: () =>
+                    ref.read(practiceProvider.notifier).holdStart(),
                 onHoldEnd: () => ref.read(practiceProvider.notifier).holdEnd(),
                 onHint: () => ref.read(practiceProvider.notifier).openHint(),
               ),
@@ -95,7 +100,9 @@ class _Body extends StatelessWidget {
     final isMeaning = view.promptKind == PromptKind.meaning;
     final phase = view.phase;
     final passed = phase == PracticePhase.passed;
-    final hasCard = passed || phase.isFail;
+    final hints = view.hints;
+    final showHints = hints != null && !passed && !phase.isFail;
+    final hasCard = passed || phase.isFail || showHints;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.s28,
@@ -108,7 +115,9 @@ class _Body extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            isMeaning ? l10n.practicePromptMeaning : l10n.practicePromptSituation,
+            isMeaning
+                ? l10n.practicePromptMeaning
+                : l10n.practicePromptSituation,
             style: AppTextStyles.body,
           ),
           const SizedBox(height: AppSpacing.s12),
@@ -116,6 +125,10 @@ class _Body extends StatelessWidget {
             view.prompt,
             style: isMeaning ? AppTextStyles.meaning : AppTextStyles.situation,
           ),
+          if (showHints) ...[
+            const SizedBox(height: AppSpacing.s28),
+            HintCard(hints: hints, opened: view.hintsOpened),
+          ],
           if (passed) ...[
             const SizedBox(height: AppSpacing.s28),
             ResultCard(
@@ -139,8 +152,7 @@ class _Body extends StatelessWidget {
               footnote: switch (phase) {
                 PracticePhase.failDone => l10n.practiceCardReturns,
                 PracticePhase.failDoneLast ||
-                PracticePhase.failClaimed =>
-                  l10n.practiceCardTomorrow,
+                PracticePhase.failClaimed => l10n.practiceCardTomorrow,
                 _ => null,
               },
             ),
@@ -163,33 +175,48 @@ class _Footer extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final phase = view.phase;
-    final caption = switch (phase) {
-      PracticePhase.waiting => l10n.practiceHoldToSpeak,
-      PracticePhase.listening ||
-      PracticePhase.failRepeatListening =>
-        l10n.practiceListening,
-      PracticePhase.passed ||
-      PracticePhase.failDone ||
-      PracticePhase.failDoneLast ||
-      PracticePhase.failClaimed =>
-        l10n.practiceNextCard,
-      PracticePhase.failTimeUp => l10n.practiceTimeUp,
-      PracticePhase.failHintsUsedUp => l10n.practiceHintsUsedUp,
-      PracticePhase.failPlayingModel => l10n.practicePlayingModel,
-      PracticePhase.failAwaitRepeat => l10n.practiceHoldToRepeat,
-      PracticePhase.failRepeatMismatch => l10n.practiceRepeatMismatch,
-    };
+    final allHints = view.hintsOpened >= 3;
+    final caption = view.lastCard
+        ? l10n.practiceLastCardDone
+        : switch (phase) {
+            // Tầng 1 mở hết gợi ý → lần nói này là lần cuối (R-CHAM-7).
+            PracticePhase.waiting when allHints && !view.timeLimited =>
+              l10n.practiceLastTry,
+            PracticePhase.waiting => l10n.practiceHoldToSpeak,
+            PracticePhase.recognizing => l10n.practiceRecognizing,
+            PracticePhase.listening ||
+            PracticePhase.failRepeatListening => l10n.practiceListening,
+            PracticePhase.passed ||
+            PracticePhase.failDone ||
+            PracticePhase.failDoneLast ||
+            PracticePhase.failClaimed => l10n.practiceNextCard,
+            PracticePhase.failTimeUp => l10n.practiceTimeUp,
+            PracticePhase.failHintsUsedUp => l10n.practiceHintsUsedUp,
+            PracticePhase.failPlayingModel => l10n.practicePlayingModel,
+            PracticePhase.failAwaitRepeat => l10n.practiceHoldToRepeat,
+            PracticePhase.failRepeatMismatch => l10n.practiceRepeatMismatch,
+          };
     // Vòng thời gian: tầng 2–3 lúc chờ/đang nghe (Timed); trượt vì hết giờ còn vòng rỗng (FailTimeout).
     // Kết quả đạt (Sentence) và các bước sau trượt không có vòng.
-    final timed = phase == PracticePhase.failTimeUp ||
-        (view.timeLimited &&
-            (phase == PracticePhase.waiting ||
-                phase == PracticePhase.listening));
-    final micEnabled = !phase.isFail || phase.micEnabledInFail;
+    final timed =
+        !view.lastCard &&
+        (phase == PracticePhase.failTimeUp ||
+            (view.timeLimited &&
+                (phase == PracticePhase.waiting ||
+                    phase == PracticePhase.listening ||
+                    phase == PracticePhase.recognizing)));
+    final listening =
+        phase == PracticePhase.listening ||
+        phase == PracticePhase.failRepeatListening;
+    final micEnabled =
+        !view.lastCard &&
+        phase != PracticePhase.recognizing &&
+        (!phase.isFail || phase.micEnabledInFail);
     final mic = MicButton.practice(
       onHoldStart: onHoldStart,
       onHoldEnd: onHoldEnd,
       ring: micEnabled && !timed,
+      listening: listening,
       enabled: micEnabled,
       semanticLabel: l10n.practiceHoldToSpeak,
     );
@@ -214,11 +241,16 @@ class _Footer extends StatelessWidget {
             )
           else
             mic,
-          // Không có Gợi ý sau khi trượt (design Fail*).
-          if (!phase.isFail) ...[
+          // Không có Gợi ý sau khi trượt (design Fail*) và ở thẻ cuối (SessionLastCard).
+          if (!phase.isFail && !view.lastCard) ...[
             SizedBox(height: timed ? AppSpacing.s16 : AppSpacing.s20),
-            // Nội dung gợi ý đã mở: chờ thiết kế (docs/phieu_thiet_ke/2026-12-07-goi-y-da-mo.md).
-            HintButton(onPressed: onHint),
+            HintButton(
+              opened: view.hintsOpened,
+              // Tắt khi đang nghe / nhận dạng (PracticeListening) và khi đã mở đủ 3 (HintAll).
+              onPressed: phase == PracticePhase.waiting && !allHints
+                  ? onHint
+                  : null,
+            ),
           ],
         ],
       ),

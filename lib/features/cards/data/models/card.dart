@@ -45,6 +45,10 @@ final class Card {
   final DateTime addedOn;
 
   Card copyWith({
+    String? target,
+    String? reading,
+    String? meaningVi,
+    List<String>? situationsVi,
     CardTier? tier,
     int? tier3PassDays,
     int? intervalStep,
@@ -52,10 +56,10 @@ final class Card {
   }) =>
       Card(
         ankiNoteId: ankiNoteId,
-        target: target,
-        reading: reading,
-        meaningVi: meaningVi,
-        situationsVi: situationsVi,
+        target: target ?? this.target,
+        reading: reading ?? this.reading,
+        meaningVi: meaningVi ?? this.meaningVi,
+        situationsVi: situationsVi ?? this.situationsVi,
         tier: tier ?? this.tier,
         tier3PassDays: tier3PassDays ?? this.tier3PassDays,
         intervalStep: intervalStep ?? this.intervalStep,

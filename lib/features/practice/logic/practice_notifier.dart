@@ -6,7 +6,9 @@ import '../../../core/speech/speech.dart';
 import '../../../core/utils/clock.dart';
 import '../../cards/data/card_repository.dart';
 import '../../cards/data/models/card.dart';
+import '../data/kanji_radicals.dart';
 import 'grading.dart';
+import 'hints.dart';
 import 'practice_view_state.dart';
 import 'prompt.dart';
 import 'repeat_step.dart';
@@ -19,11 +21,12 @@ const autoAdvanceDelay = Duration(milliseconds: 1500);
 const _tick = Duration(milliseconds: 50);
 
 /// Pha của lần thử chính (trước khi trượt).
-enum _Answer { waiting, listening, passed }
+enum _Answer { waiting, listening, recognizing, passed }
 
 /// Một phiên luyện: nối hàng đợi (R-PHIEN), chấm (R-CHAM), chuyển tầng / lịch ôn (R-TANG, R-LICH) và bước nhắc
-/// lại (R-NHAC) với speech-to-text, so từ đích, phát âm mẫu. Trạng thái là thứ màn Luyện vẽ; null = hết thẻ.
-class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
+/// lại (R-NHAC) với speech-to-text, so từ đích, phát âm mẫu. Trạng thái là thứ màn Luyện vẽ; hết thẻ →
+/// [PracticeViewState.sessionDone].
+class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
   late DateTime _today;
   late Session _session;
   final _cards = <int, Card>{};
@@ -46,8 +49,10 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
   CardRepository get _repo => ref.read(cardRepositoryProvider);
 
   @override
-  Future<PracticeViewState?> build() async {
+  Future<PracticeViewState> build() async {
     ref.onDispose(_stopTimers);
+    // Bảng bộ kanji tải nền; chưa xong thì mức 2 tạm là "—", xong thì vẽ lại (R-CHAM-6).
+    ref.listen(kanjiRadicalsProvider, (_, _) => _emit());
     _today = studyDay(ref.read(clockProvider).now());
     final due = await _repo.dueCards(_today);
     _cards
@@ -86,6 +91,12 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
     final repeat = _repeat;
     final listeningRepeat = repeat?.phase == RepeatPhase.listening;
     if (!listeningRepeat && _answer != _Answer.listening) return;
+    if (!listeningRepeat) {
+      // Thả trước khi hết giờ: dừng đồng hồ, chấm theo lúc thả.
+      _ticker?.cancel();
+      _answer = _Answer.recognizing;
+      _emit();
+    }
     final transcript = await ref.read(speechRecognizerProvider).stop();
     if (!ref.mounted) return;
     final span = ref
@@ -109,6 +120,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
     );
     if (result == null) {
       _answer = _Answer.waiting;
+      _startTicker();
       _emit();
       return;
     }
@@ -117,10 +129,12 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
     await _finishAttempt(result, FailReason.hintsUsedUp);
   }
 
-  /// Mở gợi ý mức tiếp theo (R-CHAM-6). Nội dung gợi ý: chờ thiết kế "gợi ý đã mở" và dữ liệu (đợt 2).
+  /// Mở gợi ý mức tiếp theo (R-CHAM-6): chỉ lúc chờ nói; đồng hồ tầng 2–3 vẫn chạy.
   void openHint() {
-    if (_repeat != null || _answer == _Answer.passed) return;
-    if (_hints < hintLevels) _hints++;
+    if (_repeat != null || _answer != _Answer.waiting) return;
+    if (_hints >= hintLevels) return;
+    _hints++;
+    _emit();
   }
 
   /// Bấm loa lúc chờ nhắc lại → nghe lại âm mẫu.
@@ -155,6 +169,11 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
     _repeat = null;
     _sentence = '';
     _span = null;
+    _startTicker();
+  }
+
+  void _startTicker() {
+    _ticker?.cancel();
     if (_limit != null) _ticker = Timer.periodic(_tick, (_) => _onTick());
   }
 
@@ -208,10 +227,22 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
   }
 
   void _next() {
-    final failed = _repeat != null && _repeat!.phase != RepeatPhase.claimed;
-    _session = failed ? _session.failCurrent() : _session.removeCurrent();
+    _session = _nextSession();
     _startCard();
     _emit();
+  }
+
+  /// Hàng đợi sau khi thẻ hiện tại xong: trượt (chưa "Tôi đã nói đúng") → chèn lại; còn lại → rời phiên.
+  Session _nextSession() {
+    final failed = _repeat != null && _repeat!.phase != RepeatPhase.claimed;
+    return failed ? _session.failCurrent() : _session.removeCurrent();
+  }
+
+  /// Kết quả đang hiện là của thẻ cuối phiên (SessionLastCard).
+  bool get _lastCard {
+    final finished =
+        _answer == _Answer.passed || (_repeat?.isFinished ?? false);
+    return finished && _nextSession().isDone;
   }
 
   Future<void> _save(Card card) async {
@@ -228,24 +259,39 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
     if (ref.mounted) state = AsyncData(_view());
   }
 
-  PracticeViewState? _view() {
+  PracticeViewState _view() {
     final card = _before;
-    if (_session.isDone || card == null) return null;
+    if (_session.isDone || card == null) {
+      return const PracticeViewState.sessionDone();
+    }
     final limit = _limit;
+    final lastCard = _lastCard;
     return PracticeViewState(
-      progress: _session.progress,
+      progress: lastCard ? 1 : _session.progress,
       promptKind: promptKindFor(card.tier),
       prompt: promptFor(card),
       phase: _phase(),
       timeLimited: limit != null,
       timeRemaining: limit == null
           ? 1
-          : (1 - _elapsed.inMicroseconds / limit.inMicroseconds).clamp(0.0, 1.0),
+          : (1 - _elapsed.inMicroseconds / limit.inMicroseconds).clamp(
+              0.0,
+              1.0,
+            ),
       sentence: _sentence,
       highlightStart: _span?.start ?? 0,
       highlightEnd: _span?.end ?? 0,
       target: card.target,
       reading: card.reading,
+      hintsOpened: _hints,
+      hints: _hints == 0
+          ? null
+          : hintsFor(
+              card,
+              ref.read(kanjiRadicalsProvider).value ??
+                  const MapKanjiRadicals({}),
+            ),
+      lastCard: lastCard,
     );
   }
 
@@ -255,13 +301,15 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
       return switch (_answer) {
         _Answer.waiting => PracticePhase.waiting,
         _Answer.listening => PracticePhase.listening,
+        _Answer.recognizing => PracticePhase.recognizing,
         _Answer.passed => PracticePhase.passed,
       };
     }
     return switch (repeat.phase) {
-      RepeatPhase.failed => repeat.reason == FailReason.timeUp
-          ? PracticePhase.failTimeUp
-          : PracticePhase.failHintsUsedUp,
+      RepeatPhase.failed =>
+        repeat.reason == FailReason.timeUp
+            ? PracticePhase.failTimeUp
+            : PracticePhase.failHintsUsedUp,
       RepeatPhase.playingModel => PracticePhase.failPlayingModel,
       RepeatPhase.awaitRepeat => PracticePhase.failAwaitRepeat,
       RepeatPhase.listening => PracticePhase.failRepeatListening,
@@ -274,11 +322,11 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState?> {
 }
 
 final practiceProvider =
-    AsyncNotifierProvider.autoDispose<PracticeNotifier, PracticeViewState?>(
-  PracticeNotifier.new,
-);
+    AsyncNotifierProvider.autoDispose<PracticeNotifier, PracticeViewState>(
+      PracticeNotifier.new,
+    );
 
-/// Trạng thái màn Luyện vẽ. null = đang tải / hết thẻ (hết phiên chưa có thiết kế — chỉ còn header).
+/// Trạng thái màn Luyện vẽ. null = đang tải.
 final practiceViewProvider = Provider.autoDispose<PracticeViewState?>(
   (ref) => ref.watch(practiceProvider).value,
 );

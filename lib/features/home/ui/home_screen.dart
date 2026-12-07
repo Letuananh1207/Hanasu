@@ -7,22 +7,114 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/header_icon_button.dart';
+import '../../../core/widgets/message_block.dart';
 import '../../../core/widgets/mic_button.dart';
+import '../../../core/widgets/sheet_buttons.dart';
 import '../../../l10n/gen/app_localizations.dart';
 import '../logic/home_providers.dart';
+import 'widgets/sync_failed_banner.dart';
 
-/// Trang chủ (design `Main`): số từ cần nói hôm nay + nút mic "Bắt đầu".
-/// Không thống kê, không chuỗi ngày, không thanh tab (SPEC §1, §7).
+/// Khung vòng xoay khi đồng bộ lần đầu cao 64 (design `HomeSyncing`) — bằng vòng icon khối thông báo.
+const _syncingBox = AppSizes.messageIcon;
+
+/// Ghi chú dưới số 0 rộng tối đa 300 (design `HomeEmpty`).
+const _emptyNoteWidth = 300.0;
+
+/// Trang chủ (design `Main`, `HomeEmpty`, `HomeSyncing`, `HomeNotConnected`, `HomeSyncFailed`, `HomeReadError`):
+/// số từ cần nói hôm nay + nút mic "Bắt đầu". Không thống kê, không chuỗi ngày, không thanh tab, không nút Đồng bộ
+/// (SPEC §1, §7, R-VAO-3).
 class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key, this.onStart});
+  const HomeScreen({
+    super.key,
+    this.onStart,
+    this.onSettings,
+    this.onConnect,
+    this.onRetrySync,
+  });
 
   /// Bấm "Bắt đầu". Router truyền vào để mở màn Luyện.
   final VoidCallback? onStart;
 
+  /// Bấm ba chấm → khay Cài đặt (design `Settings`). Router truyền vào — khay thuộc tính năng `anki`.
+  final void Function(BuildContext context)? onSettings;
+
+  /// "Kết nối Anki" (`HomeNotConnected`) và dải lỗi đồng bộ (`HomeSyncFailed`) → khay Kết nối Anki.
+  final void Function(BuildContext context)? onConnect;
+
+  /// "Thử lại" (`HomeReadError`) → đồng bộ lại.
+  final VoidCallback? onRetrySync;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final view = ref.watch(homeViewProvider);
     final count = ref.watch(dueTodayCountProvider);
+    final syncFailed = ref.watch(homeSyncFailedProvider);
+
+    final List<Widget> main = switch (view) {
+      HomeView.notConnected => [
+          MessageBlock(
+            icon: AppIconKind.cards,
+            title: l10n.homeConnectTitle,
+            body: l10n.homeConnectBody,
+            padding: EdgeInsets.zero,
+          ),
+          PrimaryButton(
+            label: l10n.ankiTitle,
+            fitContent: true,
+            onPressed: onConnect == null ? null : () => onConnect!(context),
+          ),
+        ],
+      HomeView.readError => [
+          MessageBlock(
+            icon: AppIconKind.warning,
+            title: l10n.ankiErrorTitle,
+            body: l10n.homeReadErrorBody,
+            padding: EdgeInsets.zero,
+          ),
+          PrimaryButton(label: l10n.ankiRetry, fitContent: true, onPressed: onRetrySync),
+        ],
+      HomeView.syncing => [
+          Semantics(
+            liveRegion: true,
+            child: Column(
+              children: [
+                const SizedBox(
+                  height: _syncingBox,
+                  child: Center(child: LoadingSpinner()),
+                ),
+                const SizedBox(height: AppSpacing.s16),
+                Text(l10n.homeSyncing, style: AppTextStyles.bodyLarge),
+              ],
+            ),
+          ),
+          _StartButton(label: l10n.homeStart, onTap: null),
+        ],
+      HomeView.words => [
+          Column(
+            children: [
+              Text('$count', style: AppTextStyles.count),
+              const SizedBox(height: AppSpacing.s8),
+              Text(l10n.homeCountLabel, style: AppTextStyles.bodyLarge),
+            ],
+          ),
+          if (count == 0)
+            Transform.translate(
+              // design: margin-top -16 so với gap 40.
+              offset: const Offset(0, -AppSpacing.s16),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: _emptyNoteWidth),
+                child: Text(
+                  l10n.homeEmptyNote,
+                  style: AppTextStyles.caption.copyWith(height: 1.5),
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ),
+          _StartButton(label: l10n.homeStart, onTap: count == 0 ? null : onStart),
+        ],
+    };
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -40,11 +132,11 @@ class HomeScreen extends ConsumerWidget {
                   const SizedBox(width: AppSpacing.s10),
                   Text(l10n.appTitle, style: AppTextStyles.brand),
                   const Spacer(),
-                  // Màn Cài đặt chưa có thiết kế — phiếu docs/phieu_thiet_ke/2026-12-07-cai-dat.md.
                   HeaderIconButton(
                     icon: AppIconKind.more,
                     semanticLabel: l10n.a11ySettings,
                     color: AppColors.textSecondary,
+                    onPressed: onSettings == null ? null : () => onSettings!(context),
                   ),
                 ],
               ),
@@ -60,15 +152,19 @@ class HomeScreen extends ConsumerWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('$count', style: AppTextStyles.count),
-                    const SizedBox(height: AppSpacing.s8),
-                    Text(l10n.homeCountLabel, style: AppTextStyles.bodyLarge),
-                    const SizedBox(height: AppSpacing.s40),
-                    _StartButton(label: l10n.homeStart, onTap: onStart),
+                    for (final (i, w) in main.indexed) ...[
+                      if (i > 0) const SizedBox(height: AppSpacing.s40),
+                      w,
+                    ],
                   ],
                 ),
               ),
             ),
+            if (syncFailed)
+              SyncFailedBanner(
+                text: l10n.homeSyncFailed,
+                onTap: onConnect == null ? null : () => onConnect!(context),
+              ),
           ],
         ),
       ),
@@ -76,7 +172,8 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-/// Nút mic + nhãn "Bắt đầu" là một vùng bấm (design: thẻ `<a>` bao cả hai).
+/// Nút mic + nhãn "Bắt đầu" là một vùng bấm (design: thẻ `<a>` bao cả hai). [onTap] null → mic tắt, nhãn xám
+/// (giữ chỗ, bố cục không nhảy — `HomeEmpty`, `HomeSyncing`).
 class _StartButton extends StatelessWidget {
   const _StartButton({required this.label, this.onTap});
 
@@ -85,8 +182,10 @@ class _StartButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final enabled = onTap != null;
     return Semantics(
       button: true,
+      enabled: enabled,
       label: label,
       excludeSemantics: true,
       onTap: onTap,
@@ -96,9 +195,14 @@ class _StartButton extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const MicButton.home(),
+            MicButton.home(enabled: enabled),
             const SizedBox(height: AppSpacing.s14),
-            Text(label, style: AppTextStyles.button),
+            Text(
+              label,
+              style: AppTextStyles.button.copyWith(
+                color: enabled ? AppColors.textPrimary : AppColors.textSecondary,
+              ),
+            ),
           ],
         ),
       ),

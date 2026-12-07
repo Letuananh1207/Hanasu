@@ -1,8 +1,7 @@
-/// Một thẻ Anki đã đọc được (cách đọc từ Anki: đợt 2). Chỉ giữ thứ Hanasu cần.
+/// Nội dung một note Anki sau khi ghép trường (R-VAO-5). Chỉ giữ thứ Hanasu cần.
 final class AnkiNote {
   const AnkiNote({
     required this.noteId,
-    required this.intervalDays,
     required this.target,
     required this.reading,
     required this.meaningVi,
@@ -10,9 +9,6 @@ final class AnkiNote {
   });
 
   final int noteId;
-
-  /// Interval hiện tại của thẻ trong Anki (ngày).
-  final int intervalDays;
   final String target;
   final String reading;
   final String meaningVi;

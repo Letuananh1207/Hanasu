@@ -24,6 +24,9 @@ const graduatedFirstInterval = 30;
 /// Số ngày đạt tầng 3 để tốt nghiệp (R-TANG-6).
 const tier3DaysToGraduate = 3;
 
+/// Số tình huống tối thiểu để lên tầng 3 (R-TANG-8) — mỗi ngày đạt tầng 3 một tình huống khác (R-TANG-6).
+const minSituations = tier3DaysToGraduate;
+
 /// Thẻ sau khi chấm [result] ở ngày học [today]: chuyển tầng (R-TANG) + lịch ôn (R-LICH).
 Card applyResult(Card card, AttemptResult result, DateTime today) {
   final nextDay = addDays(today, 1);
@@ -31,25 +34,28 @@ Card applyResult(Card card, AttemptResult result, DateTime today) {
     return switch (result) {
       // R-TANG-7: đạt (kể cả nhờ gợi ý) → vẫn tốt nghiệp, khoảng nhân đôi.
       AttemptResult.passed || AttemptResult.passedWithHint => card.copyWith(
-          intervalStep: card.intervalStep + 1,
-          dueDate: addDays(
-            today,
-            graduatedFirstInterval * math.pow(2, card.intervalStep + 1).toInt(),
-          ),
+        intervalStep: card.intervalStep + 1,
+        dueDate: addDays(
+          today,
+          graduatedFirstInterval * math.pow(2, card.intervalStep + 1).toInt(),
         ),
+      ),
       // R-TANG-7: trượt → tầng 2, reset (R-LICH-2).
       AttemptResult.failed => card.copyWith(
-          tier: CardTier.tier2,
-          tier3PassDays: 0,
-          intervalStep: 0,
-          dueDate: nextDay,
-        ),
+        tier: CardTier.tier2,
+        tier3PassDays: 0,
+        intervalStep: 0,
+        dueDate: nextDay,
+      ),
     };
   }
   switch (result) {
     case AttemptResult.passed:
       final interval =
-          reviewIntervals[math.min(card.intervalStep, reviewIntervals.length - 1)];
+          reviewIntervals[math.min(
+            card.intervalStep,
+            reviewIntervals.length - 1,
+          )];
       final step = math.min(card.intervalStep + 1, reviewIntervals.length);
       switch (card.tier) {
         case CardTier.tier1:
@@ -60,7 +66,10 @@ Card applyResult(Card card, AttemptResult result, DateTime today) {
           );
         case CardTier.tier2:
           return card.copyWith(
-            tier: CardTier.tier3,
+            // R-TANG-8: thiếu tình huống → giữ tầng 2, lịch ôn vẫn giãn.
+            tier: card.situationsVi.length < minSituations
+                ? CardTier.tier2
+                : CardTier.tier3,
             intervalStep: step,
             dueDate: addDays(today, interval),
           );
@@ -116,7 +125,9 @@ AttemptResult? gradeUtterance({
 }) {
   final inTime = timeLimit == null || elapsed <= timeLimit;
   if (matched && inTime) {
-    return hintsOpened > 0 ? AttemptResult.passedWithHint : AttemptResult.passed;
+    return hintsOpened > 0
+        ? AttemptResult.passedWithHint
+        : AttemptResult.passed;
   }
   if (!inTime || hintsOpened >= hintLevels) return AttemptResult.failed;
   return null;

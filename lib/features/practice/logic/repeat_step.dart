@@ -30,7 +30,8 @@ enum RepeatPhase {
 final class RepeatStep {
   const RepeatStep._(this.reason, this.phase, this.mismatches);
 
-  const RepeatStep.start(FailReason reason) : this._(reason, RepeatPhase.failed, 0);
+  const RepeatStep.start(FailReason reason)
+    : this._(reason, RepeatPhase.failed, 0);
 
   /// Số lần nhắc lại chưa khớp tối đa trước khi chấp nhận (R-NHAC-3).
   static const maxMismatches = 2;
@@ -39,19 +40,20 @@ final class RepeatStep {
   final RepeatPhase phase;
   final int mismatches;
 
-  RepeatStep _to(RepeatPhase p, [int? m]) => RepeatStep._(reason, p, m ?? mismatches);
+  RepeatStep _to(RepeatPhase p, [int? m]) =>
+      RepeatStep._(reason, p, m ?? mismatches);
 
-  bool get isFinished => phase == RepeatPhase.done || phase == RepeatPhase.claimed;
+  bool get isFinished =>
+      phase == RepeatPhase.done || phase == RepeatPhase.claimed;
 
   /// "Tôi đã nói đúng" bấm được ở pha này (design: không khi đang nghe / đã xong).
   bool get canClaim => switch (phase) {
-        RepeatPhase.failed ||
-        RepeatPhase.playingModel ||
-        RepeatPhase.awaitRepeat ||
-        RepeatPhase.mismatchReplaying =>
-          true,
-        _ => false,
-      };
+    RepeatPhase.failed ||
+    RepeatPhase.playingModel ||
+    RepeatPhase.awaitRepeat ||
+    RepeatPhase.mismatchReplaying => true,
+    _ => false,
+  };
 
   /// Bắt đầu phát âm mẫu.
   RepeatStep modelStarted() =>
@@ -63,9 +65,10 @@ final class RepeatStep {
 
   /// Âm mẫu phát xong → chờ nhắc lại.
   RepeatStep modelFinished() =>
-      phase == RepeatPhase.playingModel || phase == RepeatPhase.mismatchReplaying
-          ? _to(RepeatPhase.awaitRepeat)
-          : this;
+      phase == RepeatPhase.playingModel ||
+          phase == RepeatPhase.mismatchReplaying
+      ? _to(RepeatPhase.awaitRepeat)
+      : this;
 
   /// Giữ mic.
   RepeatStep holdStarted() =>

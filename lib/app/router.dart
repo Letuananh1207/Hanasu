@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/anki/logic/anki_sync.dart';
+import '../features/anki/ui/anki_sheet.dart';
+import '../features/anki/ui/settings_sheet.dart';
 import '../features/home/ui/home_screen.dart';
 import '../features/practice/ui/practice_screen.dart';
 
@@ -16,8 +19,13 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       GoRoute(
         path: AppRoutes.home,
-        builder: (context, state) =>
-            HomeScreen(onStart: () => context.push(AppRoutes.practice)),
+        builder: (context, state) => HomeScreen(
+          onStart: () => context.push(AppRoutes.practice),
+          // Cài đặt là khay trên Trang chủ, không phải route (navigation.json: route null, SPEC §1).
+          onSettings: showSettingsSheet,
+          onConnect: showAnkiSheet,
+          onRetrySync: () => ref.read(ankiSyncProvider).run().ignore(),
+        ),
       ),
       GoRoute(
         path: AppRoutes.practice,

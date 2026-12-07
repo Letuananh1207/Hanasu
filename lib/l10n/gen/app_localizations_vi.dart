@@ -82,4 +82,248 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get practiceRepeatMismatch => 'Chưa khớp, nghe lại rồi nhắc lại';
+
+  @override
+  String get settingsTitle => 'Cài đặt';
+
+  @override
+  String get ankiTitle => 'Kết nối Anki';
+
+  @override
+  String get ankiStatusNotConnected => 'Chưa kết nối';
+
+  @override
+  String get ankiStatusConnected => 'Đã kết nối';
+
+  @override
+  String get ankiStepDecks => 'Bước 1/2 · Chọn deck';
+
+  @override
+  String get ankiStepFields => 'Bước 2/2 · Ghép trường';
+
+  @override
+  String get ankiNotInstalledTitle => 'Cần cài AnkiDroid';
+
+  @override
+  String get ankiNotInstalledBody =>
+      'Hanasu lấy từ bạn đã thuộc trong AnkiDroid. Cài AnkiDroid và đồng bộ bộ thẻ của bạn vào máy này, rồi quay lại đây.';
+
+  @override
+  String get ankiOpenPlayStore => 'Mở Google Play';
+
+  @override
+  String get ankiCheckAgain => 'Tôi đã cài, kiểm tra lại';
+
+  @override
+  String get ankiIosTitle => 'Chưa hỗ trợ iPhone';
+
+  @override
+  String get ankiIosBody =>
+      'Hiện Hanasu chỉ đọc được thẻ từ AnkiDroid trên Android. Bản cho iPhone sẽ có sau.';
+
+  @override
+  String get ankiGotIt => 'Đã hiểu';
+
+  @override
+  String get ankiPermissionTitle => 'Cho phép đọc thẻ AnkiDroid';
+
+  @override
+  String get ankiPermissionBody =>
+      'Hanasu chỉ đọc deck và thẻ để biết từ nào bạn đã thuộc. Không sửa gì trong Anki.';
+
+  @override
+  String get ankiAllow => 'Cho phép';
+
+  @override
+  String get ankiDeniedTitle => 'Chưa có quyền đọc AnkiDroid';
+
+  @override
+  String get ankiDeniedBody =>
+      'Bạn đã từ chối quyền này. Mở cài đặt ứng dụng Hanasu, vào Quyền, rồi bật quyền truy cập AnkiDroid.';
+
+  @override
+  String get ankiOpenAppSettings => 'Mở cài đặt ứng dụng';
+
+  @override
+  String get ankiRetry => 'Thử lại';
+
+  @override
+  String get ankiLoading => 'Đang đọc deck từ AnkiDroid…';
+
+  @override
+  String get ankiErrorTitle => 'Không đọc được AnkiDroid';
+
+  @override
+  String get ankiErrorBody =>
+      'Mở AnkiDroid một lần để nó sẵn sàng, rồi thử lại. Nếu vẫn lỗi, hãy cập nhật AnkiDroid.';
+
+  @override
+  String get ankiDecksIntro =>
+      'Chọn deck có từ bạn muốn luyện nói. Chọn deck cha là gồm cả deck con.';
+
+  @override
+  String get ankiContinue => 'Tiếp tục';
+
+  @override
+  String get ankiGuessed =>
+      'Hanasu đã đoán sẵn theo tên trường. Sửa nếu chưa đúng.';
+
+  @override
+  String get ankiFieldTarget => 'Từ đích';
+
+  @override
+  String get ankiFieldMeaning => 'Nghĩa tiếng Việt';
+
+  @override
+  String get ankiFieldReading => 'Cách đọc';
+
+  @override
+  String get ankiFieldSituations => 'Tình huống';
+
+  @override
+  String get ankiOptional => '(không bắt buộc)';
+
+  @override
+  String get ankiChooseField => 'Chọn trường';
+
+  @override
+  String get ankiFieldRequired => 'Cần chọn trường cho mục này';
+
+  @override
+  String get ankiSituationsNote =>
+      'Mỗi dòng trong trường là một tình huống. Thẻ cần ít nhất 3 tình huống mới lên tầng 3; thiếu thì dừng ở tầng 2 — thêm trong Anki, lần mở app sau tự cập nhật.';
+
+  @override
+  String get ankiPreviewLabel => 'Thẻ mẫu theo cách ghép này';
+
+  @override
+  String get ankiSave => 'Lưu';
+
+  @override
+  String get ankiNoteTypeUnmapped => 'chưa ghép';
+
+  @override
+  String get ankiUnmappedWarning =>
+      'Chưa ghép đủ. Thẻ thuộc note type này sẽ không vào Hanasu cho tới khi chọn đủ Từ đích và Nghĩa tiếng Việt.';
+
+  @override
+  String get ankiPickerSituationsHint =>
+      'Chọn một hoặc nhiều trường. Mỗi dòng trong một trường là một tình huống.';
+
+  @override
+  String get ankiDone => 'Xong';
+
+  @override
+  String get ankiFieldEmptySample => '(trống)';
+
+  @override
+  String get ankiConnected => 'Đã kết nối AnkiDroid';
+
+  @override
+  String get ankiDecksHeading => 'Deck';
+
+  @override
+  String get ankiMappingHeading => 'Cách ghép';
+
+  @override
+  String get ankiChangeDecks => 'Đổi deck';
+
+  @override
+  String get ankiChangeMapping => 'Đổi cách ghép';
+
+  @override
+  String get ankiIncludesChildren => '(gồm deck con)';
+
+  @override
+  String get ankiAutoSync => 'Hanasu tự đồng bộ với Anki mỗi lần mở app.';
+
+  @override
+  String get ankiMatureOnly =>
+      'Chỉ những thẻ bạn đã nhớ chắc trong Anki (khoảng cách ôn từ 21 ngày) mới vào Hanasu.';
+
+  @override
+  String ankiDeckChildren(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gồm $count deck con',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ankiNoteType(String name) {
+    return 'Note type $name';
+  }
+
+  @override
+  String ankiPickerTitle(String field) {
+    return 'Trường cho $field';
+  }
+
+  @override
+  String get devAnkiSituationsBold => 'ít nhất 3 tình huống';
+
+  @override
+  String get homeEmptyNote =>
+      'Hôm nay không còn từ nào để nói. Từ bạn đã nhớ chắc trong Anki (ôn cách nhau từ 21 ngày) sẽ tự vào đây.';
+
+  @override
+  String get homeSyncing => 'Đang lấy từ của bạn từ Anki…';
+
+  @override
+  String get homeConnectTitle => 'Kết nối Anki để bắt đầu';
+
+  @override
+  String get homeConnectBody =>
+      'Hanasu lấy những từ bạn đã thuộc trong AnkiDroid và giúp bạn nói được chúng.';
+
+  @override
+  String get homeSyncFailed =>
+      'Không đọc được Anki lần này. Đang dùng từ đã có.';
+
+  @override
+  String get homeReadErrorBody =>
+      'Mở AnkiDroid một lần để nó sẵn sàng, rồi thử lại.';
+
+  @override
+  String get practiceRecognizing => 'Đang nhận dạng…';
+
+  @override
+  String get practiceHintNext => 'Gợi ý tiếp';
+
+  @override
+  String get practiceHintNone => 'Hết gợi ý';
+
+  @override
+  String get practiceLastTry => 'Lần nói này là lần cuối';
+
+  @override
+  String get hintFirstSound => 'Âm đầu';
+
+  @override
+  String get hintRadical => 'Bộ kanji';
+
+  @override
+  String get hintMora => 'Số mora';
+
+  @override
+  String hintMoraCount(int count) {
+    return '$count mora';
+  }
+
+  @override
+  String get hintLocked => 'Chưa mở';
+
+  @override
+  String get practiceLastCardDone => 'Xong từ cuối cùng…';
+
+  @override
+  String get sessionDoneTitle => 'Xong hôm nay';
+
+  @override
+  String get sessionDoneBody => 'Hẹn gặp lại ngày mai.';
+
+  @override
+  String get sessionBackHome => 'Về Trang chủ';
 }

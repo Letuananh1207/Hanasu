@@ -1,14 +1,18 @@
+import 'hints.dart';
+
 /// Đề bài theo tầng (R-CHAM-1): tầng 1–2 nghĩa tiếng Việt, tầng 3 tình huống tiếng Việt.
 enum PromptKind { meaning, situation }
 
-/// Các trạng thái màn Luyện đã có thiết kế (design/docs/screen_specs.md).
-/// Gợi ý đã mở, hết phiên: chưa có thiết kế → chưa có ở đây.
+/// Các trạng thái màn Luyện (design/docs/screen_specs.md). Gợi ý đã mở nằm ở [PracticeViewState.hintsOpened].
 enum PracticePhase {
   /// Chờ nói ("Giữ để nói").
   waiting,
 
   /// Đang thu ("Đang nghe…").
   listening,
+
+  /// Vừa thả mic, chờ kết quả nhận dạng (PracticeRecognizing).
+  recognizing,
 
   /// Kết quả đạt, đang tự chuyển thẻ.
   passed,
@@ -46,23 +50,24 @@ enum PracticePhase {
 
   /// Nút "Tôi đã nói đúng" có ở trạng thái này (R-CHAM-9; design screen_specs "Kết quả trượt").
   bool get canClaimCorrect => switch (this) {
-        failTimeUp ||
-        failHintsUsedUp ||
-        failPlayingModel ||
-        failAwaitRepeat ||
-        failRepeatMismatch =>
-          true,
-        _ => false,
-      };
+    failTimeUp ||
+    failHintsUsedUp ||
+    failPlayingModel ||
+    failAwaitRepeat ||
+    failRepeatMismatch => true,
+    _ => false,
+  };
 
   /// Đang phát âm mẫu → nút loa đang phát.
-  bool get playingModel => this == failPlayingModel || this == failRepeatMismatch;
+  bool get playingModel =>
+      this == failPlayingModel || this == failRepeatMismatch;
 
   /// Mic bật trong bước nhắc lại.
-  bool get micEnabledInFail => this == failAwaitRepeat || this == failRepeatListening;
+  bool get micEnabledInFail =>
+      this == failAwaitRepeat || this == failRepeatListening;
 }
 
-/// Dữ liệu màn Luyện cần để vẽ. Logic phiên (R-PHIEN, R-TANG, R-CHAM) sẽ sinh ra đối tượng này.
+/// Dữ liệu màn Luyện cần để vẽ, do `PracticeNotifier` sinh ra.
 final class PracticeViewState {
   const PracticeViewState({
     required this.progress,
@@ -76,7 +81,28 @@ final class PracticeViewState {
     this.highlightEnd = 0,
     this.target = '',
     this.reading = '',
-  });
+    this.hintsOpened = 0,
+    this.hints,
+    this.lastCard = false,
+  }) : sessionDone = false;
+
+  /// Hết phiên (SessionDone, R-PHIEN-2): header với tiến độ đầy + lời kết, nút về Trang chủ.
+  const PracticeViewState.sessionDone()
+    : progress = 1,
+      promptKind = PromptKind.meaning,
+      prompt = '',
+      phase = PracticePhase.waiting,
+      timeLimited = false,
+      timeRemaining = 1,
+      sentence = '',
+      highlightStart = 0,
+      highlightEnd = 0,
+      target = '',
+      reading = '',
+      hintsOpened = 0,
+      hints = null,
+      lastCard = false,
+      sessionDone = true;
 
   /// Tiến độ phiên, 0–1.
   final double progress;
@@ -100,4 +126,16 @@ final class PracticeViewState {
   /// Từ đích và cách đọc (khi trượt: thẻ kết quả trượt).
   final String target;
   final String reading;
+
+  /// Số mức gợi ý đã mở, 0–3 (R-CHAM-6).
+  final int hintsOpened;
+
+  /// Nội dung 3 mức gợi ý của thẻ hiện tại; null khi chưa mở mức nào.
+  final HintContent? hints;
+
+  /// Kết quả đang hiện là của thẻ cuối phiên (SessionLastCard): mic tắt, không Gợi ý, tự chuyển sang hết phiên.
+  final bool lastCard;
+
+  /// Hết phiên (SessionDone).
+  final bool sessionDone;
 }

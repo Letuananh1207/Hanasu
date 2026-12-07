@@ -1,6 +1,6 @@
 # Phiếu: Trang chủ · 0 từ, đang đồng bộ, chưa kết nối Anki
 
-- Ngày: 2026-12-07 · Trạng thái: đã vẽ (2026-12-08.2)
+- Ngày: 2026-12-07 · Trạng thái: đã áp (2026-12-08.2)
 - Đợi: logic đồng bộ Anki (R-VAO)
 
 ## Dán vào canvas

@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hanasu/features/cards/data/models/card.dart';
+import 'package:hanasu/features/practice/data/kanji_radicals.dart';
 import 'package:hanasu/features/practice/logic/grading.dart';
+import 'package:hanasu/features/practice/logic/hints.dart';
 import 'package:hanasu/features/practice/logic/practice_view_state.dart';
 import 'package:hanasu/features/practice/logic/prompt.dart';
 
@@ -69,5 +71,30 @@ void main() {
     expect(c.tier3PassDays, 1);
     expect(c.dueDate, day(12));
     expect(applyClaimCorrect(card(), day(0)).tier, CardTier.tier1);
+  });
+
+  test('R-CHAM-6: 3 mức gợi ý — âm đầu (mora) → bộ kanji của chữ kanji đầu → số mora', () {
+    const radicals = MapKanjiRadicals({'諦': '言', '今': '人', '気': '气'});
+    final a = hintsFor(card(target: '諦める', reading: 'あきらめる'), radicals);
+    expect(a.firstSound, 'あ…');
+    expect(a.radical, '言');
+    expect(a.moraCount, 5);
+
+    final b = hintsFor(card(target: '今日', reading: 'きょう'), radicals);
+    expect(b.firstSound, 'きょ…');
+    expect(b.radical, '人');
+    expect(b.moraCount, 2);
+
+    final c = hintsFor(card(target: 'がっこう', reading: 'がっこう'), radicals);
+    expect(c.firstSound, 'が…');
+    expect(c.radical, hintNoKanji);
+    expect(c.moraCount, 4);
+
+    // Cụm: chữ kanji đầu tiên; katakana nhỏ không tính riêng; ー tính một.
+    expect(hintsFor(card(target: '気を配る', reading: 'きをくばる'), radicals).radical, '气');
+    expect(moraCount('チョコレート'), 5);
+    expect(firstMora('ショック'), 'ショ');
+    // Thẻ không có cách đọc → âm đầu lấy từ đích nếu là kana, không thì "—".
+    expect(hintsFor(card(target: '諦める', reading: ''), radicals).firstSound, hintNoKanji);
   });
 }
