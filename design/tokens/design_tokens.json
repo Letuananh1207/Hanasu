@@ -11,7 +11,8 @@
     "onPrimary":     { "value": "#FFFFFF", "use": "chữ/icon trên nút đen",            "code": "AppColors.onPrimary" },
     "success":       { "value": "#0B7A52", "use": "dấu Đạt",                          "code": "AppColors.success" },
     "successTint":   { "value": "#DCEFE7", "use": "nền tô sáng từ đích",              "code": "AppColors.successTint" },
-    "successText":   { "value": "#0B5D3F", "use": "chữ trong vùng tô sáng",           "code": "AppColors.successText" }
+    "successText":   { "value": "#0B5D3F", "use": "chữ trong vùng tô sáng",           "code": "AppColors.successText" },
+    "scrim":         { "value": "#661A1A1A", "use": "lớp phủ dưới khay (textPrimary, độ mờ 40%; ARGB)", "code": "AppColors.scrim" }
   },
   "font": {
     "latin":    { "family": "Inter",        "weights": [400, 500, 600], "code": "AppFonts.latin" },
@@ -28,6 +29,7 @@
     "button":     { "size": 16, "weight": 500, "use": "\"Bắt đầu\"", "code": "AppTextStyles.button" },
     "body":       { "size": 15, "weight": 400, "color": "textSecondary", "use": "nhãn đề bài (\"Nói bằng tiếng Nhật\")", "code": "AppTextStyles.body" },
     "bodyStrong": { "size": 15, "weight": 500, "use": "\"Gợi ý\", \"Đạt\"", "code": "AppTextStyles.bodyStrong" },
+    "label":      { "size": 14, "weight": 500, "use": "nhãn ô chọn trường (Kết nối Anki)", "code": "AppTextStyles.label" },
     "caption":    { "size": 14, "weight": 400, "color": "textSecondary", "use": "chữ phụ (\"Giữ để nói\", \"Đang nghe…\")", "code": "AppTextStyles.caption" },
     "logo":       { "size": 16, "weight": 700, "font": "japanese", "use": "chữ 話 trong logo", "code": "AppTextStyles.logo" }
   },
@@ -46,10 +48,17 @@
     "iconHeader":       { "value": 22,  "code": "AppSizes.iconHeader" },
     "iconHint":         { "value": 18,  "code": "AppSizes.iconHint" },
     "badge":            { "value": 22,  "use": "vòng tròn dấu tích Đạt", "code": "AppSizes.badge" },
+    "buttonHeight":     { "value": 52,  "use": "nút chính trong khay", "code": "AppSizes.buttonHeight" },
+    "listRow":          { "value": 52,  "use": "cao tối thiểu dòng chọn deck/trường", "code": "AppSizes.listRow" },
+    "sheetTop":         { "value": 48,  "use": "khay cao: khoảng từ đỉnh màn", "code": "AppSizes.sheetTop" },
+    "sheetHandle":      { "value": "36x4", "use": "tay kéo khay", "code": "AppSizes.sheetHandleWidth / AppSizes.sheetHandleHeight" },
+    "messageIcon":      { "value": 64,  "use": "vòng icon khối thông báo", "code": "AppSizes.messageIcon" },
     "iconStroke":       { "value": "1.7–1.8", "code": "-" }
   },
   "spacing": {
+    "s2":  { "value": 2,  "code": "AppSpacing.s2" },
     "s4":  { "value": 4,  "code": "AppSpacing.s4" },
+    "s6":  { "value": 6,  "code": "AppSpacing.s6" },
     "s8":  { "value": 8,  "code": "AppSpacing.s8" },
     "s10": { "value": 10, "code": "AppSpacing.s10" },
     "s12": { "value": 12, "code": "AppSpacing.s12" },
@@ -60,6 +69,7 @@
     "s24": { "value": 24, "code": "AppSpacing.s24" },
     "s28": { "value": 28, "use": "lề ngang nội dung màn Luyện", "code": "AppSpacing.s28" },
     "s32": { "value": 32, "use": "lề ngang nội dung Trang chủ", "code": "AppSpacing.s32" },
+    "s34": { "value": 34, "use": "lề dưới khay; thụt deck con", "code": "AppSpacing.s34" },
     "s40": { "value": 40, "code": "AppSpacing.s40" },
     "s48": { "value": 48, "use": "lề dưới footer màn Luyện", "code": "AppSpacing.s48" },
     "s80": { "value": 80, "use": "lề dưới nội dung Trang chủ", "code": "AppSpacing.s80" }
@@ -68,6 +78,7 @@
     "mark":       { "value": 4,   "use": "vùng tô sáng từ đích", "code": "AppRadius.mark" },
     "logo":       { "value": 9,   "code": "AppRadius.logo" },
     "iconButton": { "value": 12,  "code": "AppRadius.iconButton" },
+    "field":      { "value": 12,  "use": "ô chọn trường, khối cảnh báo, ô icon dòng Cài đặt", "code": "AppRadius.field" },
     "card":       { "value": 20,  "use": "thẻ kết quả", "code": "AppRadius.card" },
     "pill":       { "value": 999, "use": "nút, thanh tiến độ, mic", "code": "AppRadius.pill" }
   }

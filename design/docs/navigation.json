@@ -24,6 +24,32 @@
       ],
       "route": "/practice",
       "code": null
+    },
+    {
+      "name": "Cài đặt (khay trên Trang chủ)",
+      "artboard": "Settings",
+      "route": null,
+      "code": null
+    },
+    {
+      "name": "Kết nối Anki (khay trên Trang chủ)",
+      "artboard": [
+        "AnkiNotInstalled",
+        "AnkiIos",
+        "AnkiPermission",
+        "AnkiPermissionDenied",
+        "AnkiLoading",
+        "AnkiDecksEmpty",
+        "AnkiDecks",
+        "AnkiMapping",
+        "AnkiMappingMulti",
+        "AnkiMappingMissing",
+        "AnkiFieldPicker",
+        "AnkiConnected",
+        "AnkiError"
+      ],
+      "route": null,
+      "code": null
     }
   ],
   "transitions": [
@@ -94,8 +120,53 @@
     },
     {
       "from": "Trang chủ",
-      "to": "Cài đặt",
-      "trigger": "bấm ba chấm — chưa có thiết kế"
+      "to": "Cài đặt (Settings)",
+      "trigger": "bấm ba chấm; đóng: X, bấm lớp phủ, kéo xuống"
+    },
+    {
+      "from": "Cài đặt (Settings)",
+      "to": "Kết nối Anki",
+      "trigger": "bấm dòng \"Kết nối Anki\"; vào AnkiIos (iOS) / AnkiNotInstalled / AnkiPermission / AnkiLoading → AnkiDecksEmpty (lần đầu) hoặc AnkiConnected (đã kết nối)"
+    },
+    {
+      "from": "Kết nối Anki · AnkiPermission",
+      "to": "AnkiLoading / AnkiPermissionDenied",
+      "trigger": "bấm \"Cho phép\" → hộp thoại hệ thống: cho phép / từ chối"
+    },
+    {
+      "from": "Kết nối Anki · AnkiDecks",
+      "to": "AnkiLoading → AnkiMapping / AnkiMappingMulti",
+      "trigger": "bấm \"Tiếp tục\" (tắt khi chưa chọn deck)"
+    },
+    {
+      "from": "Kết nối Anki · AnkiMapping*",
+      "to": "AnkiFieldPicker",
+      "trigger": "bấm ô chọn trường (Tình huống: chọn nhiều; ô khác: chọn một)"
+    },
+    {
+      "from": "Kết nối Anki · AnkiMapping*",
+      "to": "AnkiConnected",
+      "trigger": "bấm \"Lưu\"; đồng bộ chạy ngầm (R-VAO-3)"
+    },
+    {
+      "from": "Kết nối Anki · AnkiConnected",
+      "to": "AnkiDecks / AnkiMapping*",
+      "trigger": "bấm \"Đổi deck\" / \"Đổi cách ghép\""
+    },
+    {
+      "from": "Kết nối Anki · bất kỳ bước đọc AnkiDroid",
+      "to": "AnkiError",
+      "trigger": "đọc lỗi; \"Thử lại\" → bước đó"
+    },
+    {
+      "from": "Kết nối Anki",
+      "to": "Trang chủ",
+      "trigger": "bấm X / kéo xuống; giữa chừng thì không lưu"
+    },
+    {
+      "from": "Trang chủ (chưa kết nối Anki)",
+      "to": "Kết nối Anki",
+      "trigger": "chưa có thiết kế (phiếu Trang chủ trống)"
     }
   ]
 }

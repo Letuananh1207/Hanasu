@@ -8,7 +8,7 @@ Chỉ phiên thiết kế (`/ui-design`) ghi vào thư mục này. Phiên code (
 |---|---|
 | `DESIGN.md` | thông số giao diện gốc của người dùng (chép nguyên) |
 | `tokens/design_tokens.json` | token máy đọc được, dựng từ `DESIGN.md` + HTML; `code` = tên hằng trong `lib/core/theme/` |
-| `source/` | bản xuất canvas: `canvas.json` + `Main` (Trang chủ), `Practice` (Luyện tầng 1), `Timed` (Luyện tầng 2–3), `Sentence` (kết quả) `.dc.html` |
+| `source/` | bản xuất canvas: `canvas.json` + mỗi artboard một `.dc.html` (`Main`, `Practice`, `Timed`, `Sentence`, `Fail*`, `Settings`, `Anki*`) |
 | `screens/@3x/<Man>.png` | ảnh chuẩn từng màn (chưa có) |
 | `docs/screen_specs.md` | đặc tả màn: trạng thái, số đo, luật `R-…`, chuỗi |
 | `docs/components.md` | widget dùng lại |

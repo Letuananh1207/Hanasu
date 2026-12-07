@@ -100,6 +100,104 @@
    "w": 390,
    "h": 844,
    "title": "Luyện · đã bấm \"Tôi đã nói đúng\" → chuyển thẻ"
+  },
+  "Settings.dc.html": {
+   "x": 6110,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Trang chủ · Cài đặt (khay từ nút ba chấm)"
+  },
+  "AnkiNotInstalled.dc.html": {
+   "x": 6580,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · chưa cài AnkiDroid (Android)"
+  },
+  "AnkiIos.dc.html": {
+   "x": 7050,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · iOS, chưa hỗ trợ"
+  },
+  "AnkiPermission.dc.html": {
+   "x": 7520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · chưa cấp quyền đọc AnkiDroid"
+  },
+  "AnkiPermissionDenied.dc.html": {
+   "x": 7990,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · đã từ chối quyền"
+  },
+  "AnkiLoading.dc.html": {
+   "x": 8460,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · đang tải deck / note type"
+  },
+  "AnkiDecksEmpty.dc.html": {
+   "x": 8930,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · chọn deck, chưa chọn gì"
+  },
+  "AnkiDecks.dc.html": {
+   "x": 9400,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · chọn deck, đã chọn vài deck"
+  },
+  "AnkiMapping.dc.html": {
+   "x": 9870,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · ghép trường, một note type, đoán sẵn"
+  },
+  "AnkiMappingMulti.dc.html": {
+   "x": 10340,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · ghép trường, nhiều note type (tình huống từ nhiều trường)"
+  },
+  "AnkiMappingMissing.dc.html": {
+   "x": 10810,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · ghép trường, thiếu ô bắt buộc"
+  },
+  "AnkiFieldPicker.dc.html": {
+   "x": 11280,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · chọn trường cho Tình huống (chọn nhiều)"
+  },
+  "AnkiConnected.dc.html": {
+   "x": 11750,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · đã kết nối (xem lại, đổi deck, đổi cách ghép)"
+  },
+  "AnkiError.dc.html": {
+   "x": 12220,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Kết nối Anki · đọc AnkiDroid lỗi"
   }
  },
  "order": [
@@ -115,7 +213,21 @@
   "FailDone.dc.html",
   "FailRepeatMismatch.dc.html",
   "FailDoneLast.dc.html",
-  "FailClaimed.dc.html"
+  "FailClaimed.dc.html",
+  "Settings.dc.html",
+  "AnkiNotInstalled.dc.html",
+  "AnkiIos.dc.html",
+  "AnkiPermission.dc.html",
+  "AnkiPermissionDenied.dc.html",
+  "AnkiLoading.dc.html",
+  "AnkiDecksEmpty.dc.html",
+  "AnkiDecks.dc.html",
+  "AnkiMapping.dc.html",
+  "AnkiMappingMulti.dc.html",
+  "AnkiMappingMissing.dc.html",
+  "AnkiFieldPicker.dc.html",
+  "AnkiConnected.dc.html",
+  "AnkiError.dc.html"
  ],
  "notes": {
   "t1": {
@@ -124,6 +236,13 @@
    "text": "Hanasu · luyện nói từ vựng tiếng Nhật",
    "kind": "title1",
    "maxW": 1800
+  },
+  "t2": {
+   "x": 6110,
+   "y": -260,
+   "text": "Cài đặt · Kết nối Anki",
+   "kind": "title1",
+   "maxW": 6500
   }
  },
  "designSystems": []

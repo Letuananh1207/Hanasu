@@ -11,7 +11,8 @@ Nguồn: `docs/SPEC.md` §1, `design/DESIGN.md`, `design/source/*.dc.html`. Khun
 - Nút mic 96, nền `textPrimary`, vòng ngoài 10 `surfaceMuted`, icon mic 34 → nhãn "Bắt đầu" (`button`), gap 14.
   Bấm → Luyện.
 - Chuỗi: `appTitle`, `homeCountLabel`, `homeStart`, `a11ySettings`.
-- Trạng thái chưa có thiết kế: **0 từ hôm nay**, **đang đồng bộ Anki**, **chưa kết nối Anki**.
+- Bấm ba chấm → khay **Cài đặt** (`Settings`, xem mục Cài đặt).
+- Trạng thái chưa có thiết kế: **0 từ hôm nay**, **đang đồng bộ Anki**, **chưa kết nối Anki** (phiếu `2026-12-07-trang-chu-trong.md`; lối vào luồng Kết nối Anki từ Trang chủ).
 
 ## Luyện (`Practice`, `Timed`, `Sentence`) · route `/practice`
 
@@ -82,6 +83,106 @@ Chuyển: trượt → (ngay) phát âm mẫu → chờ nhắc lại → giữ m
 - không khớp lần 1 → `FailRepeatMismatch` → `FailRepeat`; không khớp lần 2 → chấp nhận → `FailDone` / `FailDoneLast`.
 Bấm "Tôi đã nói đúng" ở bất kỳ trạng thái có nút → `FailClaimed` → thẻ tiếp theo.
 
-## Cài đặt
+## Cài đặt (`Settings`) · khay trên Trang chủ (2026-12-08.1)
 
-Nút ba chấm ở Trang chủ — **chưa có thiết kế**, SPEC chưa nói có gì.
+SPEC §1 (chỉ 2 màn) → Cài đặt **không** là màn thứ ba mà là khay đáy phủ trên Trang chủ.
+
+- Lớp phủ: Trang chủ giữ nguyên phía sau + phủ `scrim` toàn màn. Bấm lớp phủ / kéo xuống / X → đóng.
+- Khay: nền `background`, bo trên `card` 20, đáy padding 34 (`s34`). Tay kéo 36 × 4 (`sheetHandle`), nền `border`, bo `pill`,
+  cách đỉnh 8. Header (padding 4 8 8 20): tiêu đề `settingsTitle` (`brand`, 17/600) · nút Đóng 44 × 44 (icon X 22).
+- Nội dung (đã chốt): **một dòng duy nhất** "Kết nối Anki" — cao tối thiểu 64, padding 0 16 0 20, gap 14: ô icon 40 × 40
+  bo 12 nền `surfaceMuted` (icon thẻ 22) · cột (gap 2) `ankiTitle` (`button`, 16/500) + trạng thái (`caption`):
+  `ankiStatusNotConnected` / `ankiStatusConnected` · chevron phải 20 `textSecondary`. Bấm → luồng **Kết nối Anki**.
+- Chuỗi: `settingsTitle`, `ankiTitle`, `ankiStatusNotConnected`, `ankiStatusConnected`, `a11yClose`.
+- Không thêm mục nào khác (thống kê, mục tiêu ngày… — SPEC §7).
+
+## Kết nối Anki (`Anki*`) · khay cao trên Trang chủ (2026-12-08.1)
+
+Phiếu: `docs/phieu_thiet_ke/2026-12-07-ket-noi-anki.md`. Luật: R-VAO-1, R-VAO-3, R-VAO-5, R-VAO-6, R-TANG-8, SPEC §1, §7.
+Mở từ khay Cài đặt (và sau này từ Trang chủ khi chưa kết nối — phiếu Trang chủ trống).
+
+### Khung chung
+
+- Lớp phủ như Cài đặt (Trang chủ + `scrim`). Khay từ y = 48 (`sheetTop`) tới đáy, nền `background`, bo trên `card` 20.
+- Tay kéo 36 × 4 như Cài đặt. Header (padding 4 8 8 20, space-between): cột (gap 2) tiêu đề `ankiTitle` (`brand`) +
+  (tuỳ) dòng bước (`caption`): `ankiStepDecks` "Bước 1/2 · Chọn deck" / `ankiStepFields` "Bước 2/2 · Ghép trường" ·
+  nút Đóng 44 × 44. Đóng giữa chừng → không lưu gì.
+- Thân: padding 8 20 24, gap 16, cuộn dọc.
+- Footer (khi có nút): viền trên 1 `border`, padding 12 20 34, cột gap 8: **nút chính** cao 52 (`button`), bo `pill`, nền
+  `textPrimary`, chữ `onPrimary` (`button`, 16/500); **tắt**: nền `track`, chữ `textSecondary`. Dưới nút chính có thể có
+  **nút chữ** (như "Tôi đã nói đúng": `caption`, gạch chân cách 3, cao 44).
+- **Khối thông báo** (các trạng thái chặn): căn giữa, gap 16, padding 0 8 40: vòng icon 64 (`messageIcon`) nền `surfaceMuted`,
+  icon 28 nét 1.8 · tiêu đề (`situation`, 24/600) · mô tả (`body`, 15, lh 1.5, `textSecondary`).
+- **Không** có nút "Đồng bộ" ở bất kỳ đâu (R-VAO-3). **Không** hiện số thẻ đã nhập / số thẻ mỗi deck (SPEC §7).
+- Không dùng `success*`: dấu "đã kết nối", lỗi, cảnh báo đều đen/xám.
+
+### Trạng thái
+
+| Trạng thái | Artboard | Thân | Footer |
+|---|---|---|---|
+| Khay Cài đặt | `Settings` | dòng Kết nối Anki (xem mục Cài đặt) | — |
+| Chưa cài AnkiDroid (Android) | `AnkiNotInstalled` | thông báo, icon thẻ: `ankiNotInstalledTitle`, `ankiNotInstalledBody` | `ankiOpenPlayStore` (mở trang AnkiDroid trên Google Play) · nút chữ `ankiCheckAgain` (kiểm tra lại) |
+| iOS | `AnkiIos` | thông báo, icon điện thoại: `ankiIosTitle`, `ankiIosBody` | `ankiGotIt` (đóng khay) |
+| Chưa cấp quyền | `AnkiPermission` | thông báo, icon khoá: `ankiPermissionTitle`, `ankiPermissionBody` | `ankiAllow` → hộp thoại quyền hệ thống |
+| Đã từ chối quyền | `AnkiPermissionDenied` | thông báo, icon khoá: `ankiDeniedTitle`, `ankiDeniedBody` | `ankiOpenAppSettings` (mở cài đặt ứng dụng của hệ thống) · nút chữ `ankiRetry` |
+| Đang tải deck / note type | `AnkiLoading` | vòng xoay 32 (nền `track` nét 3, cung 1/4 `textPrimary`) + `ankiLoading` (`caption`), căn giữa, `role="status"`. Header có dòng bước 1/2 | — |
+| Đọc AnkiDroid lỗi | `AnkiError` | thông báo, icon cảnh báo: `ankiErrorTitle`, `ankiErrorBody` | `ankiRetry` |
+| Chọn deck — chưa chọn | `AnkiDecksEmpty` | `ankiDecksIntro` (`body`) + danh sách deck | `ankiContinue` **tắt** |
+| Chọn deck — đã chọn vài deck | `AnkiDecks` | như trên, có deck đã tích | `ankiContinue` bật → bước 2 |
+| Ghép trường — một note type, đoán sẵn | `AnkiMapping` | `ankiGuessed` · dòng `ankiNoteType` (`caption`, tên note type `label`) · 4 ô chọn trường · `ankiSituationsNote` · thẻ mẫu | `ankiSave` → lưu, chuyển `AnkiConnected` |
+| Ghép trường — nhiều note type | `AnkiMappingMulti` | tab note type · `ankiGuessed` · 4 ô · ghi chú · thẻ mẫu. Ví dụ tình huống lấy từ 3 trường | `ankiSave` |
+| Ghép trường — thiếu ô bắt buộc | `AnkiMappingMissing` | tab (note type đang xem: "· chưa ghép") · khối cảnh báo `ankiUnmappedWarning` · ô `ankiFieldMeaning` báo lỗi | `ankiSave` **vẫn bật** (đã chốt): lưu được, thẻ của note type chưa ghép đủ không vào app (R-VAO-5) |
+| Chọn trường cho Tình huống | `AnkiFieldPicker` | khay con (từ y = 120) phủ trên bước ghép + `scrim`: tiêu đề `ankiPickerTitle` + dòng note type (`ankiNoteType`) · `ankiPickerSituationsHint` · danh sách trường **chọn nhiều** | `ankiDone` |
+| Đã kết nối | `AnkiConnected` | dấu đã kết nối · khối Deck · khối Cách ghép · 2 dòng thông tin | — (đóng bằng X) |
+
+### Phần tử
+
+- **Danh sách deck** (`role="group"`): mỗi dòng `role="checkbox"`, cao tối thiểu 52 (`listRow`), gap 12, viền dưới 1 `border`:
+  ô tích tròn 22 (`badge`) · tên deck (`body` cỡ 15, màu `textPrimary`) + (tuỳ) dòng phụ (`caption`).
+  - Tên `Cha::Con` hiện dạng cây: deck con thụt 34 (`s34`), chỉ hiện phần tên con. Thứ tự như AnkiDroid.
+  - Ô tích: **chưa chọn** — viền 1.5 `border`, nền trong; **đã chọn** — nền `textPrimary`, dấu tích `onPrimary` 14 nét 2.5;
+    **gồm theo cha** — nền `track`, dấu tích `textSecondary`, tên `textSecondary`, `aria-disabled` (không bỏ chọn riêng được).
+  - Deck cha đã chọn có dòng phụ `ankiDeckChildren` ("Gồm 3 deck con" — đếm deck, không phải số thẻ).
+- **Tab note type** (`role="tablist"`, chỉ khi ≥ 2 note type trong các deck đã chọn): nút cao 44, padding 0 16, bo `pill`, chữ
+  15/500; chọn: nền `textPrimary`, chữ `onPrimary`; chưa chọn: nền `background`, viền 1 `border`. Note type chưa ghép đủ:
+  thêm " · `ankiNoteTypeUnmapped`" (chữ 400, mờ 75%). Cuộn ngang nếu tràn.
+- **Ô chọn trường** (gap 6): nhãn (`label`, 14/500) — ô không bắt buộc thêm ` ankiOptional` (`textSecondary`, 400) ·
+  nút chọn cao tối thiểu 48, padding 8 12 8 14, bo `field` 12, nền `surface`, chevron xuống 18 `textSecondary`.
+  - Có giá trị: tên trường Anki (15, `textPrimary`). Trống: `ankiChooseField` (`textSecondary`).
+  - **Lỗi** (ô bắt buộc trống khi note type đang ghép dở): viền 1.5 `textPrimary` + dòng dưới (icon cảnh báo 16 + `ankiFieldRequired`, 14/500).
+  - 4 ô theo thứ tự: `ankiFieldTarget` (bắt buộc) · `ankiFieldMeaning` (bắt buộc) · `ankiFieldReading` (không bắt buộc) ·
+    `ankiFieldSituations` (không bắt buộc, **chọn nhiều**: giá trị là các chip cao 28, padding 0 10, bo `pill`, nền
+    `background`, viền 1 `border`, chữ 14, gap 6, xuống dòng khi tràn).
+  - Bấm ô 1 trường → khay con chọn **một** trường (như `AnkiFieldPicker` nhưng ô tích là chọn một, chọn xong tự đóng).
+    Bấm ô Tình huống → `AnkiFieldPicker` (chọn nhiều, nút `ankiDone`).
+- **Ghi chú tình huống** (`ankiSituationsNote`, `caption` 14, lh 1.5) ngay dưới ô Tình huống; cụm "ít nhất 3 tình huống" in
+  `textPrimary` 500 (R-TANG-8, R-VAO-6).
+- **Thẻ mẫu** (`aria-label` = `ankiPreviewLabel`): nền `surface`, bo `card` 20, padding 18, gap 8: `ankiPreviewLabel` (`caption`) ·
+  từ đích (Noto Sans JP 24/500, lh 1.3) + cách đọc (Noto Sans JP 15 `textSecondary`) cùng hàng, canh baseline, gap 10 ·
+  nghĩa (15/500) · danh sách tình huống đánh số (14, lh 1.5, `textSecondary`). Lấy **một thẻ thật** trong deck đã chọn của note
+  type đang xem, theo cách ghép hiện tại; đổi ô → thẻ mẫu đổi ngay. Đã bỏ thẻ HTML (R-VAO-5).
+- **Khối cảnh báo** (`role="note"`): nền `surface`, bo 12, padding 12 14, gap 10: icon cảnh báo 18 + chữ 14 lh 1.5 `textPrimary`.
+- **Dòng trường trong `AnkiFieldPicker`**: như dòng deck, cao tối thiểu 56: ô tích · tên trường (15) + giá trị mẫu của thẻ mẫu
+  (`caption`, một dòng, cắt "…"; trường trống hiện `ankiFieldEmptySample`).
+- **`AnkiConnected`**: dòng đầu (gap 8): vòng 22 `textPrimary` dấu tích trắng + `ankiConnected` (`bodyStrong`). Hai khối
+  (gap 8, viền dưới 1 `border`, đệm dưới 16): hàng tiêu đề (`ankiDecksHeading` / `ankiMappingHeading`, 14/500 `textSecondary`)
+  + nút chữ bên phải `ankiChangeDecks` / `ankiChangeMapping` (15/500 `textPrimary`, gạch chân, cao 44) → về bước 1 / bước 2
+  với lựa chọn hiện tại · các dòng (15, lh 1.5): tên deck (+ ` ankiIncludesChildren` xám) / "`<note type>` · `<các trường>`"
+  (phần trường `textSecondary`; chưa ghép → `ankiNoteTypeUnmapped`). Cuối: 2 dòng thông tin (icon 18 + `caption`):
+  `ankiAutoSync` (icon đồng bộ), `ankiMatureOnly` (icon thẻ, R-VAO-1).
+
+### Chuyển
+
+`Settings` → (kiểm tra) → `AnkiIos` (iOS) · `AnkiNotInstalled` · `AnkiPermission` · `AnkiLoading` → `AnkiDecksEmpty` (lần đầu)
+hoặc `AnkiConnected` (đã kết nối). `AnkiPermission` → hộp thoại hệ thống → cho phép: `AnkiLoading`; từ chối: `AnkiPermissionDenied`.
+`AnkiDecks` → `ankiContinue` → `AnkiLoading` (đọc note type) → `AnkiMapping` / `AnkiMappingMulti` → `ankiSave` → `AnkiConnected`.
+Đọc lỗi ở bất kỳ bước → `AnkiError` → `ankiRetry` → bước đó. Sau khi lưu, đồng bộ chạy ngầm (R-VAO-3); khay không chờ.
+
+Chuỗi: `ankiTitle`, `ankiStepDecks`, `ankiStepFields`, `ankiNotInstalledTitle`, `ankiNotInstalledBody`, `ankiOpenPlayStore`,
+`ankiCheckAgain`, `ankiIosTitle`, `ankiIosBody`, `ankiGotIt`, `ankiPermissionTitle`, `ankiPermissionBody`, `ankiAllow`,
+`ankiDeniedTitle`, `ankiDeniedBody`, `ankiOpenAppSettings`, `ankiRetry`, `ankiLoading`, `ankiErrorTitle`, `ankiErrorBody`,
+`ankiDecksIntro`, `ankiDeckChildren`, `ankiContinue`, `ankiGuessed`, `ankiNoteType`, `ankiFieldTarget`, `ankiFieldMeaning`,
+`ankiFieldReading`, `ankiFieldSituations`, `ankiOptional`, `ankiChooseField`, `ankiFieldRequired`, `ankiSituationsNote`,
+`ankiPreviewLabel`, `ankiSave`, `ankiNoteTypeUnmapped`, `ankiUnmappedWarning`, `ankiPickerTitle`, `ankiPickerSituationsHint`,
+`ankiDone`, `ankiFieldEmptySample`, `ankiConnected`, `ankiDecksHeading`, `ankiMappingHeading`, `ankiChangeDecks`,
+`ankiChangeMapping`, `ankiIncludesChildren`, `ankiAutoSync`, `ankiMatureOnly`, `a11yClose`.

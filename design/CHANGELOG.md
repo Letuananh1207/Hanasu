@@ -3,6 +3,29 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.1 · Cài đặt (khay) · Kết nối Anki — chọn deck, ghép trường
+
+- Loại: giao diện · chuỗi · token · luồng
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-07-ket-noi-anki.md` · `docs/phieu_thiet_ke/2026-12-07-cai-dat.md` (nội dung
+  Cài đặt chốt: chỉ một mục "Kết nối Anki")
+- Luật: R-VAO-1, R-VAO-3, R-VAO-5, R-VAO-6, R-TANG-8, SPEC §1, §7
+- Màn: Trang chủ — khay đáy, không thêm màn thứ ba:
+  - `Settings`: khay Cài đặt từ nút ba chấm, một dòng "Kết nối Anki" + trạng thái;
+  - luồng Kết nối Anki (khay cao, 2 bước): `AnkiNotInstalled`, `AnkiIos`, `AnkiPermission`, `AnkiPermissionDenied`,
+    `AnkiLoading`, `AnkiDecksEmpty`, `AnkiDecks`, `AnkiMapping`, `AnkiMappingMulti`, `AnkiMappingMissing`,
+    `AnkiFieldPicker`, `AnkiConnected`, `AnkiError`.
+- Quyết định: không nút Đồng bộ; không số thẻ; "Lưu" vẫn bật khi còn note type chưa ghép đủ (thẻ của nó không vào app);
+  ô không bắt buộc ghi "(không bắt buộc)"; không dùng màu `success*`.
+- Widget mới: khay đáy (thấp / cao / con), nút chính 52, nút chữ, khối thông báo, dòng chọn (ô tích tròn), ô chọn trường,
+  tab note type, thẻ mẫu, khối cảnh báo, vòng xoay tải.
+- Token mới: `color.scrim`, `text.label`, `size.buttonHeight`, `size.listRow`, `size.sheetTop`, `size.sheetHandle`,
+  `size.messageIcon`, `spacing.s2`, `spacing.s6`, `spacing.s34`, `radius.field`.
+- Chuỗi mới: `settingsTitle`, `ankiTitle`, `ankiStatus*`, `ankiStep*` và các khoá `anki…` khác (xem `docs/screen_specs.md`).
+- File: `source/canvas.json`, `source/Settings.dc.html`, `source/Anki*.dc.html` (13 file), `docs/screen_specs.md`,
+  `docs/components.md`, `docs/navigation.json`, `l10n/vi.arb`, `tokens/design_tokens.json`.
+- Ảnh màn: chưa có ảnh.
+- Còn mở: lối vào luồng từ Trang chủ khi chưa kết nối (phiếu `2026-12-07-trang-chu-trong.md`).
+
 ## 2026-12-07.3 · Luyện · kết quả trượt — "Tôi đã nói đúng", nhắc lại chưa khớp, trượt lần 3
 
 - Loại: giao diện · chuỗi · luồng

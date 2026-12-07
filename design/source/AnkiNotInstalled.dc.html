@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hanasu – Kết nối Anki · chưa cài AnkiDroid (Android)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1A1A1A;text-decoration:none}a:hover{color:#000}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1A1A1A; font-family: Inter, 'Noto Sans JP', system-ui, sans-serif; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+    <header style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 32px; height: 32px; border-radius: 9px; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans JP'; font-weight: 700; font-size: 16px">話</div>
+        <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Hanasu</span>
+      </div>
+      <span style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #5F5F5F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>
+    </header>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 32px 80px">
+      <span style="font-size: 64px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">0</span>
+      <span style="font-size: 17px; color: #5F5F5F">từ để nói hôm nay</span>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(26, 26, 26, 0.4)"></div>
+  <section role="dialog" aria-label="Kết nối Anki" style="position: absolute; left: 0; right: 0; top: 48px; bottom: 0; background: #FFFFFF; border-radius: 20px 20px 0 0; display: flex; flex-direction: column">
+    <div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 999px; background: #E7E7E4; margin-top: 8px"></div>
+    <header style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px 8px 20px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Kết nối Anki</h1>
+        
+      </div>
+      <button aria-label="Đóng" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #1A1A1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </header>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 8px 20px 24px; overflow: hidden">
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 0 8px 40px">
+        <span style="width: 64px; height: 64px; border-radius: 999px; background: #F3F3F1; display: flex; align-items: center; justify-content: center; color: #1A1A1A"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="2.5"></rect><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"></path></svg></span>
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; line-height: 1.4; letter-spacing: -0.01em">Cần cài AnkiDroid</h2>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5F5F5F">Hanasu lấy từ bạn đã thuộc trong AnkiDroid. Cài AnkiDroid và đồng bộ bộ thẻ của bạn vào máy này, rồi quay lại đây.</p>
+        
+      </div>
+    </div>
+    <footer style="display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 20px 34px; border-top: 1px solid #E7E7E4"><button style="height: 52px; border: 0; border-radius: 999px; background: #1A1A1A; color: #FFFFFF; font-size: 16px; font-weight: 500">Mở Google Play</button><button style="height: 44px; padding: 0; border: 0; background: transparent; font-size: 14px; color: #5F5F5F; text-decoration: underline; text-underline-offset: 3px">Tôi đã cài, kiểm tra lại</button></footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

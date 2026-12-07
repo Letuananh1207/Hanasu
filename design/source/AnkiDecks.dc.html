@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hanasu – Kết nối Anki · chọn deck, đã chọn vài deck</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1A1A1A;text-decoration:none}a:hover{color:#000}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1A1A1A; font-family: Inter, 'Noto Sans JP', system-ui, sans-serif; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+    <header style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 32px; height: 32px; border-radius: 9px; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans JP'; font-weight: 700; font-size: 16px">話</div>
+        <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Hanasu</span>
+      </div>
+      <span style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #5F5F5F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>
+    </header>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 32px 80px">
+      <span style="font-size: 64px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">0</span>
+      <span style="font-size: 17px; color: #5F5F5F">từ để nói hôm nay</span>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(26, 26, 26, 0.4)"></div>
+  <section role="dialog" aria-label="Kết nối Anki" style="position: absolute; left: 0; right: 0; top: 48px; bottom: 0; background: #FFFFFF; border-radius: 20px 20px 0 0; display: flex; flex-direction: column">
+    <div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 999px; background: #E7E7E4; margin-top: 8px"></div>
+    <header style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px 8px 20px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Kết nối Anki</h1>
+        <span style="font-size: 14px; color: #5F5F5F">Bước 1/2 · Chọn deck</span>
+      </div>
+      <button aria-label="Đóng" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #1A1A1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </header>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 8px 20px 24px; overflow: hidden">
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5F5F5F">Chọn deck có từ bạn muốn luyện nói. Chọn deck cha là gồm cả deck con.</p>
+        <div role="group" aria-label="Deck" style="display: flex; flex-direction: column">
+        <div role="checkbox" aria-checked="false" tabindex="0" style="display: flex; align-items: center; gap: 12px; min-height: 52px;  border-bottom: 1px solid #E7E7E4">
+          <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; box-sizing: border-box; border-radius: 999px; border: 1.5px solid #E7E7E4"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; color: #1A1A1A">Mặc định</span></div>
+        </div>
+        <div role="checkbox" aria-checked="true" tabindex="0" style="display: flex; align-items: center; gap: 12px; min-height: 52px;  border-bottom: 1px solid #E7E7E4">
+          <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 999px; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; color: #1A1A1A">Tiếng Nhật</span><span style="font-size: 14px; color: #5F5F5F">Gồm 3 deck con</span></div>
+        </div>
+        <div role="checkbox" aria-checked="true" aria-disabled="true" tabindex="0" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding-left: 34px; border-bottom: 1px solid #E7E7E4">
+          <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 999px; background: #EFEFEC; color: #5F5F5F; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; color: #5F5F5F">N3</span></div>
+        </div>
+        <div role="checkbox" aria-checked="true" aria-disabled="true" tabindex="0" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding-left: 34px; border-bottom: 1px solid #E7E7E4">
+          <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 999px; background: #EFEFEC; color: #5F5F5F; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; color: #5F5F5F">N2</span></div>
+        </div>
+        <div role="checkbox" aria-checked="true" aria-disabled="true" tabindex="0" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding-left: 34px; border-bottom: 1px solid #E7E7E4">
+          <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 999px; background: #EFEFEC; color: #5F5F5F; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; color: #5F5F5F">Từ vựng sách</span></div>
+        </div>
+        <div role="checkbox" aria-checked="true" tabindex="0" style="display: flex; align-items: center; gap: 12px; min-height: 52px;  border-bottom: 1px solid #E7E7E4">
+          <span aria-hidden="true" style="width: 22px; height: 22px; flex-shrink: 0; border-radius: 999px; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; color: #1A1A1A">Kanji</span></div>
+        </div>
+        </div>
+    </div>
+    <footer style="display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 20px 34px; border-top: 1px solid #E7E7E4"><button style="height: 52px; border: 0; border-radius: 999px; background: #1A1A1A; color: #FFFFFF; font-size: 16px; font-weight: 500">Tiếp tục</button></footer>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
