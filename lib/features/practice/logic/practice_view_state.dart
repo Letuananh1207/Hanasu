@@ -1,5 +1,3 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 /// Đề bài theo tầng (R-CHAM-1): tầng 1–2 nghĩa tiếng Việt, tầng 3 tình huống tiếng Việt.
 enum PromptKind { meaning, situation }
 
@@ -103,6 +101,3 @@ final class PracticeViewState {
   final String target;
   final String reading;
 }
-
-/// Trạng thái màn Luyện. null = chưa có thẻ nào (chưa có logic thẻ / Anki — và trạng thái hết phiên chưa có thiết kế).
-final practiceViewProvider = Provider<PracticeViewState?>((ref) => null);

@@ -1,7 +1,8 @@
 # Tầng logic (`features/<f>/logic/`)
 
-Chưa có code mẫu trong dự án — mẫu dưới là quy ước đã chốt (Riverpod 3, không codegen). Khi tính năng đầu tiên có
-logic thật, thay mẫu bằng trích từ code và ghi đường dẫn file gốc.
+Code mẫu thật: logic thuần `lib/features/practice/logic/grading.dart`, `session.dart`, `repeat_step.dart`; notifier
+`lib/features/practice/logic/practice_notifier.dart` (AsyncNotifier.autoDispose, nối kho + speech qua provider);
+đồng hồ `lib/core/utils/clock.dart` (`clockProvider`, `studyDay` — ngày học bắt đầu 4:00). Mẫu dưới là dạng rút gọn.
 
 ## Quy tắc
 

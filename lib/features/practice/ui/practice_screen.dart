@@ -13,6 +13,7 @@ import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/result_card.dart';
 import '../../../core/widgets/timer_ring.dart';
 import '../../../l10n/gen/app_localizations.dart';
+import '../logic/practice_notifier.dart';
 import '../logic/practice_view_state.dart';
 
 /// Màn Luyện (design `Practice`, `Timed`, `Sentence`, `Fail*`): đề bài, mic giữ để nói, Gợi ý; kết quả hiện tại chỗ.
@@ -59,8 +60,20 @@ class PracticeScreen extends ConsumerWidget {
             ),
             // Chưa có thẻ: trạng thái trống / hết phiên chưa có thiết kế — chỉ còn header.
             if (view != null) ...[
-              Expanded(child: _Body(view)),
-              _Footer(view),
+              Expanded(
+                child: _Body(
+                  view,
+                  onReplay: () => ref.read(practiceProvider.notifier).replayModel(),
+                  onClaimCorrect: () =>
+                      ref.read(practiceProvider.notifier).claimCorrect(),
+                ),
+              ),
+              _Footer(
+                view,
+                onHoldStart: () => ref.read(practiceProvider.notifier).holdStart(),
+                onHoldEnd: () => ref.read(practiceProvider.notifier).holdEnd(),
+                onHint: () => ref.read(practiceProvider.notifier).openHint(),
+              ),
             ],
           ],
         ),
@@ -70,9 +83,11 @@ class PracticeScreen extends ConsumerWidget {
 }
 
 class _Body extends StatelessWidget {
-  const _Body(this.view);
+  const _Body(this.view, {this.onReplay, this.onClaimCorrect});
 
   final PracticeViewState view;
+  final VoidCallback? onReplay;
+  final VoidCallback? onClaimCorrect;
 
   @override
   Widget build(BuildContext context) {
@@ -111,8 +126,9 @@ class _Body extends StatelessWidget {
           ],
           if (phase.isFail) ...[
             const SizedBox(height: AppSpacing.s28),
-            // TODO(logic phiên): nối loa → phát lại âm mẫu, "Tôi đã nói đúng" → R-CHAM-9 / R-NHAC-4.
             FailResultCard(
+              onReplay: onReplay,
+              onClaimCorrect: onClaimCorrect,
               target: view.target,
               reading: view.reading,
               mark: phase == PracticePhase.failClaimed
@@ -136,9 +152,12 @@ class _Body extends StatelessWidget {
 }
 
 class _Footer extends StatelessWidget {
-  const _Footer(this.view);
+  const _Footer(this.view, {this.onHoldStart, this.onHoldEnd, this.onHint});
 
   final PracticeViewState view;
+  final VoidCallback? onHoldStart;
+  final VoidCallback? onHoldEnd;
+  final VoidCallback? onHint;
 
   @override
   Widget build(BuildContext context) {
@@ -167,8 +186,9 @@ class _Footer extends StatelessWidget {
             (phase == PracticePhase.waiting ||
                 phase == PracticePhase.listening));
     final micEnabled = !phase.isFail || phase.micEnabledInFail;
-    // TODO(logic phiên): nối giữ mic → thu âm/chấm, nhắc lại (R-NHAC-2) và Gợi ý → mở gợi ý (R-CHAM-3, R-CHAM-6).
     final mic = MicButton.practice(
+      onHoldStart: onHoldStart,
+      onHoldEnd: onHoldEnd,
       ring: micEnabled && !timed,
       enabled: micEnabled,
       semanticLabel: l10n.practiceHoldToSpeak,
@@ -197,7 +217,8 @@ class _Footer extends StatelessWidget {
           // Không có Gợi ý sau khi trượt (design Fail*).
           if (!phase.isFail) ...[
             SizedBox(height: timed ? AppSpacing.s16 : AppSpacing.s20),
-            const HintButton(),
+            // Nội dung gợi ý đã mở: chờ thiết kế (docs/phieu_thiet_ke/2026-12-07-goi-y-da-mo.md).
+            HintButton(onPressed: onHint),
           ],
         ],
       ),

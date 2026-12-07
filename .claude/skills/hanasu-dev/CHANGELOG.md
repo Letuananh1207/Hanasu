@@ -2,3 +2,4 @@
 
 - 2026-12-07: Tạo bộ chuẩn. Feature-first + Riverpod 3 + go_router + gen-l10n (vi). Quy tắc E: LAYER, UIIMPORT, STRUCT. W: CROSS, COLOR, FONT, STRING, LONG.
 - 2026-12-07: Theo tài liệu gốc (docs/SPEC.md, design/DESIGN.md): token mới AppColors/AppTextStyles/AppFonts/AppSpacing(sNN)/AppRadius/AppSizes; mẫu tầng logic/data dùng Card, CardRepository; bỏ ví dụ tự bịa.
+- 2026-12-07: logic_layer trỏ code mẫu thật (practice/logic, core/utils/clock).

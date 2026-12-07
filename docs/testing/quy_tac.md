@@ -23,74 +23,76 @@ Mẫu một nhóm:
 | R-XX-1 | … | … | sửa |
 ```
 
-Trạng thái lúc lập sổ (2026-12-07): chưa có code nghiệp vụ → mọi quy tắc `sửa`.
+Trạng thái lúc lập sổ (2026-12-07): chưa có code nghiệp vụ → mọi quy tắc `sửa`. Logic lõi (2026-12-07,
+`docs/tasks/2026-12-07-logic-loi.md`): còn `sửa` là phần cần dịch vụ thật — đồng bộ Anki, bộ so khớp hình thái,
+nội dung gợi ý, log speech-to-text.
 
 ## Đầu vào (R-VAO) — SPEC §3
 
 | Mã | Quy tắc | Ví dụ | App |
 |---|---|---|---|
-| R-VAO-1 | Thẻ Anki được vào app khi interval ≥ 21 ngày [TK] | interval 21 → vào; interval 20 → không vào | sửa |
-| R-VAO-2 | Tối đa 5 từ mới mỗi ngày; số còn lại chờ sang hôm sau [TK] | ngày 1 có 8 thẻ đủ điều kiện → 5 thẻ vào ngày 1, 3 thẻ vào ngày 2 | sửa |
+| R-VAO-1 | Thẻ Anki được vào app khi interval ≥ 21 ngày [TK] | interval 21 → vào; interval 20 → không vào | ok |
+| R-VAO-2 | Tối đa 5 từ mới mỗi ngày; số còn lại chờ sang hôm sau [TK] | ngày 1 có 8 thẻ đủ điều kiện → 5 thẻ vào ngày 1, 3 thẻ vào ngày 2 | ok |
 | R-VAO-3 | Đồng bộ với Anki tự động, chạy ngầm, không cần người dùng bấm | không có nút "Đồng bộ"; thẻ mature mới tự xuất hiện ở lần mở app sau | sửa |
-| R-VAO-4 | Thẻ là từ hoặc cụm; từ đích là cả cụm | thẻ `気を配る` → từ đích `気を配る`, không phải `配る` | sửa |
+| R-VAO-4 | Thẻ là từ hoặc cụm; từ đích là cả cụm | thẻ `気を配る` → từ đích `気を配る`, không phải `配る` | ok |
 
 ## Đề bài và chấm điểm (R-CHAM) — SPEC §1, §4
 
 | Mã | Quy tắc | Ví dụ | App |
 |---|---|---|---|
-| R-CHAM-1 | Đề bài: tầng 1–2 là nghĩa tiếng Việt; tầng 3 là một tình huống tiếng Việt | `諦める` tầng 2 → "từ bỏ, bỏ cuộc"; tầng 3 → "Kể rằng bạn từng định học tiếng Hàn, nhưng giữa chừng thì bỏ." | sửa |
-| R-CHAM-2 | Tầng 3: mỗi ngày đạt dùng một tình huống khác (thẻ có ≥ 3 tình huống) | đạt ngày 4 với tình huống A → ngày 11 dùng B, ngày 25 dùng C | sửa |
+| R-CHAM-1 | Đề bài: tầng 1–2 là nghĩa tiếng Việt; tầng 3 là một tình huống tiếng Việt | `諦める` tầng 2 → "từ bỏ, bỏ cuộc"; tầng 3 → "Kể rằng bạn từng định học tiếng Hàn, nhưng giữa chừng thì bỏ." | ok |
+| R-CHAM-2 | Tầng 3: mỗi ngày đạt dùng một tình huống khác (thẻ có ≥ 3 tình huống) | đạt ngày 4 với tình huống A → ngày 11 dùng B, ngày 25 dùng C | ok |
 | R-CHAM-3 | Đạt khi speech-to-text tìm thấy từ đích trước khi hết giờ, so theo **dạng gốc** (phân tích hình thái) và **cách đọc**, không so mặt chữ | đích `諦める`: nói "途中で諦めました" → đạt; nói "あきらめた" → đạt; nói "やめました" → chưa đạt | sửa |
 | R-CHAM-4 | Không chấm ngữ pháp, không chấm phát âm | "途中で諦めるました" (chia sai) vẫn đạt vì có `諦める` | sửa |
-| R-CHAM-5 | Giới hạn thời gian cố định: tầng 1 không có · tầng 2: 3 giây · tầng 3: 8 giây [TK] | tầng 2 nói đúng ở giây 3,5 → trượt; tầng 1 nói đúng ở giây 30 → đạt | sửa |
+| R-CHAM-5 | Giới hạn thời gian cố định: tầng 1 không có · tầng 2: 3 giây · tầng 3: 8 giây [TK] | tầng 2 nói đúng ở giây 3,5 → trượt; tầng 1 nói đúng ở giây 30 → đạt | ok |
 | R-CHAM-6 | Gợi ý có 3 mức, mở lần lượt: âm đầu → bộ kanji → số mora | `諦める`: mức 1 "あ…" · mức 2 bộ `言` · mức 3 "5 mora" | sửa |
-| R-CHAM-7 | Trượt khi đã mở hết 3 gợi ý mà chưa nói được, hoặc hết giờ | tầng 3, hết 8 giây chưa có từ đích → trượt | sửa |
+| R-CHAM-7 | Trượt khi đã mở hết 3 gợi ý mà chưa nói được, hoặc hết giờ | tầng 3, hết 8 giây chưa có từ đích → trượt | ok |
 | R-CHAM-8 | Phải nói thành tiếng; không có nút tự đánh giá ("Good"), nút Bỏ qua hay Tiếp. Ngoại lệ duy nhất: nút "Tôi đã nói đúng" ở màn trượt (R-CHAM-9) | màn Luyện lúc chờ nói / đang nghe / đạt chỉ có Đóng, mic, Gợi ý | ok |
-| R-CHAM-9 | Nút chữ nhỏ "Tôi đã nói đúng" **chỉ** hiện trên màn trượt. Bấm → kết quả trượt được **thay hẳn** bằng đạt nhờ gợi ý (R-TANG-3, R-LICH-4): không lùi tầng, không reset `intervalStep` / `tier3PassDays`, không chèn lại trong phiên, gặp lại hôm sau. Không bao giờ giúp lên tầng | tầng 3, `intervalStep` 2, `tier3PassDays` 1, trượt vì STT nghe sai, bấm "Tôi đã nói đúng" ngày 11 → vẫn tầng 3, `intervalStep` 2, `tier3PassDays` 1, không quay lại trong phiên, đến hạn ngày 12 | sửa |
+| R-CHAM-9 | Nút chữ nhỏ "Tôi đã nói đúng" **chỉ** hiện trên màn trượt. Bấm → kết quả trượt được **thay hẳn** bằng đạt nhờ gợi ý (R-TANG-3, R-LICH-4): không lùi tầng, không reset `intervalStep` / `tier3PassDays`, không chèn lại trong phiên, gặp lại hôm sau. Không bao giờ giúp lên tầng. Bấm ở **lần làm lại** trong phiên (thẻ đã trượt lần đầu) → chỉ cho thẻ rời phiên, kết quả trượt lần đầu giữ nguyên (R-TANG-5) | tầng 3, `intervalStep` 2, `tier3PassDays` 1, trượt vì STT nghe sai, bấm "Tôi đã nói đúng" ngày 11 → vẫn tầng 3, `intervalStep` 2, `tier3PassDays` 1, không quay lại trong phiên, đến hạn ngày 12 | ok |
 | R-CHAM-10 | Chỉ ghi log **văn bản** speech-to-text nghe được (để chỉnh bộ so khớp sau này); không lưu âm thanh | nói "途中で諦めました" → log có chuỗi đó; không có file âm thanh nào được lưu | sửa |
 
 ## Chuyển tầng (R-TANG) — SPEC §5
 
 | Mã | Quy tắc | Ví dụ | App |
 |---|---|---|---|
-| R-TANG-1 | Đạt, không dùng gợi ý → lên một tầng | tầng 1 đạt không gợi ý → tầng 2; tầng 2 đạt trong 3 giây không gợi ý → tầng 3 | sửa |
-| R-TANG-2 | Ở tầng 3, đạt không gợi ý → tính thêm một ngày đạt (`tier3PassDays` + 1) | tầng 3, `tier3PassDays` 1 → đạt → 2 | sửa |
-| R-TANG-3 | Đạt nhờ gợi ý → giữ nguyên tầng, gặp lại ngày hôm sau | tầng 2, mở 1 gợi ý rồi đạt ngày 5 → vẫn tầng 2, đến hạn ngày 6 | sửa |
-| R-TANG-4 | Trượt → phát âm mẫu, người học nhắc lại thành tiếng một lần, thẻ được chèn lại trong phiên (R-PHIEN-1); lùi một tầng (tầng 1 giữ nguyên). Trượt ở tầng 3 → về tầng 2 và `tier3PassDays` = 0 (lên lại tầng 3 phải đạt đủ 3 ngày mới) | tầng 3, `tier3PassDays` 2, trượt → tầng 2, `tier3PassDays` 0; tầng 1 trượt → tầng 1 | sửa |
-| R-TANG-5 | Mỗi thẻ chỉ được tính một lần mỗi phiên; làm lại sau khi trượt không giúp lên tầng | tầng 2 trượt (→ tầng 1), làm lại trong phiên đạt không gợi ý → vẫn tầng 1 | sửa |
-| R-TANG-6 | Tốt nghiệp khi đạt tầng 3 không gợi ý ở 3 ngày khác nhau, mỗi lần một tình huống khác | đạt tầng 3 ngày 4 (A), 11 (B), 25 (C) → `graduated` | sửa |
-| R-TANG-7 | Sau tốt nghiệp: kiểm tra lại sau 30 ngày, đề tầng 3. Đạt (kể cả nhờ gợi ý) → vẫn `graduated`, khoảng tới lần kiểm tra sau nhân đôi 30 → 60 → 120 → 240 ngày… Trượt → về tầng 2 [TK] | tốt nghiệp ngày 25 → kiểm tra ngày 55; đạt → ngày 115; đạt nhờ gợi ý → ngày 235; trượt ở lần nào → tầng 2 | sửa |
+| R-TANG-1 | Đạt, không dùng gợi ý → lên một tầng | tầng 1 đạt không gợi ý → tầng 2; tầng 2 đạt trong 3 giây không gợi ý → tầng 3 | ok |
+| R-TANG-2 | Ở tầng 3, đạt không gợi ý → tính thêm một ngày đạt (`tier3PassDays` + 1) | tầng 3, `tier3PassDays` 1 → đạt → 2 | ok |
+| R-TANG-3 | Đạt nhờ gợi ý → giữ nguyên tầng, gặp lại ngày hôm sau | tầng 2, mở 1 gợi ý rồi đạt ngày 5 → vẫn tầng 2, đến hạn ngày 6 | ok |
+| R-TANG-4 | Trượt → phát âm mẫu, người học nhắc lại thành tiếng một lần, thẻ được chèn lại trong phiên (R-PHIEN-1); lùi một tầng (tầng 1 giữ nguyên). Trượt ở tầng 3 → về tầng 2 và `tier3PassDays` = 0 (lên lại tầng 3 phải đạt đủ 3 ngày mới) | tầng 3, `tier3PassDays` 2, trượt → tầng 2, `tier3PassDays` 0; tầng 1 trượt → tầng 1 | ok |
+| R-TANG-5 | Mỗi thẻ chỉ được tính một lần mỗi phiên; làm lại sau khi trượt không giúp lên tầng | tầng 2 trượt (→ tầng 1), làm lại trong phiên đạt không gợi ý → vẫn tầng 1 | ok |
+| R-TANG-6 | Tốt nghiệp khi đạt tầng 3 không gợi ý ở 3 ngày khác nhau, mỗi lần một tình huống khác | đạt tầng 3 ngày 4 (A), 11 (B), 25 (C) → `graduated` | ok |
+| R-TANG-7 | Sau tốt nghiệp: kiểm tra lại sau 30 ngày, đề tầng 3. Đạt (kể cả nhờ gợi ý) → vẫn `graduated`, khoảng tới lần kiểm tra sau nhân đôi 30 → 60 → 120 → 240 ngày… Trượt → về tầng 2 [TK] | tốt nghiệp ngày 25 → kiểm tra ngày 55; đạt → ngày 115; đạt nhờ gợi ý → ngày 235; trượt ở lần nào → tầng 2 | ok |
 
 ## Lịch ôn (R-LICH) — SPEC §6
 
 | Mã | Quy tắc | Ví dụ | App |
 |---|---|---|---|
-| R-LICH-1 | Sau mỗi lần đạt không gợi ý, khoảng cách đến lần gặp sau theo dãy 1 → 3 → 7 → 14 ngày [TK] | đạt ngày 0 → hạn ngày 1; đạt ngày 1 → hạn ngày 4; đạt ngày 4 → hạn ngày 11; đạt ngày 11 → hạn ngày 25 | sửa |
-| R-LICH-2 | Trượt → gặp lại sau 1 ngày và **reset** khoảng ôn: `intervalStep` = 0 | `intervalStep` 2 (đang 7 ngày), trượt ngày 7 → đến hạn ngày 8, `intervalStep` 0 → lần đạt sau hẹn 1 ngày | sửa |
-| R-LICH-3 | Đường suôn sẻ: tầng 1 → tốt nghiệp sau 5 lần gặp, khoảng 25 ngày | gặp ngày 0 (t1), 1 (t2), 4 (t3), 11 (t3), 25 (t3) → tốt nghiệp ngày 25 | sửa |
-| R-LICH-4 | Đạt nhờ gợi ý → gặp lại sau 1 ngày, **giữ nguyên** `intervalStep` và `tier3PassDays` | tầng 3, `intervalStep` 2, `tier3PassDays` 1, đạt nhờ gợi ý ngày 11 → đến hạn ngày 12, vẫn `intervalStep` 2, `tier3PassDays` 1 | sửa |
-| R-LICH-5 | Ngày mới bắt đầu lúc **4:00 sáng** theo giờ máy (giống Anki) — áp cho đến hạn, từ mới mỗi ngày, ngày đạt tầng 3 | học lúc 0:30 ngày 8 → tính là ngày 7; học lúc 4:00 ngày 8 → ngày 8 | sửa |
+| R-LICH-1 | Sau mỗi lần đạt không gợi ý, khoảng cách đến lần gặp sau theo dãy 1 → 3 → 7 → 14 ngày [TK] | đạt ngày 0 → hạn ngày 1; đạt ngày 1 → hạn ngày 4; đạt ngày 4 → hạn ngày 11; đạt ngày 11 → hạn ngày 25 | ok |
+| R-LICH-2 | Trượt → gặp lại sau 1 ngày và **reset** khoảng ôn: `intervalStep` = 0 | `intervalStep` 2 (đang 7 ngày), trượt ngày 7 → đến hạn ngày 8, `intervalStep` 0 → lần đạt sau hẹn 1 ngày | ok |
+| R-LICH-3 | Đường suôn sẻ: tầng 1 → tốt nghiệp sau 5 lần gặp, khoảng 25 ngày | gặp ngày 0 (t1), 1 (t2), 4 (t3), 11 (t3), 25 (t3) → tốt nghiệp ngày 25 | ok |
+| R-LICH-4 | Đạt nhờ gợi ý → gặp lại sau 1 ngày, **giữ nguyên** `intervalStep` và `tier3PassDays` | tầng 3, `intervalStep` 2, `tier3PassDays` 1, đạt nhờ gợi ý ngày 11 → đến hạn ngày 12, vẫn `intervalStep` 2, `tier3PassDays` 1 | ok |
+| R-LICH-5 | Ngày mới bắt đầu lúc **4:00 sáng** theo giờ máy (giống Anki) — áp cho đến hạn, từ mới mỗi ngày, ngày đạt tầng 3 | học lúc 0:30 ngày 8 → tính là ngày 7; học lúc 4:00 ngày 8 → ngày 8 | ok |
 
 ## Nhắc lại sau khi trượt (R-NHAC) — SPEC §5.3, quyết định 2026-12-07
 
 | Mã | Quy tắc | Ví dụ | App |
 |---|---|---|---|
-| R-NHAC-1 | Bước nhắc lại **chờ** người học: không tự chuyển thẻ, không giới hạn thời gian. Thoát bằng nút X như mọi lúc; thẻ đã tính trượt từ trước nên thoát lúc này không đổi gì [NC: production effect; tự chuyển = nút bỏ qua ẩn] | ngồi im 2 phút ở "Giữ để nhắc lại" → vẫn ở đó; bấm X → về Trang chủ, thẻ vẫn là trượt (đã lùi tầng, đến hạn mai) | sửa |
-| R-NHAC-2 | Câu nhắc lại phải **chứa từ đích**, kiểm bằng cùng bộ so khớp lúc chấm (R-CHAM-3) | đích `諦める`: nhắc "諦めます" → khớp; nhắc "はい" → không khớp | sửa |
-| R-NHAC-3 | Không khớp lần 1 → phát âm mẫu lần nữa và cho nói lại. Không khớp lần 2 → chấp nhận, chuyển thẻ | nhắc "はい" → phát mẫu lại → nhắc "はい" → chuyển thẻ | sửa |
-| R-NHAC-4 | Bấm "Tôi đã nói đúng" cũng kết thúc bước nhắc lại (kết quả theo R-CHAM-9) | đang "Giữ để nhắc lại", bấm "Tôi đã nói đúng" → không cần nhắc, chuyển thẻ, thẻ thành đạt nhờ gợi ý | sửa |
-| R-NHAC-5 | Bước nhắc lại không ảnh hưởng lịch ôn hay tầng (khớp hay không, mấy lần) | trượt tầng 2 → tầng 1, đến hạn mai; nhắc khớp ngay hay sau 2 lần → vẫn tầng 1, đến hạn mai | sửa |
+| R-NHAC-1 | Bước nhắc lại **chờ** người học: không tự chuyển thẻ, không giới hạn thời gian. Thoát bằng nút X như mọi lúc; thẻ đã tính trượt từ trước nên thoát lúc này không đổi gì [NC: production effect; tự chuyển = nút bỏ qua ẩn] | ngồi im 2 phút ở "Giữ để nhắc lại" → vẫn ở đó; bấm X → về Trang chủ, thẻ vẫn là trượt (đã lùi tầng, đến hạn mai) | ok |
+| R-NHAC-2 | Câu nhắc lại phải **chứa từ đích**, kiểm bằng cùng bộ so khớp lúc chấm (R-CHAM-3) | đích `諦める`: nhắc "諦めます" → khớp; nhắc "はい" → không khớp | ok |
+| R-NHAC-3 | Không khớp lần 1 → phát âm mẫu lần nữa và cho nói lại. Không khớp lần 2 → chấp nhận, chuyển thẻ | nhắc "はい" → phát mẫu lại → nhắc "はい" → chuyển thẻ | ok |
+| R-NHAC-4 | Bấm "Tôi đã nói đúng" cũng kết thúc bước nhắc lại (kết quả theo R-CHAM-9) | đang "Giữ để nhắc lại", bấm "Tôi đã nói đúng" → không cần nhắc, chuyển thẻ, thẻ thành đạt nhờ gợi ý | ok |
+| R-NHAC-5 | Bước nhắc lại không ảnh hưởng lịch ôn hay tầng (khớp hay không, mấy lần) | trượt tầng 2 → tầng 1, đến hạn mai; nhắc khớp ngay hay sau 2 lần → vẫn tầng 1, đến hạn mai | ok |
 
 ## Phiên luyện (R-PHIEN) — SPEC §1, §6
 
 | Mã | Quy tắc | Ví dụ | App |
 |---|---|---|---|
-| R-PHIEN-1 | Thẻ trượt được chèn lại **sau 5 thẻ khác**; phía sau còn ít hơn 5 thẻ thì đặt ở cuối phiên [TK — Nakata: giãn cách trong phiên dài hơn giúp nhớ tốt hơn] | hàng đợi A B C D E F G, A trượt → B C D E F A G; hàng đợi A B C, A trượt → B C A | sửa |
-| R-PHIEN-5 | Mỗi phiên một thẻ được chèn lại **tối đa 2 lần**; trượt lần thứ 3 thì không chèn nữa, để sang ngày hôm sau | A trượt lần 1 → chèn lại; lần 2 → chèn lại; lần 3 → rời phiên, đến hạn ngày mai | sửa |
-| R-PHIEN-2 | Phiên kết thúc khi hết thẻ đến hạn; không giới hạn số phút | còn 0 thẻ đến hạn → kết thúc phiên | sửa |
-| R-PHIEN-3 | Kết quả hiện tại chỗ rồi tự chuyển sang thẻ tiếp theo | đạt → hiện thẻ kết quả + "Đang chuyển sang từ tiếp theo…" → thẻ kế | sửa |
+| R-PHIEN-1 | Thẻ trượt được chèn lại **sau 5 thẻ khác**; phía sau còn ít hơn 5 thẻ thì đặt ở cuối phiên [TK — Nakata: giãn cách trong phiên dài hơn giúp nhớ tốt hơn] | hàng đợi A B C D E F G, A trượt → B C D E F A G; hàng đợi A B C, A trượt → B C A | ok |
+| R-PHIEN-5 | Mỗi phiên một thẻ được chèn lại **tối đa 2 lần**; trượt lần thứ 3 thì không chèn nữa, để sang ngày hôm sau | A trượt lần 1 → chèn lại; lần 2 → chèn lại; lần 3 → rời phiên, đến hạn ngày mai | ok |
+| R-PHIEN-2 | Phiên kết thúc khi hết thẻ đến hạn; không giới hạn số phút | còn 0 thẻ đến hạn → kết thúc phiên | ok |
+| R-PHIEN-3 | Kết quả hiện tại chỗ rồi tự chuyển sang thẻ tiếp theo | đạt → hiện thẻ kết quả + "Đang chuyển sang từ tiếp theo…" → thẻ kế | ok |
 | R-PHIEN-4 | Trang chủ chỉ hiện số từ cần nói hôm nay (R-PHIEN-6) và nút Bắt đầu; không thống kê, chuỗi ngày, điểm, bảng xếp hạng | số 12 → "12 · từ để nói hôm nay" + Bắt đầu, không gì khác | ok |
-| R-PHIEN-6 | Số từ hôm nay = thẻ đến hạn (kể cả thẻ đã tốt nghiệp đến lịch kiểm tra lại) + từ mới vào app hôm nay (tối đa 5). Thẻ chèn lại sau khi trượt **không** làm tăng số. Mỗi thẻ được trừ ngay sau lần thử đầu tiên → số giảm dần trong lúc học | 6 thẻ đến hạn + 1 thẻ tốt nghiệp đến kiểm tra + 5 từ mới → 12; thử thẻ đầu (đạt hay trượt) → 11; thẻ trượt quay lại trong phiên → vẫn 11 | sửa |
+| R-PHIEN-6 | Số từ hôm nay = thẻ đến hạn (kể cả thẻ đã tốt nghiệp đến lịch kiểm tra lại) + từ mới vào app hôm nay (tối đa 5). Thẻ chèn lại sau khi trượt **không** làm tăng số. Mỗi thẻ được trừ ngay sau lần thử đầu tiên → số giảm dần trong lúc học | 6 thẻ đến hạn + 1 thẻ tốt nghiệp đến kiểm tra + 5 từ mới → 12; thử thẻ đầu (đạt hay trượt) → 11; thẻ trượt quay lại trong phiên → vẫn 11 | ok |
 
 ## Điểm còn mở — cần người dùng quyết định trước khi code phần liên quan
 
@@ -106,6 +108,7 @@ Trạng thái lúc lập sổ (2026-12-07): chưa có code nghiệp vụ → m�
 | Trượt có reset không | có: `intervalStep` = 0; trượt tầng 3 → tầng 2 và `tier3PassDays` = 0 | R-LICH-2, R-TANG-4 |
 | Đạt nhờ gợi ý | giữ nguyên `intervalStep` và `tier3PassDays` | R-LICH-4 |
 | Mốc đổi ngày | 4:00 sáng giờ máy, giống Anki | R-LICH-5 |
+| "Tôi đã nói đúng" ở lần làm lại trong phiên | chỉ cho thẻ rời phiên; kết quả trượt lần đầu giữ nguyên | R-CHAM-9, R-TANG-5 |
 | STT nghe sai (SPEC §8) | nút chữ nhỏ "Tôi đã nói đúng" chỉ ở màn trượt, tính như đạt nhờ gợi ý; chỉ log văn bản STT, không lưu âm thanh | R-CHAM-8, R-CHAM-9, R-CHAM-10 |
 | "Số từ hôm nay" gồm gì | thẻ đến hạn (kể cả tốt nghiệp đến kiểm tra) + từ mới hôm nay (≤ 5); thẻ chèn lại không cộng; trừ sau lần thử đầu tiên | R-PHIEN-6 |
 | Bấm "Tôi đã nói đúng" | thay hẳn kết quả trượt bằng đạt nhờ gợi ý: không lùi tầng, không reset, không chèn lại, gặp lại hôm sau | R-CHAM-9 |

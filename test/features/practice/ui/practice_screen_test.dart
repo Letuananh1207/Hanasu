@@ -6,6 +6,7 @@ import 'package:hanasu/core/widgets/hint_button.dart';
 import 'package:hanasu/core/widgets/mic_button.dart';
 import 'package:hanasu/core/widgets/result_card.dart';
 import 'package:hanasu/core/widgets/timer_ring.dart';
+import 'package:hanasu/features/practice/logic/practice_notifier.dart';
 import 'package:hanasu/features/practice/logic/practice_view_state.dart';
 import 'package:hanasu/features/practice/ui/practice_screen.dart';
 

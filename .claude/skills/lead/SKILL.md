@@ -78,10 +78,10 @@ dart tool/check.dart --changed && flutter analyze && flutter test -r failures-on
 | Người dùng nói | Từ khoá cho script | Thư mục |
 |---|---|---|
 | trang chủ, màn chính, số từ hôm nay, nút Bắt đầu | `home` | `lib/features/home/` (artboard `Main`) |
-| luyện, màn luyện, đề bài, nút mic, gợi ý, kết quả, vòng thời gian | `practice` | `lib/features/practice/` (artboard `Practice`, `Timed`, `Sentence`) — chưa có |
-| thẻ, từ, tầng, tốt nghiệp, lịch ôn, đến hạn | `cards` | `lib/features/cards/` (SPEC §2, §5, §6; R-TANG, R-LICH) — chưa có |
-| Anki, đồng bộ, từ mới mỗi ngày, interval 21 ngày | `anki` | `lib/features/anki/` (SPEC §3; R-VAO) — chưa có |
-| nhận giọng nói, speech-to-text, chấm, so từ đích, phát âm mẫu | `speech` | `lib/core/speech/` (SPEC §4; R-CHAM) — chưa có |
+| luyện, màn luyện, đề bài, nút mic, gợi ý, kết quả, vòng thời gian | `practice` | `lib/features/practice/` (artboard `Practice`, `Timed`, `Sentence`, `Fail*`; phiên, chấm, nhắc lại ở `logic/`) |
+| thẻ, từ, tầng, tốt nghiệp, lịch ôn, đến hạn | `cards` | `lib/features/cards/data/` (model `Card`, `CardRepository`); chuyển tầng / lịch ôn ở `practice/logic/grading.dart` |
+| Anki, đồng bộ, từ mới mỗi ngày, interval 21 ngày | `anki` | `lib/features/anki/` (SPEC §3; R-VAO) — có lọc thẻ vào `logic/intake.dart`, chưa có đồng bộ |
+| nhận giọng nói, speech-to-text, chấm, so từ đích, phát âm mẫu | `speech` | `lib/core/speech/` (SPEC §4; R-CHAM) — mới có lớp trừu tượng |
 | cài đặt, nút ba chấm | `settings` | chưa có thiết kế, SPEC chưa nói |
 | điều hướng, route, chuyển màn | `router` | `lib/app/router.dart` |
 | màu, chữ, theme, khoảng cách, kích thước | `theme` | `lib/core/theme/` |
