@@ -1,0 +1,85 @@
+---
+name: lead
+description: Trưởng nhóm cho yêu cầu tính năng của Hanasu — khoanh phạm vi trước khi đọc code, chia nhiệm vụ theo lớp, ghi kế hoạch vào docs/tasks/, duyệt rồi làm. Dùng khi người dùng gõ /lead hoặc nêu một yêu cầu thêm/sửa/xoá tính năng.
+argument-hint: "<yêu cầu bằng lời>"
+---
+
+# /lead — từ yêu cầu bằng lời đến nhiệm vụ
+
+Yêu cầu: $ARGUMENTS
+
+Không có tham số hoặc là `tiếp` → mở kế hoạch mới nhất chưa `xong` trong `docs/tasks/` và làm tiếp từ nhiệm vụ `- [ ]`
+đầu tiên.
+
+## 1. Hiểu yêu cầu — chưa đọc code
+
+- Phân loại: thêm · sửa hành vi · xoá · chỉ giao diện · sửa lỗi · dữ liệu.
+- Dịch tên người dùng nói sang tên trong code bằng **Bản đồ tính năng** cuối file.
+- Hai cách hiểu cho ra hai kế hoạch khác nhau → hỏi tối đa 2 câu.
+- Báo một lỗi cụ thể → chuyển sang `/loi`. `/lead` chỉ nhận lỗi khi `/loi` chuyển sang vì việc sửa lớn.
+- Yêu cầu đồng bộ thiết kế ("thiết kế vừa cập nhật", "áp màn X theo thiết kế") → chuyển `/ui-apply`.
+- File sinh tự động (`lib/l10n/gen/`) và thứ thuộc `design/` (canvas, token, ảnh, đặc tả): không sửa tay — ghi vào
+  kế hoạch là việc của phiên thiết kế (`/ui-design`) hoặc chạy `flutter gen-l10n`.
+
+## 2. Khoanh phạm vi — rẻ đến đắt, đủ thì dừng
+
+1. `dart .claude/skills/lead/scripts/impact.dart <từ khoá>... [--depth N]`
+2. Grep có mục tiêu.
+3. Read chỉ file sẽ sửa, chỉ đoạn cần.
+
+Không dùng subagent để dò, trừ khi yêu cầu chạm ≥ 3 tính năng. Kết quả 3 nhóm:
+**Sẽ sửa** (mỗi file một dòng lý do) · **Cần kiểm tra** (file dùng phần sẽ sửa) · **Không đụng** (chỉ khi người dùng
+có thể nghĩ là có đụng).
+
+## 3. Chia nhiệm vụ — từ dưới lên
+
+model → data → logic → UI → route → l10n → test. Mỗi nhiệm vụ: mục tiêu một câu · file · lớp (để biết đọc reference
+nào của `hanasu-dev`) · chuỗi mới · test · "xong khi".
+
+Cờ cảnh báo:
+- Đổi dữ liệu đã lưu trên máy người dùng (tiến độ học, bản ghi âm…).
+- **Giao diện chưa có thiết kế** → không dựng tạm. Soạn phiếu bằng `/ui-apply phieu <…>`, nhiệm vụ UI để trạng thái
+  `chờ thiết kế (<phiếu>)`; kế hoạch có trạng thái `chờ thiết kế` nếu mọi việc còn lại phụ thuộc giao diện. Phần
+  không dính giao diện thì hỏi người dùng làm trước hay đợi.
+- Đổi hành vi nghiệp vụ → sửa sổ quy tắc `docs/testing/quy_tac.md` trước, rồi test đỏ, rồi code.
+- Xoá tính năng → liệt kê chuỗi (`app_vi.arb`), asset, route (`lib/app/router.dart`), test sẽ thành rác.
+
+## 4. Ghi kế hoạch — `docs/tasks/<YYYY-MM-DD>-<ten-khong-dau>.md`
+
+```markdown
+# <tên>
+
+- Yêu cầu: "<nguyên văn>"
+- Loại: … · Cỡ: nhỏ | vừa | lớn · Trạng thái: chờ duyệt | đang làm | chờ thiết kế | xong
+
+## Phạm vi
+**Sẽ sửa** … **Cần kiểm tra** … **Không đụng** …
+
+## Giả định / cần quyết định
+- …
+
+## Nhiệm vụ
+- [ ] 1. <mục tiêu> — `lib/…` (lớp: logic) — test: `test/…` — xong khi: …
+
+## Kiểm tra cuối
+dart tool/check.dart --changed && flutter analyze && flutter test -r failures-only test/<phần> && dart tool/rule_trace.dart
+```
+
+## 5. Duyệt rồi làm
+
+- **Cỡ nhỏ** (≤ 2 file, không đổi dữ liệu lưu, không xoá, không điểm cần quyết định): báo một dòng rồi làm luôn.
+- **Vừa/lớn**: trình tóm tắt (phạm vi + nhiệm vụ + điểm cần quyết định), dừng chờ duyệt.
+- Khi làm: đọc skill `hanasu-dev` trước; đánh `[x]` ngay khi xong từng nhiệm vụ. Gặp việc ngoài phạm vi → dừng, báo,
+  không tự mở rộng.
+- Cuối: chạy Kiểm tra cuối, đổi trạng thái `xong`, báo đã sửa gì và còn chờ gì. Không commit khi chưa được yêu cầu.
+
+## Bản đồ tính năng
+
+| Người dùng nói | Từ khoá cho script | Thư mục |
+|---|---|---|
+| màn chính, trang chủ, home | `home` | `lib/features/home/` |
+| điều hướng, route, chuyển màn | `router` | `lib/app/router.dart` |
+| màu, chữ, theme, khoảng cách | `theme` | `lib/core/theme/` |
+| chuỗi, văn bản, dịch | `l10n` | `lib/l10n/app_vi.arb` |
+
+Thêm tính năng mới (vd. luyện nói `practice`, bài học `lesson`, tiến độ `progress`) → thêm một dòng ở đây cùng lúc.

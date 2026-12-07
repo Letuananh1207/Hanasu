@@ -1,0 +1,11 @@
+{
+  "@@locale": "vi",
+  "appTitle": "Hanasu",
+  "@appTitle": {
+    "description": "Tên app, hiện trên thanh tiêu đề và trình chuyển app."
+  },
+  "homeGreeting": "Hôm nay mình luyện nói tiếng Nhật nhé!",
+  "@homeGreeting": {
+    "description": "Lời chào ở màn Home."
+  }
+}

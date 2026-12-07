@@ -1,0 +1,3 @@
+#!/bin/sh
+# Chốt chặn trước commit. Bật một lần cho repo: git config core.hooksPath tool/git_hooks
+exec dart tool/guard.dart pre-commit

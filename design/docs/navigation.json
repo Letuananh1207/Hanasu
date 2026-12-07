@@ -1,0 +1,6 @@
+{
+  "screens": [
+    { "name": "Home", "route": "/", "code": "lib/features/home/ui/home_screen.dart", "designed": false }
+  ],
+  "transitions": []
+}

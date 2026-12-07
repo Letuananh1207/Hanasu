@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hanasu – token</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:#B8392F}a:hover{color:#8E2A22}
+</style>
+</helmet>
+<div style="width: 880px; box-sizing: border-box; padding: 48px; background: #FFFBF7; color: #1F1B1A; font-family: system-ui, 'Noto Sans JP', sans-serif; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.25; font-weight: 700">Hanasu · token giao diện</h1>
+<p style="margin: 0; font-size: 14px; line-height: 1.4; color: #6F6763">Khớp lib/core/theme/ và design/tokens/design_tokens.json. Đổi token ở đây thì ghi vào CHANGELOG thiết kế.</p>
+</div>
+
+<section style="display: flex; flex-direction: column; gap: 12px">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Màu</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 12px; background: #D94F45"></div><span style="font-size: 14px; font-weight: 500">primary</span><span style="font-size: 12px; color: #6F6763">#D94F45</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E5DDD8"></div><span style="font-size: 14px; font-weight: 500">onPrimary</span><span style="font-size: 12px; color: #6F6763">#FFFFFF</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 12px; background: #FFFBF7; border: 1px solid #E5DDD8"></div><span style="font-size: 14px; font-weight: 500">surface</span><span style="font-size: 12px; color: #6F6763">#FFFBF7</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 12px; background: #1F1B1A"></div><span style="font-size: 14px; font-weight: 500">onSurface</span><span style="font-size: 12px; color: #6F6763">#1F1B1A</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 12px; background: #6F6763"></div><span style="font-size: 14px; font-weight: 500">muted</span><span style="font-size: 12px; color: #6F6763">#6F6763</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 12px; background: #E5DDD8"></div><span style="font-size: 14px; font-weight: 500">outline</span><span style="font-size: 12px; color: #6F6763">#E5DDD8</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 12px; background: #2E8B57"></div><span style="font-size: 14px; font-weight: 500">success</span><span style="font-size: 12px; color: #6F6763">#2E8B57</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><div style="height: 56px; border-radius: 12px; background: #B3261E"></div><span style="font-size: 14px; font-weight: 500">error</span><span style="font-size: 12px; color: #6F6763">#B3261E</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Chữ</h2>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 150px; font-size: 12px; color: #6F6763">display · 32/700</span><span style="font-size: 32px; line-height: 1.25; font-weight: 700">こんにちは</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 150px; font-size: 12px; color: #6F6763">title · 22/600</span><span style="font-size: 22px; line-height: 1.3; font-weight: 600">Hôm nay mình luyện nói tiếng Nhật nhé!</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 150px; font-size: 12px; color: #6F6763">body · 16/400</span><span style="font-size: 16px; line-height: 1.5">Nghe câu mẫu rồi nói theo.</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 150px; font-size: 12px; color: #6F6763">label · 14/500</span><span style="font-size: 14px; line-height: 1.4; font-weight: 500">Bắt đầu</span></div>
+<div style="display: flex; align-items: baseline; gap: 16px"><span style="width: 150px; font-size: 12px; color: #6F6763">caption · 12/400</span><span style="font-size: 12px; line-height: 1.4; color: #6F6763">Chú thích nhỏ</span></div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 600">Khoảng cách · bo góc</h2>
+<div style="display: flex; align-items: flex-end; gap: 20px; font-size: 12px; color: #6F6763">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 4px; height: 4px; background: #D94F45"></div>xs 4</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 8px; height: 8px; background: #D94F45"></div>sm 8</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 12px; height: 12px; background: #D94F45"></div>md 12</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 16px; height: 16px; background: #D94F45"></div>lg 16</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 24px; height: 24px; background: #D94F45"></div>xl 24</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 32px; height: 32px; background: #D94F45"></div>xxl 32</div>
+<div style="width: 24px"></div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 48px; height: 48px; border-radius: 8px; border: 2px solid #1F1B1A"></div>radius sm 8</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 48px; height: 48px; border-radius: 12px; border: 2px solid #1F1B1A"></div>radius md 12</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px"><div style="width: 48px; height: 48px; border-radius: 20px; border: 2px solid #1F1B1A"></div>radius lg 20</div>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":960}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

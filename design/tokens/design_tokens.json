@@ -1,0 +1,32 @@
+{
+  "color": {
+    "primary":   { "value": "#D94F45", "code": "AppColors.primary" },
+    "onPrimary": { "value": "#FFFFFF", "code": "AppColors.onPrimary" },
+    "surface":   { "value": "#FFFBF7", "code": "AppColors.surface" },
+    "onSurface": { "value": "#1F1B1A", "code": "AppColors.onSurface" },
+    "muted":     { "value": "#6F6763", "code": "AppColors.muted" },
+    "outline":   { "value": "#E5DDD8", "code": "AppColors.outline" },
+    "success":   { "value": "#2E8B57", "code": "AppColors.success" },
+    "error":     { "value": "#B3261E", "code": "AppColors.error" }
+  },
+  "text": {
+    "display": { "size": 32, "lineHeight": 1.25, "weight": 700, "color": "onSurface", "code": "AppTextStyles.display" },
+    "title":   { "size": 22, "lineHeight": 1.3,  "weight": 600, "color": "onSurface", "code": "AppTextStyles.title" },
+    "body":    { "size": 16, "lineHeight": 1.5,  "weight": 400, "color": "onSurface", "code": "AppTextStyles.body" },
+    "label":   { "size": 14, "lineHeight": 1.4,  "weight": 500, "color": "onSurface", "code": "AppTextStyles.label" },
+    "caption": { "size": 12, "lineHeight": 1.4,  "weight": 400, "color": "muted",     "code": "AppTextStyles.caption" }
+  },
+  "spacing": {
+    "xs":  { "value": 4,  "code": "AppSpacing.xs" },
+    "sm":  { "value": 8,  "code": "AppSpacing.sm" },
+    "md":  { "value": 12, "code": "AppSpacing.md" },
+    "lg":  { "value": 16, "code": "AppSpacing.lg" },
+    "xl":  { "value": 24, "code": "AppSpacing.xl" },
+    "xxl": { "value": 32, "code": "AppSpacing.xxl" }
+  },
+  "radius": {
+    "sm": { "value": 8,  "code": "AppRadius.sm" },
+    "md": { "value": 12, "code": "AppRadius.md" },
+    "lg": { "value": 20, "code": "AppRadius.lg" }
+  }
+}
