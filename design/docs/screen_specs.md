@@ -45,15 +45,66 @@ căn giữa. **Không** có nút Bỏ qua / Tiếp (SPEC §1).
 | Chờ nói / đang nghe, tầng 2–3 | `Timed` | nhãn "Nói một câu" (tầng 3) + tình huống (`situation`, 24). Footer gap 16: "Đang nghe…" · vòng thời gian 116, nét 4, nền `track`, phần còn lại `textPrimary`, chạy theo chiều kim đồng hồ từ đỉnh, **không hiện số** · mic 88 (không vòng ngoài) · "Gợi ý". Tầng 2: đề bài là nghĩa tiếng Việt (`meaning`) — chưa có artboard riêng. |
 | Kết quả đạt | `Sentence` | đề bài giữ nguyên + thẻ kết quả (nền `surface`, bo 20, padding 18, gap 12): câu tiếng Nhật đã nói (`sentenceJa`), từ đích tô sáng (`successTint` / `successText`, bo 4) · vòng 22 `success` có dấu tích + "Đạt" (`bodyStrong`). Footer: "Đang chuyển sang từ tiếp theo…" · mic · Gợi ý. Tự chuyển thẻ. |
 | Kết quả trượt | `FailTimeout` … `FailDone` | xem mục **Kết quả trượt** bên dưới (2026-12-07.2). |
-| Đang nghe, tầng 1 | — | **chưa có thiết kế** (SPEC: dòng "Đang nghe…"). |
-| Gợi ý đã mở (1–3 mức) | — | **chưa có thiết kế**: âm đầu → bộ kanji → số mora (SPEC §4). |
-| Hết thẻ (kết thúc phiên) | — | **chưa có thiết kế** (SPEC §6: phiên kết thúc khi hết thẻ đến hạn). |
+| Đang nghe / đang nhận dạng, tầng 1 | `PracticeListening`, `PracticeRecognizing` | xem mục **Đang nghe tầng 1** (2026-12-08.3). |
+| Gợi ý đã mở (1–3 mức) | `HintOne`, `HintTwo`, `HintAll`, `HintTimed` | xem mục **Gợi ý** (2026-12-08.3). |
+| Hết thẻ (kết thúc phiên) | `SessionLastCard`, `SessionDone` | xem mục **Hết phiên** (2026-12-08.3). |
 
 - Luật: `R-CHAM-*`, `R-TANG-*`, `R-PHIEN-*` (`docs/testing/quy_tac.md`).
 - Chuỗi: `a11yClose`, `practicePromptMeaning`, `practicePromptSituation`, `practiceHoldToSpeak`, `practiceListening`,
   `practiceHint`, `practicePassed`, `practiceNextCard`, `a11yResult`, `a11yTimeLeft`, `practiceFailed`,
   `practiceTimeUp`, `practiceHintsUsedUp`, `practicePlayingModel`, `practiceHoldToRepeat`, `practiceCardReturns`,
   `a11yReplayModel`, `practiceClaimCorrect`, `practiceClaimed`, `practiceCardTomorrow`, `practiceRepeatMismatch`.
+
+### Đang nghe tầng 1 (2026-12-08.3)
+
+Phiếu `2026-12-07-dang-nghe-tang-1.md`. Luật: R-CHAM-5 (tầng 1 **không** giới hạn thời gian → không vòng thời gian).
+Bố cục giữ nguyên `Practice` (đề bài, footer gap 20).
+
+| Trạng thái | Artboard | Footer |
+|---|---|---|
+| Đang giữ mic | `PracticeListening` | `practiceListening` · **mic đang nghe**: 88, nền `textPrimary`, vòng trong 10 `track` + vòng ngoài tới 22 (`micRingListening`) `surfaceMuted`, `aria-pressed="true"`. Code: vòng ngoài co giãn 10 → 22 theo âm lượng (tắt khi giảm chuyển động: giữ 22). · nút Gợi ý **tắt** (chữ/icon `textSecondary`). |
+| Vừa thả, đang nhận dạng | `PracticeRecognizing` | `practiceRecognizing` · mic tắt (nền `track`) · Gợi ý tắt. Có kết quả → `Sentence` / chấm tiếp. |
+
+Mic đang nghe dùng chung cho `FailRepeatListening`. Tầng 2–3 (`Timed`) giữ nguyên: vòng thời gian thay cho vòng ngoài.
+
+### Gợi ý (2026-12-08.3)
+
+Phiếu `2026-12-07-goi-y-da-mo.md`. Luật: R-CHAM-6 (3 mức lần lượt: âm đầu → bộ kanji → số mora), R-CHAM-7 (mở hết 3 mà
+chưa nói được → trượt `FailHints`), R-TANG-3 (đạt nhờ gợi ý → giữ tầng; kết quả vẫn hiện như `Sentence`, không nhãn riêng).
+
+- **Thẻ gợi ý** (`aria-label` = `practiceHint`): nằm trong `main` ngay dưới khối đề bài (gap 28, padding 0 28 24 như
+  `Sentence`). Nền `surface`, bo `card` 20, padding 4 18. Luôn hiện **đủ 3 hàng** từ khi mở mức 1. Mỗi hàng: cao tối thiểu
+  48, space-between, gap 12, viền dưới 1 `border` (trừ hàng cuối): nhãn (`caption`) · giá trị.
+  - `hintFirstSound` → âm đầu + "…" (Noto Sans JP 20/500, `lang="ja"`), vd. `あ…`.
+  - `hintRadical` → bộ kanji (Noto Sans JP 20/500, `lang="ja"`), vd. `言`. Từ không có kanji: hàng này hiện bộ của chữ
+    đầu nếu có, không thì `—` (code quyết theo dữ liệu, giữ 3 mức).
+  - `hintMora` → `hintMoraCount` (15/500), vd. "5 mora".
+  - Mức **chưa mở**: nhãn mờ 60%, giá trị là vạch 32 × 8 bo `pill` nền `track` (`aria-label` = `hintLocked`).
+- Nút Gợi ý: trước khi mở → `practiceHint`; đã mở 1–2 mức → `practiceHintNext`; đã mở 3 → `practiceHintNone`, **tắt**
+  (`textSecondary`).
+- Dòng trên mic: tầng 1 `practiceHoldToSpeak`; đã mở hết 3 → `practiceLastTry`. Tầng 2–3: `practiceListening`, vòng thời
+  gian **vẫn chạy** khi mở gợi ý (không dừng giờ).
+
+| Trạng thái | Artboard |
+|---|---|
+| Mở 1 mức (âm đầu), tầng 1 | `HintOne` |
+| Mở 2 mức (+ bộ kanji) | `HintTwo` |
+| Mở hết 3 mức (+ số mora), nút tắt | `HintAll` |
+| Mở gợi ý khi vòng thời gian đang chạy (tầng 3) | `HintTimed` |
+
+### Hết phiên (2026-12-08.3)
+
+Phiếu `2026-12-07-het-phien.md`. Luật: R-PHIEN-2 (hết thẻ đến hạn → kết thúc), R-PHIEN-3, SPEC §1 (không màn thứ ba),
+SPEC §7 (**không** số liệu, điểm, chuỗi ngày, thống kê).
+
+| Trạng thái | Artboard | Nội dung |
+|---|---|---|
+| Vừa xong thẻ cuối | `SessionLastCard` | như `Sentence` (hoặc `FailDone`/`FailClaimed`…), thanh tiến độ đầy; footer `practiceLastCardDone` · mic tắt; **không** nút Gợi ý. Tự chuyển → `SessionDone`. |
+| Kết thúc phiên | `SessionDone` | header giữ (X, tiến độ đầy). `main` căn giữa, `role="status"`, gap 16: vòng 64 (`messageIcon`) nền `textPrimary`, dấu tích `onPrimary` 28 nét 2.5 (**không** `success`) · `sessionDoneTitle` (`meaning`, 36/600) · `sessionDoneBody` (`bodyLarge`). Footer padding 0 20 48: nút chính vừa chữ (cao 52, padding ngang 28, `textPrimary`) `sessionBackHome` → Trang chủ (`HomeEmpty` nếu không còn từ). Không tự về. X cũng về Trang chủ. |
+
+Chuỗi mới: `practiceRecognizing`, `practiceHintNext`, `practiceHintNone`, `practiceLastTry`, `hintFirstSound`,
+`hintRadical`, `hintMora`, `hintMoraCount`, `hintLocked`, `practiceLastCardDone`, `sessionDoneTitle`, `sessionDoneBody`,
+`sessionBackHome`.
 
 ### Kết quả trượt (2026-12-07.2, bổ sung 2026-12-07.3)
 
@@ -91,7 +142,7 @@ Mic bật: như `Practice` (nền `textPrimary`, vòng ngoài 10 `surfaceMuted`)
 | Trượt vì đã mở hết 3 gợi ý | `FailHints` | `practiceHintsUsedUp` · mic tắt. Loa nghỉ. (Ví dụ tầng 1.) |
 | Đang phát âm mẫu | `FailModel` | `practicePlayingModel` · mic tắt. Loa **đang phát**. |
 | Chờ nhắc lại | `FailRepeat` | `practiceHoldToRepeat` · mic bật. Loa nghỉ (bấm để nghe lại). **Chờ mãi**, không vòng thời gian, không tự chuyển; thoát bằng X (R-NHAC-1). |
-| Đang nghe lần nhắc lại | `FailRepeatListening` | `practiceListening` · mic bật (đang giữ). Cách thể hiện "đang nghe" ngoài dòng chữ: theo phiếu "Đang nghe tầng 1". |
+| Đang nghe lần nhắc lại | `FailRepeatListening` | `practiceListening` · mic **đang nghe** (như `PracticeListening`, 2026-12-08.3). |
 | Nhắc xong, chuyển thẻ (lần trượt 1–2 trong phiên) | `FailDone` | `practiceNextCard` · mic tắt. Tự chuyển thẻ (R-PHIEN-3). |
 | Nhắc lại chưa khớp lần 1 | `FailRepeatMismatch` | `practiceRepeatMismatch` · mic tắt. Loa **đang phát** (phát mẫu lại), xong → `FailRepeat` (R-NHAC-3). |
 | Nhắc xong, trượt lần 3 trong phiên | `FailDoneLast` | `practiceNextCard` · mic tắt. Thẻ rời phiên, sang ngày mai (R-PHIEN-5). |

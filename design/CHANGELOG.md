@@ -3,6 +3,28 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.3 · Luyện — đang nghe tầng 1, gợi ý đã mở, hết phiên
+
+- Loại: giao diện · chuỗi · token · luồng
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-07-dang-nghe-tang-1.md`, `2026-12-07-goi-y-da-mo.md`, `2026-12-07-het-phien.md`
+- Luật: R-CHAM-5, R-CHAM-6, R-CHAM-7, R-TANG-3, R-PHIEN-2, R-PHIEN-3, SPEC §1, §7
+- Màn: Luyện —
+  - đang nghe tầng 1: `PracticeListening` (mic đang nghe: vòng trong `track` + vòng ngoài tới 22), `PracticeRecognizing`;
+    `FailRepeatListening` đổi sang cùng kiểu mic đang nghe;
+  - gợi ý: `HintOne`, `HintTwo`, `HintAll` (nút tắt, "Lần nói này là lần cuối"), `HintTimed` (vòng thời gian vẫn chạy);
+  - hết phiên: `SessionLastCard` (tự chuyển), `SessionDone` (nút "Về Trang chủ", không tự về, không số liệu).
+- Quyết định: thẻ gợi ý luôn hiện đủ 3 hàng (mức chưa mở là vạch xám); đạt nhờ gợi ý không có nhãn riêng; hết phiên về
+  Trang chủ bằng nút.
+- Widget: thẻ gợi ý (mới); nút mic thêm trạng thái đang nghe; nút Gợi ý thêm biến thể "Gợi ý tiếp" / "Hết gợi ý" (tắt).
+- Token mới: `size.micRingListening` (22).
+- Chuỗi mới: `practiceRecognizing`, `practiceHintNext`, `practiceHintNone`, `practiceLastTry`, `hintFirstSound`,
+  `hintRadical`, `hintMora`, `hintMoraCount`, `hintLocked`, `practiceLastCardDone`, `sessionDoneTitle`,
+  `sessionDoneBody`, `sessionBackHome`.
+- File: `source/canvas.json`, `source/PracticeListening.dc.html`, `source/PracticeRecognizing.dc.html`,
+  `source/Hint*.dc.html` (4), `source/Session*.dc.html` (2), `source/FailRepeatListening.dc.html`, `docs/screen_specs.md`,
+  `docs/components.md`, `docs/navigation.json`, `l10n/vi.arb`, `tokens/design_tokens.json`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.2 · Trang chủ — 0 từ, đang đồng bộ, chưa kết nối, không đọc được Anki
 
 - Loại: giao diện · chuỗi · luồng

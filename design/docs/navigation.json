@@ -27,7 +27,15 @@
         "FailDone",
         "FailRepeatMismatch",
         "FailDoneLast",
-        "FailClaimed"
+        "FailClaimed",
+        "PracticeListening",
+        "PracticeRecognizing",
+        "HintOne",
+        "HintTwo",
+        "HintAll",
+        "HintTimed",
+        "SessionLastCard",
+        "SessionDone"
       ],
       "route": "/practice",
       "code": null
@@ -121,11 +129,6 @@
       "trigger": "tự động (R-PHIEN-3); thẻ trượt quay lại trong phiên (R-PHIEN-1)"
     },
     {
-      "from": "Luyện",
-      "to": "Trang chủ",
-      "trigger": "hết thẻ đến hạn (SPEC §6) — chưa có thiết kế màn kết thúc"
-    },
-    {
       "from": "Trang chủ",
       "to": "Cài đặt (Settings)",
       "trigger": "bấm ba chấm; đóng: X, bấm lớp phủ, kéo xuống"
@@ -194,6 +197,56 @@
       "from": "Kết nối Anki · AnkiConnected (vừa lưu)",
       "to": "Trang chủ · HomeSyncing",
       "trigger": "đóng khay lần đầu kết nối; đồng bộ chạy ngầm"
+    },
+    {
+      "from": "Luyện · chờ nói tầng 1 (Practice / Hint*)",
+      "to": "Luyện · đang nghe (PracticeListening)",
+      "trigger": "giữ mic"
+    },
+    {
+      "from": "Luyện · đang nghe (PracticeListening)",
+      "to": "Luyện · đang nhận dạng (PracticeRecognizing)",
+      "trigger": "thả mic"
+    },
+    {
+      "from": "Luyện · đang nhận dạng (PracticeRecognizing)",
+      "to": "Luyện · kết quả (Sentence) / chờ nói / FailHints",
+      "trigger": "có kết quả chấm (R-CHAM-*)"
+    },
+    {
+      "from": "Luyện · chờ nói (Practice / Timed)",
+      "to": "Luyện · gợi ý 1 mức (HintOne / HintTimed)",
+      "trigger": "bấm \"Gợi ý\""
+    },
+    {
+      "from": "Luyện · gợi ý 1 mức (HintOne)",
+      "to": "Luyện · gợi ý 2 mức (HintTwo)",
+      "trigger": "bấm \"Gợi ý tiếp\""
+    },
+    {
+      "from": "Luyện · gợi ý 2 mức (HintTwo)",
+      "to": "Luyện · hết gợi ý (HintAll)",
+      "trigger": "bấm \"Gợi ý tiếp\""
+    },
+    {
+      "from": "Luyện · hết gợi ý (HintAll)",
+      "to": "Luyện · trượt vì hết gợi ý (FailHints)",
+      "trigger": "nói mà chưa đạt (R-CHAM-7)"
+    },
+    {
+      "from": "Luyện · kết quả thẻ cuối",
+      "to": "Luyện · xong thẻ cuối (SessionLastCard)",
+      "trigger": "hết thẻ đến hạn sau thẻ này (R-PHIEN-2)"
+    },
+    {
+      "from": "Luyện · xong thẻ cuối (SessionLastCard)",
+      "to": "Luyện · hết phiên (SessionDone)",
+      "trigger": "tự động (R-PHIEN-3)"
+    },
+    {
+      "from": "Luyện · hết phiên (SessionDone)",
+      "to": "Trang chủ (HomeEmpty)",
+      "trigger": "bấm \"Về Trang chủ\" hoặc X"
     }
   ]
 }

@@ -233,6 +233,62 @@
    "w": 390,
    "h": 844,
    "title": "Trang chủ · không đọc được Anki, chưa có từ nào"
+  },
+  "PracticeListening.dc.html": {
+   "x": 15040,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · tầng 1, đang nghe (đang giữ mic)"
+  },
+  "PracticeRecognizing.dc.html": {
+   "x": 15510,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · tầng 1, vừa thả mic, đang nhận dạng"
+  },
+  "HintOne.dc.html": {
+   "x": 15980,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · gợi ý mở 1 mức (âm đầu)"
+  },
+  "HintTwo.dc.html": {
+   "x": 16450,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · gợi ý mở 2 mức (+ bộ kanji)"
+  },
+  "HintAll.dc.html": {
+   "x": 16920,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · đã mở hết 3 gợi ý (nút Gợi ý tắt)"
+  },
+  "HintTimed.dc.html": {
+   "x": 17390,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · tầng 3, gợi ý mở khi vòng thời gian đang chạy"
+  },
+  "SessionLastCard.dc.html": {
+   "x": 17860,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · vừa xong thẻ cuối của phiên"
+  },
+  "SessionDone.dc.html": {
+   "x": 18330,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · hết phiên (hết thẻ đến hạn)"
   }
  },
  "order": [
@@ -267,7 +323,15 @@
   "HomeSyncing.dc.html",
   "HomeNotConnected.dc.html",
   "HomeSyncFailed.dc.html",
-  "HomeReadError.dc.html"
+  "HomeReadError.dc.html",
+  "PracticeListening.dc.html",
+  "PracticeRecognizing.dc.html",
+  "HintOne.dc.html",
+  "HintTwo.dc.html",
+  "HintAll.dc.html",
+  "HintTimed.dc.html",
+  "SessionLastCard.dc.html",
+  "SessionDone.dc.html"
  ],
  "notes": {
   "t1": {
@@ -290,6 +354,13 @@
    "text": "Trang chủ · trống, đồng bộ, chưa kết nối",
    "kind": "title1",
    "maxW": 2270
+  },
+  "t4": {
+   "x": 15040,
+   "y": -260,
+   "text": "Luyện · đang nghe, gợi ý, hết phiên",
+   "kind": "title1",
+   "maxW": 3680
   }
  },
  "designSystems": []

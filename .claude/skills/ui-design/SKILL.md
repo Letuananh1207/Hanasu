@@ -7,8 +7,9 @@ argument-hint: "[<phiếu dán vào> | <yêu cầu vẽ> | chot]"
 # /ui-design — phiên thiết kế
 
 Canvas gốc của người dùng: **https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB** ("Giao diện app luyện nói từ vựng
-tiếng Nhật", slug `641e38a8-0d20-4ff0-a332-677d1bbc981e`). Artboard hiện có: `Main` (Trang chủ), `Practice` (Luyện
-tầng 1), `Timed` (Luyện tầng 2–3), `Sentence` (kết quả đạt). Không tạo canvas khác.
+tiếng Nhật", slug `641e38a8-0d20-4ff0-a332-677d1bbc981e`). Artboard gốc: `Main` (Trang chủ), `Practice` (Luyện
+tầng 1), `Timed` (Luyện tầng 2–3), `Sentence` (kết quả đạt); thêm `Home*`, `Practice*`, `Hint*`, `Session*`, `Fail*`,
+`Settings`, `Anki*` (danh sách đủ: `design/source/canvas.json`). Không tạo canvas khác.
 
 **Mọi câu trả lời mở đầu bằng dòng:** `Canvas: https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB`
 
@@ -38,8 +39,7 @@ Yêu cầu: $ARGUMENTS
   đặt cùng hàng, cách 80 (x tăng 470); `title` ghi màn + trạng thái (vd. "Luyện · kết quả trượt").
 - Font Inter + Noto Sans JP (link Google Fonts như artboard có sẵn), token đúng `design/tokens/design_tokens.json`.
 - Chữ tiếng Việt cho giao diện, câu tiếng Nhật cho nội dung học (`lang="ja"`).
-- Trạng thái đang chờ vẽ: Đang nghe tầng 1, gợi ý đã mở (3 mức), hết phiên, Cài đặt
-  (`design/docs/screen_specs.md`).
+- Trạng thái đang chờ vẽ: xem phiếu `chờ thiết kế` trong `docs/phieu_thiet_ke/` (2026-12-08: không còn phiếu nào).
 - Chưa "chốt" thì **không ghi gì vào repo**.
 
 ## Chốt (`/ui-design chot` hoặc người dùng nói "chốt")

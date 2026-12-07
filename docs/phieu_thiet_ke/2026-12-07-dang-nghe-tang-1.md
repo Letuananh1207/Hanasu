@@ -1,6 +1,6 @@
 # Phiếu: Luyện · đang nghe ở tầng 1
 
-- Ngày: 2026-12-07 · Trạng thái: chờ thiết kế
+- Ngày: 2026-12-07 · Trạng thái: đã vẽ (2026-12-08.3)
 - Đợi: không (code tạm hiện dòng "Đang nghe…" theo SPEC §1, giữ nguyên bố cục `Practice`)
 
 ## Dán vào canvas

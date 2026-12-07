@@ -38,6 +38,7 @@
     "micHome":          { "value": 96,  "code": "AppSizes.micHome" },
     "micPractice":      { "value": 88,  "code": "AppSizes.micPractice" },
     "micRing":          { "value": 10,  "use": "vòng ngoài nút mic (surfaceMuted)", "code": "AppSizes.micRing" },
+    "micRingListening": { "value": 22,  "use": "vòng ngoài tối đa khi mic đang nghe (co giãn 10 → 22)", "code": "AppSizes.micRingListening" },
     "timerRing":        { "value": 116, "use": "đường kính vòng thời gian", "code": "AppSizes.timerRing" },
     "timerStroke":      { "value": 4,   "use": "chạy theo chiều kim đồng hồ từ đỉnh", "code": "AppSizes.timerStroke" },
     "progressHeight":   { "value": 4,   "code": "AppSizes.progressHeight" },
