@@ -3,6 +3,27 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.4 · Luyện — lỗi micro, nhận giọng, giọng đọc
+
+- Loại: giao diện · chuỗi · luồng
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-08-loi-micro.md`
+- Luật: R-CHAM-8, R-CHAM-10, R-CHAM-11
+- Màn: Luyện —
+  - lỗi cố định → khay: `MicDenied` (cho phép lại), `MicBlocked` (mở cài đặt ứng dụng), `SttMissing` (tải gói tiếng Nhật;
+    kiểm khi bấm Bắt đầu);
+  - lỗi thoáng qua → báo trên màn: `PracticeNotHeard`, `TimedNotHeard` (báo nhẹ 3 giây, không tính lần nói, đồng hồ chạy
+    tiếp), `FailNoVoice` (loa tắt + hàng "Cách thêm" ở lần trượt đầu trong phiên), khay `VoiceMissing`.
+- Quyết định: "Để sau" chỉ đóng khay (không bỏ qua thẻ); đồng hồ tầng 2–3 theo R-CHAM-11 (chạy tiếp).
+- Còn mở: đề xuất tạm dừng đồng hồ khi khay lỗi cố định đang mở — cần người dùng chốt và sửa R-CHAM-11 trước.
+- Widget: danh sách bước, báo nhẹ trên mic (mới); khay đáy dùng trên màn Luyện; nút loa thêm trạng thái không có giọng đọc;
+  icon mới: mic gạch, sóng âm, loa gạch.
+- Token mới: không.
+- Chuỗi mới: 27 khoá `mic…`, `stt…`, `voice…`, `noVoice…`, `practiceNotHeard*`, `practiceReadThenRepeat`, `a11yNoVoice`
+  (xem `docs/screen_specs.md`).
+- File: `source/canvas.json`, `source/{MicDenied,MicBlocked,SttMissing,PracticeNotHeard,TimedNotHeard,FailNoVoice,VoiceMissing}.dc.html`,
+  `docs/screen_specs.md`, `docs/components.md`, `docs/navigation.json`, `l10n/vi.arb`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.3 · Luyện — đang nghe tầng 1, gợi ý đã mở, hết phiên
 
 - Loại: giao diện · chuỗi · token · luồng

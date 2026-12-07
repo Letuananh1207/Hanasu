@@ -35,7 +35,14 @@
         "HintAll",
         "HintTimed",
         "SessionLastCard",
-        "SessionDone"
+        "SessionDone",
+        "MicDenied",
+        "MicBlocked",
+        "SttMissing",
+        "PracticeNotHeard",
+        "TimedNotHeard",
+        "FailNoVoice",
+        "VoiceMissing"
       ],
       "route": "/practice",
       "code": null
@@ -247,6 +254,36 @@
       "from": "Luyện · hết phiên (SessionDone)",
       "to": "Trang chủ (HomeEmpty)",
       "trigger": "bấm \"Về Trang chủ\" hoặc X"
+    },
+    {
+      "from": "Trang chủ",
+      "to": "Luyện · thiếu nhận giọng tiếng Nhật (SttMissing)",
+      "trigger": "bấm \"Bắt đầu\" khi máy không có dịch vụ / gói tiếng Nhật"
+    },
+    {
+      "from": "Luyện · chờ nói / chờ nhắc lại",
+      "to": "Luyện · khay micro (MicDenied / MicBlocked)",
+      "trigger": "giữ mic, quyền micro bị từ chối / từ chối hẳn (R-CHAM-11)"
+    },
+    {
+      "from": "Luyện · khay lỗi (MicDenied / MicBlocked / SttMissing / VoiceMissing)",
+      "to": "Luyện · chờ nói",
+      "trigger": "Đóng / \"Để sau\" / đã sửa xong"
+    },
+    {
+      "from": "Luyện · đang nghe (PracticeListening / Timed)",
+      "to": "Luyện · chưa nghe rõ (PracticeNotHeard / TimedNotHeard)",
+      "trigger": "thả mic, văn bản rỗng (R-CHAM-11); 3 giây sau về chờ nói"
+    },
+    {
+      "from": "Luyện · trượt (FailTimeout / FailHints)",
+      "to": "Luyện · không có giọng đọc (FailNoVoice)",
+      "trigger": "máy không có giọng đọc tiếng Nhật: bỏ âm mẫu, vào thẳng chờ nhắc lại"
+    },
+    {
+      "from": "Luyện · không có giọng đọc (FailNoVoice)",
+      "to": "Luyện · cách thêm giọng đọc (VoiceMissing)",
+      "trigger": "bấm \"Cách thêm\""
     }
   ]
 }

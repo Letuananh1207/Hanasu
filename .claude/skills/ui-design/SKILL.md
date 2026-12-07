@@ -9,7 +9,7 @@ argument-hint: "[<phiếu dán vào> | <yêu cầu vẽ> | chot]"
 Canvas gốc của người dùng: **https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB** ("Giao diện app luyện nói từ vựng
 tiếng Nhật", slug `641e38a8-0d20-4ff0-a332-677d1bbc981e`). Artboard gốc: `Main` (Trang chủ), `Practice` (Luyện
 tầng 1), `Timed` (Luyện tầng 2–3), `Sentence` (kết quả đạt); thêm `Home*`, `Practice*`, `Hint*`, `Session*`, `Fail*`,
-`Settings`, `Anki*` (danh sách đủ: `design/source/canvas.json`). Không tạo canvas khác.
+`Mic*`, `SttMissing`, `*NotHeard`, `VoiceMissing`, `Settings`, `Anki*` (danh sách đủ: `design/source/canvas.json`). Không tạo canvas khác.
 
 **Mọi câu trả lời mở đầu bằng dòng:** `Canvas: https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB`
 

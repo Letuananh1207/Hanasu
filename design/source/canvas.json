@@ -289,6 +289,55 @@
    "w": 390,
    "h": 844,
    "title": "Luyện · hết phiên (hết thẻ đến hạn)"
+  },
+  "MicDenied.dc.html": {
+   "x": 18800,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · lỗi micro: vừa từ chối quyền (còn hỏi lại được)"
+  },
+  "MicBlocked.dc.html": {
+   "x": 19270,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · lỗi micro: đã từ chối hẳn (chỉ còn cài đặt)"
+  },
+  "SttMissing.dc.html": {
+   "x": 19740,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · máy chưa nhận được giọng tiếng Nhật"
+  },
+  "PracticeNotHeard.dc.html": {
+   "x": 20210,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · tầng 1, không nghe được gì (báo nhẹ, không tính lần nói)"
+  },
+  "TimedNotHeard.dc.html": {
+   "x": 20680,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · tầng 3, không nghe được gì (đồng hồ chạy tiếp)"
+  },
+  "FailNoVoice.dc.html": {
+   "x": 21150,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt, máy không có giọng đọc tiếng Nhật (bỏ âm mẫu, chờ nhắc lại)"
+  },
+  "VoiceMissing.dc.html": {
+   "x": 21620,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · cách thêm giọng đọc tiếng Nhật (khay)"
   }
  },
  "order": [
@@ -331,7 +380,14 @@
   "HintAll.dc.html",
   "HintTimed.dc.html",
   "SessionLastCard.dc.html",
-  "SessionDone.dc.html"
+  "SessionDone.dc.html",
+  "MicDenied.dc.html",
+  "MicBlocked.dc.html",
+  "SttMissing.dc.html",
+  "PracticeNotHeard.dc.html",
+  "TimedNotHeard.dc.html",
+  "FailNoVoice.dc.html",
+  "VoiceMissing.dc.html"
  ],
  "notes": {
   "t1": {
@@ -361,6 +417,13 @@
    "text": "Luyện · đang nghe, gợi ý, hết phiên",
    "kind": "title1",
    "maxW": 3680
+  },
+  "t5": {
+   "x": 18800,
+   "y": -260,
+   "text": "Luyện · lỗi micro, nhận giọng, giọng đọc",
+   "kind": "title1",
+   "maxW": 3210
   }
  },
  "designSystems": []
