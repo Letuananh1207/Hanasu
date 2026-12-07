@@ -26,5 +26,19 @@
   "a11yResult": "Kết quả",
   "@a11yResult": { "description": "Nhãn trợ năng vùng thẻ kết quả (Sentence)." },
   "a11yTimeLeft": "Thời gian còn lại",
-  "@a11yTimeLeft": { "description": "Nhãn trợ năng vòng thời gian (Timed)." }
+  "@a11yTimeLeft": { "description": "Nhãn trợ năng vòng thời gian (Timed)." },
+  "practiceFailed": "Chưa đạt",
+  "@practiceFailed": { "description": "Dấu kết quả trượt trong thẻ kết quả (Fail*)." },
+  "practiceTimeUp": "Hết giờ",
+  "@practiceTimeUp": { "description": "Dòng trên mic khi trượt vì hết giờ (FailTimeout)." },
+  "practiceHintsUsedUp": "Đã mở hết gợi ý",
+  "@practiceHintsUsedUp": { "description": "Dòng trên mic khi trượt vì đã mở hết 3 gợi ý (FailHints)." },
+  "practicePlayingModel": "Đang phát âm mẫu…",
+  "@practicePlayingModel": { "description": "Dòng trên mic khi app đang phát âm mẫu từ đích (FailModel)." },
+  "practiceHoldToRepeat": "Giữ để nhắc lại",
+  "@practiceHoldToRepeat": { "description": "Dòng trên mic khi chờ người học nhắc lại sau âm mẫu (FailRepeat)." },
+  "practiceCardReturns": "Từ này sẽ gặp lại trong phiên này",
+  "@practiceCardReturns": { "description": "Dòng trong thẻ kết quả trượt khi đã nhắc lại xong (FailDone)." },
+  "a11yReplayModel": "Nghe lại",
+  "@a11yReplayModel": { "description": "Nhãn trợ năng nút loa phát lại âm mẫu trong thẻ kết quả trượt (Fail*)." }
 }

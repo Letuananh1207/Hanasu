@@ -3,6 +3,21 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-07.2 · Luyện · kết quả trượt
+
+- Loại: giao diện · chuỗi · token · luồng
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-07-ket-qua-truot.md`
+- Màn: Luyện — 6 trạng thái trượt: `FailTimeout` (hết giờ), `FailHints` (hết gợi ý), `FailModel` (đang phát âm mẫu),
+  `FailRepeat` (chờ nhắc lại), `FailRepeatListening` (đang nghe lần nhắc lại), `FailDone` (nhắc xong, chuyển thẻ).
+- Widget mới: thẻ kết quả trượt, dấu Chưa đạt (đen, không dùng màu `success`), nút loa nghe lại; nút mic thêm trạng thái tắt.
+- Token mới: `text.targetJa` (32 / 500, Noto Sans JP, lh 1.3).
+- Chuỗi mới: `practiceFailed`, `practiceTimeUp`, `practiceHintsUsedUp`, `practicePlayingModel`, `practiceHoldToRepeat`,
+  `practiceCardReturns`, `a11yReplayModel`.
+- File: `source/canvas.json`, `source/Fail*.dc.html`, `docs/screen_specs.md`, `docs/components.md`,
+  `docs/navigation.json`, `l10n/vi.arb`, `tokens/design_tokens.json`.
+- Ảnh màn: chưa có ảnh.
+- Còn mở: người học không nhắc lại thì sao; "đang nghe" khi không có vòng thời gian (phiếu Đang nghe tầng 1).
+
 ## 2026-12-07.1 · Nhập thiết kế gốc
 
 - Loại: token · chuỗi · giao diện

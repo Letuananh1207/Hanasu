@@ -1,11 +1,16 @@
 {
   "screens": [
     { "name": "Trang chủ", "artboard": "Main", "route": "/", "code": null },
-    { "name": "Luyện", "artboard": ["Practice", "Timed", "Sentence"], "route": "/practice", "code": null }
+    { "name": "Luyện", "artboard": ["Practice", "Timed", "Sentence", "FailTimeout", "FailHints", "FailModel", "FailRepeat", "FailRepeatListening", "FailDone"], "route": "/practice", "code": null }
   ],
   "transitions": [
     { "from": "Trang chủ", "to": "Luyện", "trigger": "bấm nút mic \"Bắt đầu\"" },
     { "from": "Luyện", "to": "Trang chủ", "trigger": "bấm Đóng (X)" },
+    { "from": "Luyện · trượt (FailTimeout/FailHints)", "to": "Luyện · phát âm mẫu (FailModel)", "trigger": "tự động ngay khi trượt (R-TANG-4)" },
+    { "from": "Luyện · phát âm mẫu (FailModel)", "to": "Luyện · chờ nhắc lại (FailRepeat)", "trigger": "phát xong âm mẫu" },
+    { "from": "Luyện · chờ nhắc lại (FailRepeat)", "to": "Luyện · đang nghe (FailRepeatListening)", "trigger": "giữ mic" },
+    { "from": "Luyện · đang nghe (FailRepeatListening)", "to": "Luyện · nhắc xong (FailDone)", "trigger": "thả mic" },
+    { "from": "Luyện · nhắc xong (FailDone)", "to": "Luyện · thẻ tiếp theo", "trigger": "tự động (R-PHIEN-3); thẻ trượt quay lại trong phiên (R-PHIEN-1)" },
     { "from": "Luyện", "to": "Trang chủ", "trigger": "hết thẻ đến hạn (SPEC §6) — chưa có thiết kế màn kết thúc" },
     { "from": "Trang chủ", "to": "Cài đặt", "trigger": "bấm ba chấm — chưa có thiết kế" }
   ]

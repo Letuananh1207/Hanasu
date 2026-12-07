@@ -1,9 +1,106 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-07T09:00:00Z"},"title":"Giao diện app luyện nói từ vựng tiếng Nhật","launch":{"view":"canvas"},"pages":[],
-"boards":{
-"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"Trang chủ"},
-"Practice.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"Luyện · tầng 1, không giới hạn thời gian"},
-"Timed.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"Luyện · tầng 2–3, vòng thời gian quanh mic"},
-"Sentence.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"Luyện · kết quả (cùng màn hình)"}},
-"order":["Main.dc.html","Practice.dc.html","Timed.dc.html","Sentence.dc.html"],
-"notes":{"t1":{"x":0,"y":-260,"text":"Hanasu · luyện nói từ vựng tiếng Nhật","kind":"title1","maxW":1800}},
-"designSystems":[]}
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T09:00:00Z"
+ },
+ "title": "Giao diện app luyện nói từ vựng tiếng Nhật",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Trang chủ"
+  },
+  "Practice.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · tầng 1, không giới hạn thời gian"
+  },
+  "Timed.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · tầng 2–3, vòng thời gian quanh mic"
+  },
+  "Sentence.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · kết quả (cùng màn hình)"
+  },
+  "FailTimeout.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt vì hết giờ (tầng 3)"
+  },
+  "FailHints.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt vì đã mở hết 3 gợi ý (tầng 1)"
+  },
+  "FailModel.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt, đang phát âm mẫu"
+  },
+  "FailRepeat.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt, chờ nhắc lại"
+  },
+  "FailRepeatListening.dc.html": {
+   "x": 3760,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt, đang nghe lần nhắc lại"
+  },
+  "FailDone.dc.html": {
+   "x": 4230,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt, nhắc xong → chuyển thẻ"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Practice.dc.html",
+  "Timed.dc.html",
+  "Sentence.dc.html",
+  "FailTimeout.dc.html",
+  "FailHints.dc.html",
+  "FailModel.dc.html",
+  "FailRepeat.dc.html",
+  "FailRepeatListening.dc.html",
+  "FailDone.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -260,
+   "text": "Hanasu · luyện nói từ vựng tiếng Nhật",
+   "kind": "title1",
+   "maxW": 1800
+  }
+ },
+ "designSystems": []
+}
