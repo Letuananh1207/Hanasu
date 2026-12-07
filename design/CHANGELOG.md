@@ -3,6 +3,22 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-07.3 · Luyện · kết quả trượt — "Tôi đã nói đúng", nhắc lại chưa khớp, trượt lần 3
+
+- Loại: giao diện · chuỗi · luồng
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-07-ket-qua-truot.md` (bổ sung) · `docs/testing/gui_thiet_ke_2026-12-07.md` mục 1–3
+- Luật: R-CHAM-8, R-CHAM-9, R-NHAC-1…5, R-PHIEN-1, R-PHIEN-5
+- Màn: Luyện —
+  - nút chữ nhỏ "Tôi đã nói đúng" trong thẻ kết quả, cùng hàng "Chưa đạt", ở `FailTimeout`, `FailHints`, `FailModel`,
+    `FailRepeat`, `FailRepeatMismatch` (không ở `FailRepeatListening`, `FailDone`, `FailDoneLast`);
+  - mới: `FailRepeatMismatch` (nhắc lại chưa khớp lần 1, phát mẫu lại), `FailDoneLast` (trượt lần 3 → gặp lại ngày mai),
+    `FailClaimed` (đã bấm "Tôi đã nói đúng" → "Đã ghi nhận", dấu tích đen, không xanh).
+- Chuỗi mới: `practiceClaimCorrect`, `practiceClaimed`, `practiceCardTomorrow`, `practiceRepeatMismatch`.
+- File: `source/canvas.json`, `source/Fail*.dc.html` (9 file, 3 mới), `docs/screen_specs.md`, `docs/components.md`,
+  `docs/navigation.json`, `l10n/vi.arb`.
+- Ảnh màn: chưa có ảnh.
+- Mục "Còn mở" của 2026-12-07.2 đã giải quyết bằng R-NHAC-1…3.
+
 ## 2026-12-07.2 · Luyện · kết quả trượt
 
 - Loại: giao diện · chuỗi · token · luồng

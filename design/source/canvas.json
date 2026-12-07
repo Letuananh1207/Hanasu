@@ -64,7 +64,7 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "Luyện · trượt, chờ nhắc lại"
+   "title": "Luyện · trượt, chờ nhắc lại (chờ mãi, không giới hạn giờ)"
   },
   "FailRepeatListening.dc.html": {
    "x": 3760,
@@ -78,7 +78,28 @@
    "y": 0,
    "w": 390,
    "h": 844,
-   "title": "Luyện · trượt, nhắc xong → chuyển thẻ"
+   "title": "Luyện · trượt, nhắc xong → chuyển thẻ (lần 1–2 trong phiên)"
+  },
+  "FailRepeatMismatch.dc.html": {
+   "x": 4700,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt, nhắc lại chưa khớp lần 1 → phát mẫu lại"
+  },
+  "FailDoneLast.dc.html": {
+   "x": 5170,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · trượt lần 3 trong phiên, nhắc xong → chuyển thẻ"
+  },
+  "FailClaimed.dc.html": {
+   "x": 5640,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Luyện · đã bấm \"Tôi đã nói đúng\" → chuyển thẻ"
   }
  },
  "order": [
@@ -91,7 +112,10 @@
   "FailModel.dc.html",
   "FailRepeat.dc.html",
   "FailRepeatListening.dc.html",
-  "FailDone.dc.html"
+  "FailDone.dc.html",
+  "FailRepeatMismatch.dc.html",
+  "FailDoneLast.dc.html",
+  "FailClaimed.dc.html"
  ],
  "notes": {
   "t1": {

@@ -1,17 +1,101 @@
 {
   "screens": [
-    { "name": "Trang chủ", "artboard": "Main", "route": "/", "code": null },
-    { "name": "Luyện", "artboard": ["Practice", "Timed", "Sentence", "FailTimeout", "FailHints", "FailModel", "FailRepeat", "FailRepeatListening", "FailDone"], "route": "/practice", "code": null }
+    {
+      "name": "Trang chủ",
+      "artboard": "Main",
+      "route": "/",
+      "code": null
+    },
+    {
+      "name": "Luyện",
+      "artboard": [
+        "Practice",
+        "Timed",
+        "Sentence",
+        "FailTimeout",
+        "FailHints",
+        "FailModel",
+        "FailRepeat",
+        "FailRepeatListening",
+        "FailDone",
+        "FailRepeatMismatch",
+        "FailDoneLast",
+        "FailClaimed"
+      ],
+      "route": "/practice",
+      "code": null
+    }
   ],
   "transitions": [
-    { "from": "Trang chủ", "to": "Luyện", "trigger": "bấm nút mic \"Bắt đầu\"" },
-    { "from": "Luyện", "to": "Trang chủ", "trigger": "bấm Đóng (X)" },
-    { "from": "Luyện · trượt (FailTimeout/FailHints)", "to": "Luyện · phát âm mẫu (FailModel)", "trigger": "tự động ngay khi trượt (R-TANG-4)" },
-    { "from": "Luyện · phát âm mẫu (FailModel)", "to": "Luyện · chờ nhắc lại (FailRepeat)", "trigger": "phát xong âm mẫu" },
-    { "from": "Luyện · chờ nhắc lại (FailRepeat)", "to": "Luyện · đang nghe (FailRepeatListening)", "trigger": "giữ mic" },
-    { "from": "Luyện · đang nghe (FailRepeatListening)", "to": "Luyện · nhắc xong (FailDone)", "trigger": "thả mic" },
-    { "from": "Luyện · nhắc xong (FailDone)", "to": "Luyện · thẻ tiếp theo", "trigger": "tự động (R-PHIEN-3); thẻ trượt quay lại trong phiên (R-PHIEN-1)" },
-    { "from": "Luyện", "to": "Trang chủ", "trigger": "hết thẻ đến hạn (SPEC §6) — chưa có thiết kế màn kết thúc" },
-    { "from": "Trang chủ", "to": "Cài đặt", "trigger": "bấm ba chấm — chưa có thiết kế" }
+    {
+      "from": "Trang chủ",
+      "to": "Luyện",
+      "trigger": "bấm nút mic \"Bắt đầu\""
+    },
+    {
+      "from": "Luyện",
+      "to": "Trang chủ",
+      "trigger": "bấm Đóng (X)"
+    },
+    {
+      "from": "Luyện · trượt (FailTimeout/FailHints)",
+      "to": "Luyện · phát âm mẫu (FailModel)",
+      "trigger": "tự động ngay khi trượt (R-TANG-4)"
+    },
+    {
+      "from": "Luyện · phát âm mẫu (FailModel)",
+      "to": "Luyện · chờ nhắc lại (FailRepeat)",
+      "trigger": "phát xong âm mẫu"
+    },
+    {
+      "from": "Luyện · chờ nhắc lại (FailRepeat)",
+      "to": "Luyện · đang nghe (FailRepeatListening)",
+      "trigger": "giữ mic"
+    },
+    {
+      "from": "Luyện · đang nghe (FailRepeatListening)",
+      "to": "Luyện · nhắc xong (FailDone)",
+      "trigger": "thả mic, câu nhắc lại khớp, hoặc không khớp lần 2 (R-NHAC-2, R-NHAC-3)"
+    },
+    {
+      "from": "Luyện · đang nghe (FailRepeatListening)",
+      "to": "Luyện · nhắc lại chưa khớp (FailRepeatMismatch)",
+      "trigger": "thả mic, câu nhắc lại không chứa từ đích — lần 1 (R-NHAC-3)"
+    },
+    {
+      "from": "Luyện · nhắc lại chưa khớp (FailRepeatMismatch)",
+      "to": "Luyện · chờ nhắc lại (FailRepeat)",
+      "trigger": "phát mẫu lại xong"
+    },
+    {
+      "from": "Luyện · đang nghe (FailRepeatListening)",
+      "to": "Luyện · nhắc xong, trượt lần 3 (FailDoneLast)",
+      "trigger": "thả mic khi đây là lần trượt thứ 3 của thẻ trong phiên (R-PHIEN-5)"
+    },
+    {
+      "from": "Luyện · trượt (FailTimeout/FailHints/FailModel/FailRepeat/FailRepeatMismatch)",
+      "to": "Luyện · đã ghi nhận (FailClaimed)",
+      "trigger": "bấm \"Tôi đã nói đúng\" (R-CHAM-9, R-NHAC-4)"
+    },
+    {
+      "from": "Luyện · đã ghi nhận (FailClaimed) / nhắc xong, trượt lần 3 (FailDoneLast)",
+      "to": "Luyện · thẻ tiếp theo",
+      "trigger": "tự động (R-PHIEN-3); thẻ không quay lại trong phiên"
+    },
+    {
+      "from": "Luyện · nhắc xong (FailDone)",
+      "to": "Luyện · thẻ tiếp theo",
+      "trigger": "tự động (R-PHIEN-3); thẻ trượt quay lại trong phiên (R-PHIEN-1)"
+    },
+    {
+      "from": "Luyện",
+      "to": "Trang chủ",
+      "trigger": "hết thẻ đến hạn (SPEC §6) — chưa có thiết kế màn kết thúc"
+    },
+    {
+      "from": "Trang chủ",
+      "to": "Cài đặt",
+      "trigger": "bấm ba chấm — chưa có thiết kế"
+    }
   ]
 }

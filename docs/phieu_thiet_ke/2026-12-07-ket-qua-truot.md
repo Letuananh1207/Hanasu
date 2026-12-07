@@ -1,6 +1,6 @@
 # Phiếu: Luyện · kết quả trượt
 
-- Ngày: 2026-12-07 · Trạng thái: đã vẽ (2026-12-07.2)
+- Ngày: 2026-12-07 · Trạng thái: đã vẽ (2026-12-07.3)
 - Đợi: logic phiên (chưa có kế hoạch)
 
 ## Dán vào canvas

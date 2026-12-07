@@ -40,5 +40,13 @@
   "practiceCardReturns": "Từ này sẽ gặp lại trong phiên này",
   "@practiceCardReturns": { "description": "Dòng trong thẻ kết quả trượt khi đã nhắc lại xong (FailDone)." },
   "a11yReplayModel": "Nghe lại",
-  "@a11yReplayModel": { "description": "Nhãn trợ năng nút loa phát lại âm mẫu trong thẻ kết quả trượt (Fail*)." }
+  "@a11yReplayModel": { "description": "Nhãn trợ năng nút loa phát lại âm mẫu trong thẻ kết quả trượt (Fail*)." },
+  "practiceClaimCorrect": "Tôi đã nói đúng",
+  "@practiceClaimCorrect": { "description": "Nút chữ nhỏ trong thẻ kết quả trượt, chỉ trên màn trượt (R-CHAM-9)." },
+  "practiceClaimed": "Đã ghi nhận",
+  "@practiceClaimed": { "description": "Dấu trong thẻ kết quả sau khi bấm \"Tôi đã nói đúng\" (FailClaimed)." },
+  "practiceCardTomorrow": "Từ này sẽ gặp lại vào ngày mai",
+  "@practiceCardTomorrow": { "description": "Dòng trong thẻ kết quả khi thẻ rời phiên: trượt lần 3 (FailDoneLast) hoặc đã bấm \"Tôi đã nói đúng\" (FailClaimed)." },
+  "practiceRepeatMismatch": "Chưa khớp, nghe lại rồi nhắc lại",
+  "@practiceRepeatMismatch": { "description": "Dòng trên mic khi câu nhắc lại chưa chứa từ đích lần 1, app phát mẫu lại (FailRepeatMismatch)." }
 }

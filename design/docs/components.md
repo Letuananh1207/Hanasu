@@ -11,8 +11,9 @@ Nguồn: `design/source/*.dc.html`, `design/DESIGN.md`. Cột "Code" điền khi
 | Nút Gợi ý | cao 44, padding ngang 20, bo `pill`, icon bóng đèn 18 nét 1.7 + chữ `bodyStrong`, nền trong suốt | `iconHint` | Luyện | — |
 | Thẻ kết quả | nền `surface`, bo 20, padding 18; câu `sentenceJa` + tô sáng từ đích; dấu Đạt | `card`, `mark`, `success*` | Sentence | — |
 | Dấu Đạt | vòng 22 `success`, dấu tích trắng 14 nét 2.5 + "Đạt" | `badge`, `success` | Sentence | — |
-| Thẻ kết quả trượt | nền `surface`, bo 20, padding 18, gap 12; từ đích `targetJa` + cách đọc + nút loa; dấu Chưa đạt; (tuỳ) dòng "gặp lại trong phiên" | `card`, `targetJa`, `badge` | FailTimeout … FailDone | — |
-| Dấu Chưa đạt | vòng 22 `textPrimary`, gạch ngang trắng 14 nét 2.5 + "Chưa đạt" (`bodyStrong`); không màu | `badge`, `textPrimary`, `onPrimary` | Fail* | — |
+| Thẻ kết quả trượt | nền `surface`, bo 20, padding 18, gap 12; từ đích `targetJa` + cách đọc + nút loa; dấu Chưa đạt / Đã ghi nhận + (tuỳ) nút "Tôi đã nói đúng"; (tuỳ) dòng "gặp lại trong phiên" / "gặp lại vào ngày mai" | `card`, `targetJa`, `badge` | FailTimeout … FailDone | — |
+| Dấu Chưa đạt | vòng 22 `textPrimary`, gạch ngang trắng 14 nét 2.5 + "Chưa đạt" (`bodyStrong`); không màu. Biến thể **Đã ghi nhận**: dấu tích trắng thay gạch ngang | `badge`, `textPrimary`, `onPrimary` | Fail*, FailClaimed | — |
+| Nút chữ "Tôi đã nói đúng" | chữ `caption` (14, `textSecondary`), gạch chân cách 3, không nền/viền, cao 44; chỉ trên màn trượt (R-CHAM-9) | `touchMin`, `textSecondary` | FailTimeout, FailHints, FailModel, FailRepeat, FailRepeatMismatch | — |
 | Nút loa (nghe lại âm mẫu) | 44 × 44 bo `pill`, icon loa 22 nét 1.8; đang phát: nền `textPrimary`, icon `onPrimary`; nghỉ: nền `background`, viền 1 `border` | `touchMin`, `iconHeader`, `border` | Fail* | — |
 | Logo | 32 × 32 bo 9, nền `textPrimary`, chữ 話 | `logo` | Main | — |
 
