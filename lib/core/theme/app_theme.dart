@@ -4,25 +4,33 @@ import 'app_colors.dart';
 import 'app_text_styles.dart';
 
 /// ThemeData duy nhất của app, dựng từ [AppColors] và [AppTextStyles].
+/// Phong cách (DESIGN.md): nền trắng, chữ gần đen, nút đen bo tròn hoàn toàn, chỉ một màu xanh cho "Đạt".
 ThemeData buildAppTheme() {
-  final scheme = ColorScheme.fromSeed(
-    seedColor: AppColors.primary,
-    primary: AppColors.primary,
+  const scheme = ColorScheme.light(
+    primary: AppColors.textPrimary,
     onPrimary: AppColors.onPrimary,
-    surface: AppColors.surface,
-    onSurface: AppColors.onSurface,
-    error: AppColors.error,
-    outline: AppColors.outline,
+    secondary: AppColors.textSecondary,
+    surface: AppColors.background,
+    onSurface: AppColors.textPrimary,
+    surfaceContainerHighest: AppColors.surface,
+    outline: AppColors.border,
+    outlineVariant: AppColors.track,
   );
   return ThemeData(
     useMaterial3: true,
     colorScheme: scheme,
-    scaffoldBackgroundColor: AppColors.surface,
+    scaffoldBackgroundColor: AppColors.background,
+    fontFamily: AppFonts.latin,
+    fontFamilyFallback: AppFonts.fallback,
+    splashFactory: NoSplash.splashFactory,
     textTheme: const TextTheme(
-      displaySmall: AppTextStyles.display,
-      titleLarge: AppTextStyles.title,
-      bodyLarge: AppTextStyles.body,
-      labelLarge: AppTextStyles.label,
+      displayLarge: AppTextStyles.count,
+      displaySmall: AppTextStyles.meaning,
+      headlineSmall: AppTextStyles.situation,
+      titleMedium: AppTextStyles.brand,
+      bodyLarge: AppTextStyles.bodyLarge,
+      bodyMedium: AppTextStyles.body,
+      labelLarge: AppTextStyles.button,
       bodySmall: AppTextStyles.caption,
     ),
   );

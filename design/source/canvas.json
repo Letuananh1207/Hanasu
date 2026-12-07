@@ -1,1 +1,9 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-07T09:20:44Z"},"title":"Hanasu – giao diện app","launch":{"view":"canvas"},"pages":[],"boards":{"Main.dc.html":{"x":0,"y":0,"w":880,"h":960,"title":"Token – màu, chữ, khoảng cách"}},"order":["Main.dc.html"],"notes":{"cach-dung":{"x":960,"y":0,"w":360,"text":"Thiết kế trước, code sau.\nMàn mới: mỗi màn một artboard 390×844, dùng đúng token bên trái.\nPhiếu yêu cầu ở docs/phieu_thiet_ke/ trong repo.\nChốt xong → /ui-design xuất vào design/.","fill":"blue"}},"designSystems":[]}
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-07T09:00:00Z"},"title":"Giao diện app luyện nói từ vựng tiếng Nhật","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":390,"h":844,"title":"Trang chủ"},
+"Practice.dc.html":{"x":470,"y":0,"w":390,"h":844,"title":"Luyện · tầng 1, không giới hạn thời gian"},
+"Timed.dc.html":{"x":940,"y":0,"w":390,"h":844,"title":"Luyện · tầng 2–3, vòng thời gian quanh mic"},
+"Sentence.dc.html":{"x":1410,"y":0,"w":390,"h":844,"title":"Luyện · kết quả (cùng màn hình)"}},
+"order":["Main.dc.html","Practice.dc.html","Timed.dc.html","Sentence.dc.html"],
+"notes":{"t1":{"x":0,"y":-260,"text":"Hanasu · luyện nói từ vựng tiếng Nhật","kind":"title1","maxW":1800}},
+"designSystems":[]}

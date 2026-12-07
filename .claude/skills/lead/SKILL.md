@@ -77,9 +77,15 @@ dart tool/check.dart --changed && flutter analyze && flutter test -r failures-on
 
 | Người dùng nói | Từ khoá cho script | Thư mục |
 |---|---|---|
-| màn chính, trang chủ, home | `home` | `lib/features/home/` |
+| trang chủ, màn chính, số từ hôm nay, nút Bắt đầu | `home` | `lib/features/home/` (artboard `Main`) |
+| luyện, màn luyện, đề bài, nút mic, gợi ý, kết quả, vòng thời gian | `practice` | `lib/features/practice/` (artboard `Practice`, `Timed`, `Sentence`) — chưa có |
+| thẻ, từ, tầng, tốt nghiệp, lịch ôn, đến hạn | `cards` | `lib/features/cards/` (SPEC §2, §5, §6; R-TANG, R-LICH) — chưa có |
+| Anki, đồng bộ, từ mới mỗi ngày, interval 21 ngày | `anki` | `lib/features/anki/` (SPEC §3; R-VAO) — chưa có |
+| nhận giọng nói, speech-to-text, chấm, so từ đích, phát âm mẫu | `speech` | `lib/core/speech/` (SPEC §4; R-CHAM) — chưa có |
+| cài đặt, nút ba chấm | `settings` | chưa có thiết kế, SPEC chưa nói |
 | điều hướng, route, chuyển màn | `router` | `lib/app/router.dart` |
-| màu, chữ, theme, khoảng cách | `theme` | `lib/core/theme/` |
-| chuỗi, văn bản, dịch | `l10n` | `lib/l10n/app_vi.arb` |
+| màu, chữ, theme, khoảng cách, kích thước | `theme` | `lib/core/theme/` |
+| chuỗi, văn bản, dịch | `l10n` | `lib/l10n/app_vi.arb` (khoá theo `design/l10n/vi.arb`) |
 
-Thêm tính năng mới (vd. luyện nói `practice`, bài học `lesson`, tiến độ `progress`) → thêm một dòng ở đây cùng lúc.
+Đặc tả: `docs/SPEC.md`. SPEC §7 liệt kê thứ cố ý **không** có — yêu cầu chạm vào đó thì hỏi lại trước khi lập kế
+hoạch. Thư mục "chưa có" tạo khi làm tính năng đó lần đầu; thêm tính năng mới → thêm một dòng ở đây cùng lúc.

@@ -94,17 +94,11 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[Locale('vi')];
 
-  /// Tên app, hiện trên thanh tiêu đề và trình chuyển app.
+  /// Tên app, hiện trong trình chuyển app và ở đầu Trang chủ (design/l10n/vi.arb).
   ///
   /// In vi, this message translates to:
   /// **'Hanasu'**
   String get appTitle;
-
-  /// Lời chào ở màn Home.
-  ///
-  /// In vi, this message translates to:
-  /// **'Hôm nay mình luyện nói tiếng Nhật nhé!'**
-  String get homeGreeting;
 }
 
 class _AppLocalizationsDelegate

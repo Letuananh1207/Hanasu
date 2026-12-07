@@ -1,18 +1,19 @@
 # design/ — nguồn sự thật giao diện Hanasu
 
-Canvas: https://claude.ai/artifact/RxRz9wVdUm1EdF8g4o3Ygf ("Hanasu – giao diện app")
+Canvas gốc: https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB ("Giao diện app luyện nói từ vựng tiếng Nhật").
 
-Chỉ phiên thiết kế (`/ui-design`, ngoài VS Code) ghi vào thư mục này. Phiên code (`/ui-apply`) chỉ đọc.
+Chỉ phiên thiết kế (`/ui-design`) ghi vào thư mục này. Phiên code (`/ui-apply`) chỉ đọc.
 
 | File | Dùng cho |
 |---|---|
-| `tokens/design_tokens.json` | màu, chữ, khoảng cách, bo góc; `code` = tên hằng trong `lib/core/theme/` |
-| `source/` | bản xuất canvas (`canvas.json` + `*.dc.html`), mỗi màn một artboard |
-| `screens/@3x/<Màn>.png` | ảnh chuẩn từng màn, khổ 390 × 844 @3x |
-| `docs/screen_specs.md` | đặc tả từng màn: trạng thái, số đo, luật `R-…`, chuỗi |
+| `DESIGN.md` | thông số giao diện gốc của người dùng (chép nguyên) |
+| `tokens/design_tokens.json` | token máy đọc được, dựng từ `DESIGN.md` + HTML; `code` = tên hằng trong `lib/core/theme/` |
+| `source/` | bản xuất canvas: `canvas.json` + `Main` (Trang chủ), `Practice` (Luyện tầng 1), `Timed` (Luyện tầng 2–3), `Sentence` (kết quả) `.dc.html` |
+| `screens/@3x/<Man>.png` | ảnh chuẩn từng màn (chưa có) |
+| `docs/screen_specs.md` | đặc tả màn: trạng thái, số đo, luật `R-…`, chuỗi |
 | `docs/components.md` | widget dùng lại |
 | `docs/navigation.json` | các màn và đường chuyển |
-| `l10n/vi.arb` | chuỗi mới do thiết kế đặt (khoá + văn bản) |
+| `l10n/vi.arb` | chuỗi giao diện trong thiết kế |
 | `CHANGELOG.md` | nhật ký, mỗi mục một mã `<YYYY-MM-DD>.<n>` |
 
-Cách làm: **C — thiết kế trước chỉ cho phần mới.** Màn cũ theo code; chạm tới màn nào thì vẽ màn đó.
+Đặc tả sản phẩm (nghiệp vụ): `docs/SPEC.md`.

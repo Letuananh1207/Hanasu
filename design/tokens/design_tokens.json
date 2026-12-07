@@ -1,32 +1,73 @@
 {
+  "source": "design/DESIGN.md + design/source/*.dc.html (canvas gốc https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB)",
   "color": {
-    "primary":   { "value": "#D94F45", "code": "AppColors.primary" },
-    "onPrimary": { "value": "#FFFFFF", "code": "AppColors.onPrimary" },
-    "surface":   { "value": "#FFFBF7", "code": "AppColors.surface" },
-    "onSurface": { "value": "#1F1B1A", "code": "AppColors.onSurface" },
-    "muted":     { "value": "#6F6763", "code": "AppColors.muted" },
-    "outline":   { "value": "#E5DDD8", "code": "AppColors.outline" },
-    "success":   { "value": "#2E8B57", "code": "AppColors.success" },
-    "error":     { "value": "#B3261E", "code": "AppColors.error" }
+    "background":    { "value": "#FFFFFF", "use": "nền màn hình",                     "code": "AppColors.background" },
+    "surface":       { "value": "#F7F7F5", "use": "thẻ kết quả",                      "code": "AppColors.surface" },
+    "surfaceMuted":  { "value": "#F3F3F1", "use": "vòng ngoài nút mic",               "code": "AppColors.surfaceMuted" },
+    "border":        { "value": "#E7E7E4", "use": "viền",                             "code": "AppColors.border" },
+    "track":         { "value": "#EFEFEC", "use": "nền thanh tiến độ, nền vòng thời gian", "code": "AppColors.track" },
+    "textPrimary":   { "value": "#1A1A1A", "use": "chữ chính, nút chính, nút mic",    "code": "AppColors.textPrimary" },
+    "textSecondary": { "value": "#5F5F5F", "use": "chữ phụ (4.5:1 trên nền trắng)",   "code": "AppColors.textSecondary" },
+    "onPrimary":     { "value": "#FFFFFF", "use": "chữ/icon trên nút đen",            "code": "AppColors.onPrimary" },
+    "success":       { "value": "#0B7A52", "use": "dấu Đạt",                          "code": "AppColors.success" },
+    "successTint":   { "value": "#DCEFE7", "use": "nền tô sáng từ đích",              "code": "AppColors.successTint" },
+    "successText":   { "value": "#0B5D3F", "use": "chữ trong vùng tô sáng",           "code": "AppColors.successText" }
+  },
+  "font": {
+    "latin":    { "family": "Inter",        "weights": [400, 500, 600], "code": "AppFonts.latin" },
+    "japanese": { "family": "Noto Sans JP", "weights": [400, 500, 700], "code": "AppFonts.japanese" }
   },
   "text": {
-    "display": { "size": 32, "lineHeight": 1.25, "weight": 700, "color": "onSurface", "code": "AppTextStyles.display" },
-    "title":   { "size": 22, "lineHeight": 1.3,  "weight": 600, "color": "onSurface", "code": "AppTextStyles.title" },
-    "body":    { "size": 16, "lineHeight": 1.5,  "weight": 400, "color": "onSurface", "code": "AppTextStyles.body" },
-    "label":   { "size": 14, "lineHeight": 1.4,  "weight": 500, "color": "onSurface", "code": "AppTextStyles.label" },
-    "caption": { "size": 12, "lineHeight": 1.4,  "weight": 400, "color": "muted",     "code": "AppTextStyles.caption" }
+    "count":      { "size": 64, "weight": 600, "lineHeight": 1.0, "letterSpacingEm": -0.03, "use": "số từ hôm nay (Trang chủ)", "code": "AppTextStyles.count" },
+    "meaning":    { "size": 36, "weight": 600, "lineHeight": 1.2, "letterSpacingEm": -0.02, "use": "nghĩa tiếng Việt (tầng 1–2)", "code": "AppTextStyles.meaning" },
+    "situation":  { "size": 24, "weight": 600, "lineHeight": 1.4, "letterSpacingEm": -0.01, "use": "tình huống (tầng 3)", "code": "AppTextStyles.situation" },
+    "sentenceJa": { "size": 18, "weight": 400, "lineHeight": 1.6, "font": "japanese", "use": "câu tiếng Nhật đã nói", "code": "AppTextStyles.sentenceJa" },
+    "brand":      { "size": 17, "weight": 600, "letterSpacingEm": -0.01, "use": "chữ Hanasu ở đầu Trang chủ", "code": "AppTextStyles.brand" },
+    "bodyLarge":  { "size": 17, "weight": 400, "color": "textSecondary", "use": "\"từ để nói hôm nay\"", "code": "AppTextStyles.bodyLarge" },
+    "button":     { "size": 16, "weight": 500, "use": "\"Bắt đầu\"", "code": "AppTextStyles.button" },
+    "body":       { "size": 15, "weight": 400, "color": "textSecondary", "use": "nhãn đề bài (\"Nói bằng tiếng Nhật\")", "code": "AppTextStyles.body" },
+    "bodyStrong": { "size": 15, "weight": 500, "use": "\"Gợi ý\", \"Đạt\"", "code": "AppTextStyles.bodyStrong" },
+    "caption":    { "size": 14, "weight": 400, "color": "textSecondary", "use": "chữ phụ (\"Giữ để nói\", \"Đang nghe…\")", "code": "AppTextStyles.caption" },
+    "logo":       { "size": 16, "weight": 700, "font": "japanese", "use": "chữ 話 trong logo", "code": "AppTextStyles.logo" }
+  },
+  "size": {
+    "frame":            { "value": "390x844", "code": "-" },
+    "micHome":          { "value": 96,  "code": "AppSizes.micHome" },
+    "micPractice":      { "value": 88,  "code": "AppSizes.micPractice" },
+    "micRing":          { "value": 10,  "use": "vòng ngoài nút mic (surfaceMuted)", "code": "AppSizes.micRing" },
+    "timerRing":        { "value": 116, "use": "đường kính vòng thời gian", "code": "AppSizes.timerRing" },
+    "timerStroke":      { "value": 4,   "use": "chạy theo chiều kim đồng hồ từ đỉnh", "code": "AppSizes.timerStroke" },
+    "progressHeight":   { "value": 4,   "code": "AppSizes.progressHeight" },
+    "touchMin":         { "value": 44,  "code": "AppSizes.touchMin" },
+    "logo":             { "value": 32,  "code": "AppSizes.logo" },
+    "iconMicHome":      { "value": 34,  "code": "AppSizes.iconMicHome" },
+    "iconMic":          { "value": 32,  "code": "AppSizes.iconMic" },
+    "iconHeader":       { "value": 22,  "code": "AppSizes.iconHeader" },
+    "iconHint":         { "value": 18,  "code": "AppSizes.iconHint" },
+    "badge":            { "value": 22,  "use": "vòng tròn dấu tích Đạt", "code": "AppSizes.badge" },
+    "iconStroke":       { "value": "1.7–1.8", "code": "-" }
   },
   "spacing": {
-    "xs":  { "value": 4,  "code": "AppSpacing.xs" },
-    "sm":  { "value": 8,  "code": "AppSpacing.sm" },
-    "md":  { "value": 12, "code": "AppSpacing.md" },
-    "lg":  { "value": 16, "code": "AppSpacing.lg" },
-    "xl":  { "value": 24, "code": "AppSpacing.xl" },
-    "xxl": { "value": 32, "code": "AppSpacing.xxl" }
+    "s4":  { "value": 4,  "code": "AppSpacing.s4" },
+    "s8":  { "value": 8,  "code": "AppSpacing.s8" },
+    "s10": { "value": 10, "code": "AppSpacing.s10" },
+    "s12": { "value": 12, "code": "AppSpacing.s12" },
+    "s14": { "value": 14, "code": "AppSpacing.s14" },
+    "s16": { "value": 16, "code": "AppSpacing.s16" },
+    "s18": { "value": 18, "use": "padding thẻ kết quả", "code": "AppSpacing.s18" },
+    "s20": { "value": 20, "use": "lề ngang header/footer", "code": "AppSpacing.s20" },
+    "s24": { "value": 24, "code": "AppSpacing.s24" },
+    "s28": { "value": 28, "use": "lề ngang nội dung màn Luyện", "code": "AppSpacing.s28" },
+    "s32": { "value": 32, "use": "lề ngang nội dung Trang chủ", "code": "AppSpacing.s32" },
+    "s40": { "value": 40, "code": "AppSpacing.s40" },
+    "s48": { "value": 48, "use": "lề dưới footer màn Luyện", "code": "AppSpacing.s48" },
+    "s80": { "value": 80, "use": "lề dưới nội dung Trang chủ", "code": "AppSpacing.s80" }
   },
   "radius": {
-    "sm": { "value": 8,  "code": "AppRadius.sm" },
-    "md": { "value": 12, "code": "AppRadius.md" },
-    "lg": { "value": 20, "code": "AppRadius.lg" }
+    "mark":       { "value": 4,   "use": "vùng tô sáng từ đích", "code": "AppRadius.mark" },
+    "logo":       { "value": 9,   "code": "AppRadius.logo" },
+    "iconButton": { "value": 12,  "code": "AppRadius.iconButton" },
+    "card":       { "value": 20,  "use": "thẻ kết quả", "code": "AppRadius.card" },
+    "pill":       { "value": 999, "use": "nút, thanh tiến độ, mic", "code": "AppRadius.pill" }
   }
 }

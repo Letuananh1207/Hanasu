@@ -16,14 +16,16 @@
 ## Helper dựng widget (`test/helpers/pump_app.dart`)
 
 ```dart
-testWidgets('Home hiện lời chào', (tester) async {
-  await tester.pumpApp(const HomeScreen());
-  expect(find.text('Hôm nay mình luyện nói tiếng Nhật nhé!'), findsOneWidget);
+testWidgets('Trang chủ hiện số từ hôm nay', (tester) async {
+  await tester.pumpApp(const HomeScreen(), overrides: [
+    cardRepositoryProvider.overrideWithValue(FakeCardRepository(dueToday: 12)),
+  ]);
+  expect(find.text('12'), findsOneWidget);
 });
 ```
 
-`pumpApp(child, overrides: [lessonRepositoryProvider.overrideWithValue(FakeLessonRepository())])` — có theme,
-l10n tiếng Việt, `ProviderScope`.
+`pumpApp(child, overrides: [...])` — có theme, l10n tiếng Việt, `ProviderScope`. Smoke test cả app:
+`test/app/app_test.dart`.
 
 ## Bản giả
 

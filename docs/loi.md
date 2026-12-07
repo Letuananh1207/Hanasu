@@ -11,8 +11,8 @@
 **Trạng thái:** `mới` → `đang sửa` → `chờ thử máy` → `xong` · `không sửa (<lý do>)` · `chờ thiết kế (<phiếu>)`
 
 **Mức độ:**
-- `chặn dùng` — không mở được app / không luyện tiếp được, văng app, mất tiến độ hoặc bản ghi âm, micro không thu.
-- `khó chịu` — dùng được nhưng sai (chấm điểm sai, đếm ngày sai, chữ/âm sai, phải thao tác lại).
+- `chặn dùng` — không mở được app / không luyện tiếp được, văng app, mất tiến độ thẻ (tầng, lịch ôn), micro không thu, không đồng bộ được từ Anki.
+- `khó chịu` — dùng được nhưng sai (nói đúng mà bị chấm trượt, sai tầng hoặc sai ngày đến hạn, vòng thời gian sai, chữ/âm sai).
 - `nhỏ` — lệch giao diện, chính tả, hiệu ứng.
 
 Mã `L-<số>` tăng dần, không dùng lại.

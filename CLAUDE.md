@@ -1,16 +1,19 @@
 # Hanasu
 
-App luyện nói tiếng Nhật cho người Việt. Giao diện tiếng Việt (nội dung học: tiếng Nhật). Trả lời người dùng bằng
-tiếng Việt. Flutter (Android, iOS) · gói Dart `hanasu` · bundle id `com.hanasu.app`.
+App luyện nói từ vựng tiếng Nhật cho người Việt. Đứng **sau** Anki, chỉ làm một việc: đưa từ đã thuộc (nhận diện
+được) sang trạng thái **nói ra được**. Chỉ 2 màn: Trang chủ và Luyện. Giao diện tiếng Việt, nội dung học tiếng Nhật.
+Trả lời người dùng bằng tiếng Việt. Flutter (Android, iOS) · gói Dart `hanasu` · bundle id `com.hanasu.app`.
 
-## Nguồn sự thật
+## Nguồn sự thật — tài liệu của người dùng, không tự bịa thêm
 
 | File | Dùng cho |
 |---|---|
-| `design/` (canvas https://claude.ai/artifact/RxRz9wVdUm1EdF8g4o3Ygf) | giao diện: token, màn, chuỗi mới, điều hướng |
-| `docs/testing/quy_tac.md` | quy tắc nghiệp vụ |
+| `docs/SPEC.md` | đặc tả sản phẩm: thẻ, đầu vào, chấm điểm, chuyển tầng, lịch ôn, những thứ cố ý **không** có |
+| `docs/testing/quy_tac.md` | quy tắc nghiệp vụ rút từ SPEC (mã `R-…`) + các điểm còn mở |
+| `design/DESIGN.md`, `design/` (canvas gốc https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB) | giao diện: token, 4 artboard, chuỗi, điều hướng |
 
-`design/` chỉ phiên thiết kế ghi — phiên code **không sửa tay**, sẽ bị ghi đè.
+`design/` chỉ phiên thiết kế ghi — phiên code **không sửa tay**, sẽ bị ghi đè. Thứ gì SPEC/thiết kế không nói thì
+hỏi người dùng, không tự đặt (SPEC §7: không nút bỏ qua, điểm, chuỗi ngày, xếp hạng, thống kê, chấm ngữ pháp/phát âm).
 
 ## File sinh tự động — không sửa tay
 
@@ -36,7 +39,8 @@ dart tool/guard.dart pre-commit       # chốt chặn (hook Stop và pre-commit 
 
 - Kiến trúc feature-first: `lib/features/<f>/{data,logic,ui}/`, dùng chung ở `lib/core/`, router ở `lib/app/`.
 - State và DI bằng Riverpod; điều hướng bằng go_router (`AppRoutes` trong `lib/app/router.dart`).
-- Màu qua `AppColors`, chữ qua `AppTextStyles`, khoảng cách qua `AppSpacing`/`AppRadius` — không `Color(0x…)`, không `fontSize:` bằng số.
+- Màu qua `AppColors`, chữ qua `AppTextStyles`, khoảng cách/kích thước qua `AppSpacing`/`AppRadius`/`AppSizes`
+  (tên khớp `design/tokens/design_tokens.json`) — không `Color(0x…)`, không `fontSize:` bằng số.
 - Chuỗi hiển thị qua l10n (`lib/l10n/app_vi.arb`); chuỗi mới chưa có trong thiết kế → khoá tiền tố `dev`.
 - Nội dung học tiếng Nhật là dữ liệu, đọc qua repository — không viết thẳng trong widget hay `.arb`.
 - Logic mới kèm unit test; repository có lớp trừu tượng + provider để test ghi đè.
@@ -52,8 +56,8 @@ Sổ `docs/testing/quy_tac.md`. Đổi hành vi nghiệp vụ: sửa sổ trư�
 
 ## Thiết kế trước, code sau
 
-Giao diện chưa có thiết kế → không dựng tạm; soạn phiếu `/ui-apply phieu <yêu cầu>`. Màn cũ chưa có trên canvas giữ
-theo code, chạm tới đâu vẽ tới đó.
+Giao diện chưa có thiết kế → không dựng tạm; soạn phiếu `/ui-apply phieu <yêu cầu>`. Hiện thiết kế gốc chưa có:
+kết quả trượt, Đang nghe ở tầng 1, gợi ý đã mở, hết phiên, Cài đặt (xem `design/docs/screen_specs.md`).
 
 ## Khi thiết kế được cập nhật
 

@@ -6,18 +6,22 @@ Chưa có code mẫu, chưa chọn gói lưu trữ / mạng. Quy ước đã ch�
 - Mỗi repository có **lớp trừu tượng + một bản thật + provider**, để test ghi đè bằng bản giả:
 
 ```dart
-// lib/features/lesson/data/lesson_repository.dart
-abstract interface class LessonRepository {
-  Future<List<Lesson>> loadToday();
+// lib/features/cards/data/card_repository.dart
+abstract interface class CardRepository {
+  Future<List<Card>> dueCards(DateTime day);
+  Future<void> save(Card card);
 }
 
-final lessonRepositoryProvider = Provider<LessonRepository>(
+final cardRepositoryProvider = Provider<CardRepository>(
   (ref) => throw UnimplementedError('ghi đè trong main hoặc test'),
 );
 ```
 
+- Model `Card` theo SPEC §2: `target`, `reading`, `meaningVi`, `situationsVi` (≥ 3), `tier` (1 · 2 · 3 · graduated),
+  `tier3PassDays` (0–3), `intervalStep`, `dueDate`, `ankiNoteId`.
 - Model: lớp `final`, trường `final`, `fromJson`/`toJson` viết tay, `==`/`hashCode` khi cần so sánh.
-- Nội dung học (câu tiếng Nhật, furigana, audio mẫu) để trong file dữ liệu (`assets/…` hoặc từ server), đọc qua
-  repository — không viết thẳng trong code.
+- Nội dung học (từ, nghĩa, tình huống) đến từ Anki qua đồng bộ (R-VAO-3) — không viết thẳng trong code.
+- Đồng bộ Anki, speech-to-text, phân tích hình thái (Sudachi/Kuromoji), phát âm mẫu: bọc sau lớp trừu tượng để test
+  dùng bản giả. Chọn gói/cách làm là quyết định lớn → hỏi người dùng.
 - Thêm gói lưu trữ / mạng là quyết định lớn → ghi `decisions/000N-<tên>.md` + cập nhật file này.
 - Đổi định dạng dữ liệu đã lưu trên máy người dùng → phải có bước chuyển đổi và test cho dữ liệu cũ.

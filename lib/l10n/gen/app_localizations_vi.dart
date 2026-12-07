@@ -10,7 +10,4 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get appTitle => 'Hanasu';
-
-  @override
-  String get homeGreeting => 'Hôm nay mình luyện nói tiếng Nhật nhé!';
 }

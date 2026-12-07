@@ -3,26 +3,13 @@
 **Thiết kế trước, code sau:** giao diện chưa có trên canvas (`design/`) thì không dựng tạm — soạn phiếu bằng
 `/ui-apply phieu <yêu cầu>`. Áp thiết kế bằng `/ui-apply`.
 
-## Màn (mẫu: `lib/features/home/ui/home_screen.dart`)
+## Màn
 
-```dart
-class HomeScreen extends ConsumerWidget {
-  const HomeScreen({super.key});
+Chưa có màn nào dựng theo thiết kế (`lib/features/home/ui/home_screen.dart` là Scaffold trống chờ `/ui-apply`).
+Đặc tả: `design/docs/screen_specs.md`; widget dùng lại: `design/docs/components.md`. Khi màn đầu tiên xong, thay
+đoạn này bằng mẫu trích từ code.
 
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
-      body: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Text(l10n.homeGreeting, style: AppTextStyles.title),
-      ),
-    );
-  }
-}
-```
-
+- App chỉ có 2 màn: Trang chủ (`features/home/`) và Luyện (`features/practice/`). Thêm màn thứ ba = trái SPEC §1 → hỏi.
 - Màn là `ConsumerWidget`; cần state cục bộ thuần giao diện (controller, animation) → `ConsumerStatefulWidget`.
 - State nghiệp vụ nằm ở `logic/` (provider/notifier), màn chỉ `ref.watch` / gọi `ref.read(x.notifier).method()`.
 - Không gọi repository trực tiếp từ màn.
@@ -32,9 +19,12 @@ class HomeScreen extends ConsumerWidget {
 
 | Dùng | Không dùng |
 |---|---|
-| `AppColors.primary` | `Color(0xFFD94F45)`, `Colors.red` (`W-COLOR` bắt `Color(0x…)`) |
-| `AppTextStyles.title`, `.copyWith(color: …)` | `TextStyle(fontSize: 22)` (`W-FONT`) |
-| `AppSpacing.lg`, `AppRadius.md` | số trần `16`, `12` cho padding/bo góc |
+| `AppColors.textPrimary`, `AppColors.success` | `Color(0xFF1A1A1A)`, `Colors.green` (`W-COLOR` bắt `Color(0x…)`) |
+| `AppTextStyles.meaning`, `.copyWith(color: …)` | `TextStyle(fontSize: 36)` (`W-FONT`) |
+| `AppSpacing.s28`, `AppRadius.card`, `AppSizes.micPractice` | số trần `28`, `20`, `88` |
+
+Màu xanh (`success*`) **chỉ** cho trạng thái "Đạt" (DESIGN.md). Icon: nét mảnh 1.7–1.8, đầu nét tròn.
+Font Inter / Noto Sans JP chưa đóng gói vào app — quyết định khi dựng màn đầu tiên.
 
 Token mới: thêm vào `design/tokens/design_tokens.json` (phiên thiết kế) → `/ui-apply` thêm hằng vào `lib/core/theme/`.
 

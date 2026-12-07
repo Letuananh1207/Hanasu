@@ -1,6 +1,12 @@
 {
   "screens": [
-    { "name": "Home", "route": "/", "code": "lib/features/home/ui/home_screen.dart", "designed": false }
+    { "name": "Trang chủ", "artboard": "Main", "route": "/", "code": null },
+    { "name": "Luyện", "artboard": ["Practice", "Timed", "Sentence"], "route": "/practice", "code": null }
   ],
-  "transitions": []
+  "transitions": [
+    { "from": "Trang chủ", "to": "Luyện", "trigger": "bấm nút mic \"Bắt đầu\"" },
+    { "from": "Luyện", "to": "Trang chủ", "trigger": "bấm Đóng (X)" },
+    { "from": "Luyện", "to": "Trang chủ", "trigger": "hết thẻ đến hạn (SPEC §6) — chưa có thiết kế màn kết thúc" },
+    { "from": "Trang chủ", "to": "Cài đặt", "trigger": "bấm ba chấm — chưa có thiết kế" }
+  ]
 }

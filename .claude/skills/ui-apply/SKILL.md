@@ -20,18 +20,21 @@ Tham số: $ARGUMENTS
 
 | Thứ | Ở đâu |
 |---|---|
-| Canvas | https://claude.ai/artifact/RxRz9wVdUm1EdF8g4o3Ygf (phiên `/ui-design` vẽ, phiên này không sửa) |
+| Canvas gốc | https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB (phiên `/ui-design` vẽ, phiên này không sửa) |
+| Thông số gốc | `design/DESIGN.md` · đặc tả sản phẩm `docs/SPEC.md` |
 | Nhật ký thiết kế | `design/CHANGELOG.md` (mã `<YYYY-MM-DD>.<n>`) |
 | **Tiến độ** | `docs/thiet_ke_da_ap.md` → `appliedVersion: <mã>` |
-| Token | `design/tokens/design_tokens.json` → `lib/core/theme/app_colors.dart`, `app_text_styles.dart`, `app_spacing.dart` |
+| Token | `design/tokens/design_tokens.json` → `lib/core/theme/app_colors.dart` (`AppColors`), `app_text_styles.dart` (`AppTextStyles`, `AppFonts`), `app_spacing.dart` (`AppSpacing`, `AppRadius`, `AppSizes`) |
 | Đặc tả màn / widget | `design/docs/screen_specs.md`, `design/docs/components.md` |
-| Ảnh màn | `design/screens/@3x/<Man>.png` · nguồn HTML `design/source/<Man>.dc.html` |
+| Nguồn màn | `design/source/Main.dc.html` (Trang chủ) · `Practice.dc.html` (Luyện tầng 1) · `Timed.dc.html` (tầng 2–3) · `Sentence.dc.html` (kết quả đạt) — HTML/số đo là chuẩn; ảnh `design/screens/@3x/` chưa có |
 | Điều hướng | `design/docs/navigation.json` → `lib/app/router.dart` |
 | Chuỗi | `design/l10n/vi.arb` → `lib/l10n/app_vi.arb` (rồi `flutter gen-l10n`) |
 | Màn trong code | `lib/features/<f>/ui/<x>_screen.dart` |
 | Phiếu | `docs/phieu_thiet_ke/<YYYY-MM-DD>-<ten>.md` |
 
-Cách làm: **C — thiết kế trước chỉ cho phần mới.** Màn chưa có trên canvas giữ nguyên theo code; `kiem` bỏ qua chúng.
+Thiết kế gốc có sẵn (mục `2026-12-07.1`), **chưa áp vào code** (`appliedVersion: none`) — lần `/ui-apply` đầu tiên
+dựng Trang chủ và Luyện từ đầu. Trạng thái chưa có thiết kế (kết quả trượt, Đang nghe tầng 1, gợi ý đã mở, hết phiên,
+Cài đặt) → phiếu, không dựng tạm.
 
 ## Thiết kế trước, code sau
 

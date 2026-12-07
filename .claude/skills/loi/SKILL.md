@@ -27,8 +27,10 @@ Người dùng báo lỗi mà không gõ `/loi` → hỏi một câu "ghi rồi 
    hiện tượng (giữ nguyên văn) · các bước · mong đợi / thực tế · bằng chứng (ảnh, log, máy; không có → "chưa có").
    Câu hỏi riêng của Hanasu khi liên quan:
    - Lỗi thu âm / chấm phát âm → máy gì (Android/iOS, đời máy), đã cấp quyền micro chưa, có tai nghe không.
-   - Lỗi dính ngày (chuỗi ngày học, lịch ôn) → giờ trên máy lúc xảy ra.
-   - Lỗi hiển thị chữ Nhật (ô vuông, sai furigana) → ảnh chụp màn hình.
+   - Lỗi dính ngày (thẻ đến hạn, lên/lùi tầng, từ mới mỗi ngày) → giờ trên máy lúc xảy ra, thẻ nào (từ đích), tầng trước/sau.
+   - Lỗi chấm (nói đúng mà trượt, hoặc ngược lại) → câu đã nói, từ đích, chữ app nghe được (nếu thấy).
+   - Lỗi đồng bộ Anki → app Anki gì (AnkiDroid / AnkiMobile / AnkiWeb), interval của thẻ.
+   - Lỗi hiển thị chữ Nhật (ô vuông, sai chữ) → ảnh chụp màn hình.
 3. **Tự điền**, không hỏi: **Phần** (theo Bản đồ tính năng trong `.claude/skills/lead/SKILL.md`), **Quy tắc** `R-…`
    liên quan (tra `docs/testing/quy_tac.md`), **Mức độ** kèm lý do một dòng.
 4. Ghi theo mẫu dưới, trạng thái `mới`, vào `## Đang mở`. Mã = số lớn nhất trong sổ + 1. Không đọc code sâu, không

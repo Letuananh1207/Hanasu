@@ -1,14 +1,17 @@
 import 'package:flutter/painting.dart';
 
-/// Bảng màu của app. Giá trị khớp `design/tokens/design_tokens.json`.
-/// Chỉ file này được viết `Color(0x…)`.
+/// Bảng màu của app. Nguồn: `design/DESIGN.md` → `design/tokens/design_tokens.json`.
+/// Chỉ file này được viết `Color(0x…)`. Một màu xanh duy nhất, chỉ cho trạng thái "Đạt".
 abstract final class AppColors {
-  static const primary = Color(0xFFD94F45);
+  static const background = Color(0xFFFFFFFF);
+  static const surface = Color(0xFFF7F7F5);
+  static const surfaceMuted = Color(0xFFF3F3F1);
+  static const border = Color(0xFFE7E7E4);
+  static const track = Color(0xFFEFEFEC);
+  static const textPrimary = Color(0xFF1A1A1A);
+  static const textSecondary = Color(0xFF5F5F5F);
   static const onPrimary = Color(0xFFFFFFFF);
-  static const surface = Color(0xFFFFFBF7);
-  static const onSurface = Color(0xFF1F1B1A);
-  static const muted = Color(0xFF6F6763);
-  static const outline = Color(0xFFE5DDD8);
-  static const success = Color(0xFF2E8B57);
-  static const error = Color(0xFFB3261E);
+  static const success = Color(0xFF0B7A52);
+  static const successTint = Color(0xFFDCEFE7);
+  static const successText = Color(0xFF0B5D3F);
 }

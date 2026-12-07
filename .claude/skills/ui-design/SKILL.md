@@ -6,10 +6,14 @@ argument-hint: "[<phiếu dán vào> | <yêu cầu vẽ> | chot]"
 
 # /ui-design — phiên thiết kế
 
-Canvas cố định: **https://claude.ai/artifact/RxRz9wVdUm1EdF8g4o3Ygf** (slug `ca18a20c-40a0-4d78-82a2-d5a942e9b5a8`).
-Không tạo canvas khác.
+Canvas gốc của người dùng: **https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB** ("Giao diện app luyện nói từ vựng
+tiếng Nhật", slug `641e38a8-0d20-4ff0-a332-677d1bbc981e`). Artboard hiện có: `Main` (Trang chủ), `Practice` (Luyện
+tầng 1), `Timed` (Luyện tầng 2–3), `Sentence` (kết quả đạt). Không tạo canvas khác.
 
-**Mọi câu trả lời mở đầu bằng dòng:** `Canvas: https://claude.ai/artifact/RxRz9wVdUm1EdF8g4o3Ygf`
+**Mọi câu trả lời mở đầu bằng dòng:** `Canvas: https://claude.ai/artifact/DN49R3qoBkaaMerSpw1nZB`
+
+Phong cách (`design/DESIGN.md`): tối giản, nền trắng, chữ gần đen, nút đen bo tròn hoàn toàn, **chỉ một màu xanh cho
+"Đạt"**. Đặc tả sản phẩm: `docs/SPEC.md` — §7 liệt kê thứ cố ý không có (không vẽ chúng).
 
 Yêu cầu: $ARGUMENTS
 
@@ -30,10 +34,12 @@ Yêu cầu: $ARGUMENTS
 
 ## Vẽ
 
-- Mỗi màn một artboard `<Man>.dc.html`, khung 390 × 844 (điện thoại), `lang="vi"`. Màn nhiều trạng thái → mỗi trạng
-  thái một artboard `<Man>-<TrangThai>.dc.html` đặt cạnh nhau trên một hàng.
-- Chữ tiếng Việt cho giao diện, câu tiếng Nhật cho nội dung học (có furigana khi phiếu yêu cầu).
-- Màn khó vẽ (camera, sóng âm thanh động) → khung giữ chỗ có nhãn.
+- Theo cách canvas gốc đang làm: mỗi trạng thái một artboard `<TenTrangThai>.dc.html` khung 390 × 844, `lang="vi"`,
+  đặt cùng hàng, cách 80 (x tăng 470); `title` ghi màn + trạng thái (vd. "Luyện · kết quả trượt").
+- Font Inter + Noto Sans JP (link Google Fonts như artboard có sẵn), token đúng `design/tokens/design_tokens.json`.
+- Chữ tiếng Việt cho giao diện, câu tiếng Nhật cho nội dung học (`lang="ja"`).
+- Trạng thái đang chờ vẽ: kết quả trượt, Đang nghe tầng 1, gợi ý đã mở (3 mức), hết phiên, Cài đặt
+  (`design/docs/screen_specs.md`).
 - Chưa "chốt" thì **không ghi gì vào repo**.
 
 ## Chốt (`/ui-design chot` hoặc người dùng nói "chốt")
