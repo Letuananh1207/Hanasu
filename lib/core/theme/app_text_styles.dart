@@ -2,7 +2,8 @@ import 'package:flutter/painting.dart';
 
 import 'app_colors.dart';
 
-/// Tên font theo `design/DESIGN.md`. Chưa đóng gói font vào app — máy chưa có font thì dùng font hệ thống.
+/// Tên font theo `design/DESIGN.md`, đóng gói ở `assets/fonts/` (bản variable).
+/// Font variable cần cả `fontWeight` lẫn `fontVariations` (trục `wght`) để ra đúng độ đậm.
 abstract final class AppFonts {
   static const latin = 'Inter';
   static const japanese = 'Noto Sans JP';
@@ -19,6 +20,7 @@ abstract final class AppTextStyles {
     fontSize: 64,
     height: 1.0,
     fontWeight: FontWeight.w600,
+    fontVariations: [FontVariation('wght', 600)],
     letterSpacing: -1.92,
     color: AppColors.textPrimary,
   );
@@ -30,6 +32,7 @@ abstract final class AppTextStyles {
     fontSize: 36,
     height: 1.2,
     fontWeight: FontWeight.w600,
+    fontVariations: [FontVariation('wght', 600)],
     letterSpacing: -0.72,
     color: AppColors.textPrimary,
   );
@@ -41,16 +44,28 @@ abstract final class AppTextStyles {
     fontSize: 24,
     height: 1.4,
     fontWeight: FontWeight.w600,
+    fontVariations: [FontVariation('wght', 600)],
     letterSpacing: -0.24,
     color: AppColors.textPrimary,
   );
 
   /// Câu tiếng Nhật đã nói.
+  /// Từ đích trong thẻ kết quả trượt.
+  static const targetJa = TextStyle(
+    fontFamily: AppFonts.japanese,
+    fontSize: 32,
+    height: 1.3,
+    fontWeight: FontWeight.w500,
+    fontVariations: [FontVariation('wght', 500)],
+    color: AppColors.textPrimary,
+  );
+
   static const sentenceJa = TextStyle(
     fontFamily: AppFonts.japanese,
     fontSize: 18,
     height: 1.6,
     fontWeight: FontWeight.w400,
+    fontVariations: [FontVariation('wght', 400)],
     color: AppColors.textPrimary,
   );
 
@@ -60,6 +75,7 @@ abstract final class AppTextStyles {
     fontFamilyFallback: AppFonts.fallback,
     fontSize: 17,
     fontWeight: FontWeight.w600,
+    fontVariations: [FontVariation('wght', 600)],
     letterSpacing: -0.17,
     color: AppColors.textPrimary,
   );
@@ -70,6 +86,7 @@ abstract final class AppTextStyles {
     fontFamilyFallback: AppFonts.fallback,
     fontSize: 17,
     fontWeight: FontWeight.w400,
+    fontVariations: [FontVariation('wght', 400)],
     color: AppColors.textSecondary,
   );
 
@@ -79,6 +96,7 @@ abstract final class AppTextStyles {
     fontFamilyFallback: AppFonts.fallback,
     fontSize: 16,
     fontWeight: FontWeight.w500,
+    fontVariations: [FontVariation('wght', 500)],
     color: AppColors.textPrimary,
   );
 
@@ -88,6 +106,7 @@ abstract final class AppTextStyles {
     fontFamilyFallback: AppFonts.fallback,
     fontSize: 15,
     fontWeight: FontWeight.w400,
+    fontVariations: [FontVariation('wght', 400)],
     color: AppColors.textSecondary,
   );
 
@@ -97,6 +116,7 @@ abstract final class AppTextStyles {
     fontFamilyFallback: AppFonts.fallback,
     fontSize: 15,
     fontWeight: FontWeight.w500,
+    fontVariations: [FontVariation('wght', 500)],
     color: AppColors.textPrimary,
   );
 
@@ -106,6 +126,7 @@ abstract final class AppTextStyles {
     fontFamilyFallback: AppFonts.fallback,
     fontSize: 14,
     fontWeight: FontWeight.w400,
+    fontVariations: [FontVariation('wght', 400)],
     color: AppColors.textSecondary,
   );
 
@@ -114,6 +135,7 @@ abstract final class AppTextStyles {
     fontFamily: AppFonts.japanese,
     fontSize: 16,
     fontWeight: FontWeight.w700,
+    fontVariations: [FontVariation('wght', 700)],
     color: AppColors.onPrimary,
   );
 }

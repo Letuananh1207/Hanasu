@@ -33,7 +33,7 @@ Tham số: $ARGUMENTS
 | Phiếu | `docs/phieu_thiet_ke/<YYYY-MM-DD>-<ten>.md` |
 
 Thiết kế gốc có sẵn (mục `2026-12-07.1`), **chưa áp vào code** (`appliedVersion: none`) — lần `/ui-apply` đầu tiên
-dựng Trang chủ và Luyện từ đầu. Trạng thái chưa có thiết kế (kết quả trượt, Đang nghe tầng 1, gợi ý đã mở, hết phiên,
+dựng Trang chủ và Luyện từ đầu. Trạng thái chưa có thiết kế (Đang nghe tầng 1, gợi ý đã mở, hết phiên,
 Cài đặt) → phiếu, không dựng tạm.
 
 ## Thiết kế trước, code sau

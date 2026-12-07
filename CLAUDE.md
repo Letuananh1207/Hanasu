@@ -57,7 +57,7 @@ Sổ `docs/testing/quy_tac.md`. Đổi hành vi nghiệp vụ: sửa sổ trư�
 ## Thiết kế trước, code sau
 
 Giao diện chưa có thiết kế → không dựng tạm; soạn phiếu `/ui-apply phieu <yêu cầu>`. Hiện thiết kế gốc chưa có:
-kết quả trượt, Đang nghe ở tầng 1, gợi ý đã mở, hết phiên, Cài đặt (xem `design/docs/screen_specs.md`).
+Đang nghe ở tầng 1, gợi ý đã mở, hết phiên, Cài đặt (xem `design/docs/screen_specs.md`).
 
 ## Khi thiết kế được cập nhật
 

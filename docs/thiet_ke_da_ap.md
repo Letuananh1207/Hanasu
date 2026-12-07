@@ -1,1 +1,1 @@
-appliedVersion: none
+appliedVersion: 2026-12-07.3

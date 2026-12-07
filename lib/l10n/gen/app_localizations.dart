@@ -99,6 +99,150 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Hanasu'**
   String get appTitle;
+
+  /// Dưới số từ ở Trang chủ (Main).
+  ///
+  /// In vi, this message translates to:
+  /// **'từ để nói hôm nay'**
+  String get homeCountLabel;
+
+  /// Nhãn dưới nút mic ở Trang chủ (Main).
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu'**
+  String get homeStart;
+
+  /// Nhãn trợ năng nút ba chấm (Main).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt'**
+  String get a11ySettings;
+
+  /// Nhãn trợ năng nút X ở màn Luyện.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get a11yClose;
+
+  /// Nhãn trên nghĩa tiếng Việt, tầng 1–2 (Practice).
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói bằng tiếng Nhật'**
+  String get practicePromptMeaning;
+
+  /// Nhãn trên tình huống, tầng 3 (Timed, Sentence).
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói một câu'**
+  String get practicePromptSituation;
+
+  /// Dòng trên nút mic và nhãn trợ năng nút mic (Practice).
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ để nói'**
+  String get practiceHoldToSpeak;
+
+  /// Dòng trên nút mic khi đang thu (Timed).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang nghe…'**
+  String get practiceListening;
+
+  /// Nút gợi ý (Practice, Timed, Sentence).
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý'**
+  String get practiceHint;
+
+  /// Dấu kết quả đạt (Sentence).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đạt'**
+  String get practicePassed;
+
+  /// Dòng trên nút mic sau khi đạt (Sentence).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chuyển sang từ tiếp theo…'**
+  String get practiceNextCard;
+
+  /// Nhãn trợ năng vùng thẻ kết quả (Sentence).
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả'**
+  String get a11yResult;
+
+  /// Nhãn trợ năng vòng thời gian (Timed).
+  ///
+  /// In vi, this message translates to:
+  /// **'Thời gian còn lại'**
+  String get a11yTimeLeft;
+
+  /// Dấu kết quả trượt trong thẻ kết quả (Fail*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đạt'**
+  String get practiceFailed;
+
+  /// Dòng trên mic khi trượt vì hết giờ (FailTimeout).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hết giờ'**
+  String get practiceTimeUp;
+
+  /// Dòng trên mic khi trượt vì đã mở hết 3 gợi ý (FailHints).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã mở hết gợi ý'**
+  String get practiceHintsUsedUp;
+
+  /// Dòng trên mic khi app đang phát âm mẫu từ đích (FailModel).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang phát âm mẫu…'**
+  String get practicePlayingModel;
+
+  /// Dòng trên mic khi chờ người học nhắc lại sau âm mẫu (FailRepeat).
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ để nhắc lại'**
+  String get practiceHoldToRepeat;
+
+  /// Dòng trong thẻ kết quả trượt khi đã nhắc lại xong (FailDone).
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ này sẽ gặp lại trong phiên này'**
+  String get practiceCardReturns;
+
+  /// Nhãn trợ năng nút loa phát lại âm mẫu trong thẻ kết quả trượt (Fail*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe lại'**
+  String get a11yReplayModel;
+
+  /// Nút chữ nhỏ trong thẻ kết quả trượt, chỉ trên màn trượt (R-CHAM-9).
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã nói đúng'**
+  String get practiceClaimCorrect;
+
+  /// Dấu trong thẻ kết quả sau khi bấm "Tôi đã nói đúng" (FailClaimed).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã ghi nhận'**
+  String get practiceClaimed;
+
+  /// Dòng trong thẻ kết quả khi thẻ rời phiên: trượt lần 3 (FailDoneLast) hoặc đã bấm "Tôi đã nói đúng" (FailClaimed).
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ này sẽ gặp lại vào ngày mai'**
+  String get practiceCardTomorrow;
+
+  /// Dòng trên mic khi câu nhắc lại chưa chứa từ đích lần 1, app phát mẫu lại (FailRepeatMismatch).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa khớp, nghe lại rồi nhắc lại'**
+  String get practiceRepeatMismatch;
 }
 
 class _AppLocalizationsDelegate

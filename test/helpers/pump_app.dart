@@ -5,13 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hanasu/core/theme/app_theme.dart';
 import 'package:hanasu/l10n/gen/app_localizations.dart';
 
-/// Dựng một widget trong MaterialApp có theme + l10n tiếng Việt + ProviderScope.
-/// Ghi đè provider bằng [overrides] (bản giả repository, đồng hồ…).
 extension PumpApp on WidgetTester {
+  /// Đặt màn hình test bằng khung thiết kế 390 × 844 (@3x), tự trả lại sau test.
+  void usePhoneSize() {
+    view.physicalSize = const Size(1170, 2532);
+    view.devicePixelRatio = 3;
+    addTearDown(view.reset);
+  }
+
+  /// Dựng một widget trong MaterialApp có theme + l10n tiếng Việt + ProviderScope, khung 390 × 844.
+  /// Ghi đè provider bằng [overrides] (bản giả repository, trạng thái màn…).
   Future<void> pumpApp(
     Widget child, {
     List<Override> overrides = const [],
   }) async {
+    usePhoneSize();
     await pumpWidget(
       ProviderScope(
         overrides: overrides,

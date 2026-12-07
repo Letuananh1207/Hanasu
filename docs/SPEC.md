@@ -107,3 +107,28 @@ Nút bỏ qua, điểm, chuỗi ngày, bảng xếp hạng, màn hình thống k
 - Barcroft, J. (2004). Effects of sentence writing in second language lexical acquisition — https://profiles.wustl.edu/en/publications/effects-of-sentence-writing-in-second-language-lexical-acquisitio/
 - Nakata, T. (2015). Effects of expanding and equal spacing on L2 vocabulary learning. SSLA — https://www.cambridge.org/core/journals/studies-in-second-language-acquisition/article/effects-of-expanding-and-equal-spacing-on-second-language-vocabulary-learning/D1D796306985C52F9BE7A1200AC50DB9
 - Fluency activities: 4/3/2 and repeated reading. English Teaching Forum 63/3 — https://americanenglish.state.gov/files/ae/resource_files/63_3_p02-08.pdf
+
+---
+
+## Quyết định bổ sung (2026-12-07)
+
+Người dùng trả lời các điểm còn mở; chi tiết và ví dụ ở `docs/testing/quy_tac.md` → "Đã quyết". Khi mâu thuẫn với
+phần trên, theo mục này.
+
+- **Thẻ trượt trong phiên** (thay "quay lại cuối phiên" ở §5.3): chèn lại sau 5 thẻ khác; phía sau còn ít hơn 5 thẻ
+  thì đặt cuối phiên. Mỗi phiên một thẻ được chèn lại tối đa 2 lần; trượt lần 3 thì sang ngày hôm sau. [TK]
+- **Sau tốt nghiệp** (bổ sung §5.6): kiểm tra lại đạt (kể cả nhờ gợi ý) → vẫn tốt nghiệp, khoảng nhân đôi
+  30 → 60 → 120 → 240 ngày…
+- **Trượt reset**: khoảng ôn về 1 ngày (`intervalStep` = 0); trượt ở tầng 3 → tầng 2, `tier3PassDays` = 0.
+  **Đạt nhờ gợi ý** giữ nguyên `intervalStep` và `tier3PassDays`.
+- **Ngày mới** bắt đầu lúc 4:00 sáng theo giờ máy, giống Anki.
+- **STT nghe sai** (§8): nút chữ nhỏ "Tôi đã nói đúng" chỉ trên màn trượt, tính như đạt nhờ gợi ý (không lên tầng,
+  gặp lại hôm sau). Chỉ ghi log văn bản STT, không lưu âm thanh.
+- **Số từ hôm nay** (Trang chủ) = thẻ đến hạn (kể cả thẻ đã tốt nghiệp đến lịch kiểm tra lại) + từ mới vào app hôm
+  nay (tối đa 5). Thẻ chèn lại sau khi trượt không làm tăng số; mỗi thẻ được trừ ngay sau lần thử đầu tiên.
+- **"Tôi đã nói đúng"** thay hẳn kết quả trượt bằng đạt nhờ gợi ý: không lùi tầng, không reset `intervalStep` /
+  `tier3PassDays`, không chèn lại trong phiên, gặp lại hôm sau.
+- **Bước nhắc lại sau khi trượt**: app chờ, không tự chuyển thẻ, không giới hạn thời gian (tự chuyển = nút bỏ qua ẩn);
+  thoát bằng X. Câu nhắc lại phải chứa từ đích (cùng bộ so khớp lúc chấm). Không khớp lần 1 → phát âm mẫu lại, nói
+  lại; không khớp lần 2 → chấp nhận, chuyển thẻ. "Tôi đã nói đúng" cũng kết thúc bước này. Bước nhắc lại không ảnh
+  hưởng lịch ôn.

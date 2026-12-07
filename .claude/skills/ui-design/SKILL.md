@@ -38,7 +38,7 @@ Yêu cầu: $ARGUMENTS
   đặt cùng hàng, cách 80 (x tăng 470); `title` ghi màn + trạng thái (vd. "Luyện · kết quả trượt").
 - Font Inter + Noto Sans JP (link Google Fonts như artboard có sẵn), token đúng `design/tokens/design_tokens.json`.
 - Chữ tiếng Việt cho giao diện, câu tiếng Nhật cho nội dung học (`lang="ja"`).
-- Trạng thái đang chờ vẽ: kết quả trượt, Đang nghe tầng 1, gợi ý đã mở (3 mức), hết phiên, Cài đặt
+- Trạng thái đang chờ vẽ: Đang nghe tầng 1, gợi ý đã mở (3 mức), hết phiên, Cài đặt
   (`design/docs/screen_specs.md`).
 - Chưa "chốt" thì **không ghi gì vào repo**.
 

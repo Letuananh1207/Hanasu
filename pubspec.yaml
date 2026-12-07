@@ -39,6 +39,7 @@ dependencies:
   intl: ^0.20.2
   flutter_localizations:
     sdk: flutter
+  flutter_svg: ^2.3.4
 
 dev_dependencies:
   flutter_test:
@@ -62,6 +63,16 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # Font theo design/DESIGN.md — bản variable (OFL, giấy phép trong assets/fonts/).
+  # Độ đậm đặt bằng fontVariations trong lib/core/theme/app_text_styles.dart.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Variable.ttf
+    - family: Noto Sans JP
+      fonts:
+        - asset: assets/fonts/NotoSansJP-Variable.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:
