@@ -2,7 +2,14 @@
   "screens": [
     {
       "name": "Trang chủ",
-      "artboard": "Main",
+      "artboard": [
+        "Main",
+        "HomeEmpty",
+        "HomeSyncing",
+        "HomeNotConnected",
+        "HomeSyncFailed",
+        "HomeReadError"
+      ],
       "route": "/",
       "code": null
     },
@@ -164,9 +171,29 @@
       "trigger": "bấm X / kéo xuống; giữa chừng thì không lưu"
     },
     {
-      "from": "Trang chủ (chưa kết nối Anki)",
+      "from": "Trang chủ · chưa kết nối (HomeNotConnected)",
       "to": "Kết nối Anki",
-      "trigger": "chưa có thiết kế (phiếu Trang chủ trống)"
+      "trigger": "bấm \"Kết nối Anki\""
+    },
+    {
+      "from": "Trang chủ · đang đồng bộ lần đầu (HomeSyncing)",
+      "to": "Trang chủ (Main / HomeEmpty / HomeReadError)",
+      "trigger": "đồng bộ xong / lỗi"
+    },
+    {
+      "from": "Trang chủ · không đọc được Anki (HomeSyncFailed)",
+      "to": "Kết nối Anki · AnkiError",
+      "trigger": "bấm dải báo lỗi"
+    },
+    {
+      "from": "Trang chủ · không đọc được Anki, chưa có từ (HomeReadError)",
+      "to": "Trang chủ · HomeSyncing",
+      "trigger": "bấm \"Thử lại\""
+    },
+    {
+      "from": "Kết nối Anki · AnkiConnected (vừa lưu)",
+      "to": "Trang chủ · HomeSyncing",
+      "trigger": "đóng khay lần đầu kết nối; đồng bộ chạy ngầm"
     }
   ]
 }

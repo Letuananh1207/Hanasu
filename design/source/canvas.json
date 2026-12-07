@@ -198,6 +198,41 @@
    "w": 390,
    "h": 844,
    "title": "Kết nối Anki · đọc AnkiDroid lỗi"
+  },
+  "HomeEmpty.dc.html": {
+   "x": 12690,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Trang chủ · 0 từ hôm nay"
+  },
+  "HomeSyncing.dc.html": {
+   "x": 13160,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Trang chủ · đang đồng bộ Anki lần đầu"
+  },
+  "HomeNotConnected.dc.html": {
+   "x": 13630,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Trang chủ · chưa kết nối Anki"
+  },
+  "HomeSyncFailed.dc.html": {
+   "x": 14100,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Trang chủ · không đọc được Anki (vẫn luyện từ đã có)"
+  },
+  "HomeReadError.dc.html": {
+   "x": 14570,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Trang chủ · không đọc được Anki, chưa có từ nào"
   }
  },
  "order": [
@@ -227,7 +262,12 @@
   "AnkiMappingMissing.dc.html",
   "AnkiFieldPicker.dc.html",
   "AnkiConnected.dc.html",
-  "AnkiError.dc.html"
+  "AnkiError.dc.html",
+  "HomeEmpty.dc.html",
+  "HomeSyncing.dc.html",
+  "HomeNotConnected.dc.html",
+  "HomeSyncFailed.dc.html",
+  "HomeReadError.dc.html"
  ],
  "notes": {
   "t1": {
@@ -243,6 +283,13 @@
    "text": "Cài đặt · Kết nối Anki",
    "kind": "title1",
    "maxW": 6500
+  },
+  "t3": {
+   "x": 12690,
+   "y": -260,
+   "text": "Trang chủ · trống, đồng bộ, chưa kết nối",
+   "kind": "title1",
+   "maxW": 2270
   }
  },
  "designSystems": []

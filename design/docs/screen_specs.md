@@ -12,7 +12,26 @@ Nguồn: `docs/SPEC.md` §1, `design/DESIGN.md`, `design/source/*.dc.html`. Khun
   Bấm → Luyện.
 - Chuỗi: `appTitle`, `homeCountLabel`, `homeStart`, `a11ySettings`.
 - Bấm ba chấm → khay **Cài đặt** (`Settings`, xem mục Cài đặt).
-- Trạng thái chưa có thiết kế: **0 từ hôm nay**, **đang đồng bộ Anki**, **chưa kết nối Anki** (phiếu `2026-12-07-trang-chu-trong.md`; lối vào luồng Kết nối Anki từ Trang chủ).
+### Trạng thái trống / đồng bộ / chưa kết nối (2026-12-08.2)
+
+Phiếu: `docs/phieu_thiet_ke/2026-12-07-trang-chu-trong.md`. Luật: R-PHIEN-4 (chỉ số từ + Bắt đầu), R-VAO-1, R-VAO-3
+(không nút Đồng bộ), SPEC §7. Header giữ nguyên ở mọi trạng thái (ba chấm → `Settings`). `main` giữ bố cục `Main`
+(padding 0 32 80, gap 40, căn giữa).
+
+| Trạng thái | Artboard | Nội dung |
+|---|---|---|
+| Có từ (bình thường) | `Main` | như trên. |
+| 0 từ hôm nay | `HomeEmpty` | số `0` + `homeCountLabel` · câu `homeEmptyNote` (`caption` 14, lh 1.5, căn giữa, rộng tối đa 300, kéo lên 16 so với gap) · mic 96 **tắt**: nền `track`, icon `textSecondary`, không vòng ngoài, nhãn `homeStart` màu `textSecondary`, `disabled` (giữ chỗ, bố cục không nhảy). |
+| Đang đồng bộ lần đầu | `HomeSyncing` | thay khối số bằng `role="status"` (gap 16): vòng xoay 32 (nền `track` nét 3, cung 1/4 `textPrimary`) trong khung cao 64 + `homeSyncing` (`bodyLarge`) · mic tắt như trên. Chỉ khi chưa từng đồng bộ xong lần nào; các lần sau đồng bộ ngầm, **không hiện gì**. |
+| Chưa kết nối Anki | `HomeNotConnected` | khối thông báo (như luồng Anki: vòng icon 64 `surfaceMuted` + icon thẻ 28 · `homeConnectTitle` (`situation`) · `homeConnectBody` (`body`, lh 1.5)) · nút chính **vừa chữ**: cao 52 (`buttonHeight`), padding ngang 28, bo `pill`, nền `textPrimary`, chữ `onPrimary` (`button`) = `ankiTitle` → mở luồng Kết nối Anki (`AnkiPermission` / `AnkiNotInstalled` / `AnkiIos` tuỳ máy). Không số, không mic. |
+| Không đọc được Anki, đã có từ | `HomeSyncFailed` | như `Main` (số + mic bật, vẫn luyện được từ đã lưu) + dải dưới đáy: margin 0 20 34, cao ≥ 44, padding 10 12 10 14, bo `field` 12, nền `surface`, gap 10: icon cảnh báo 18 · `homeSyncFailed` (14, lh 1.4, `textPrimary`) · chevron 18 `textSecondary`. Bấm → khay `AnkiError`. Dải là trạng thái, không phải thống kê; mất khi lần đồng bộ sau thành công. |
+| Không đọc được Anki, chưa có từ nào | `HomeReadError` | khối thông báo (icon cảnh báo): `ankiErrorTitle` · `homeReadErrorBody` · nút chính vừa chữ `ankiRetry` → đồng bộ lại (thành công → `HomeSyncing` / `Main`). |
+
+Thứ tự ưu tiên: chưa kết nối → `HomeNotConnected`; đang đồng bộ lần đầu → `HomeSyncing`; lỗi đọc mà chưa có thẻ nào →
+`HomeReadError`; còn lại theo số từ hôm nay (`Main` / `HomeEmpty`), thêm dải `HomeSyncFailed` nếu lần đồng bộ gần nhất lỗi.
+
+Chuỗi: `homeEmptyNote`, `homeSyncing`, `homeConnectTitle`, `homeConnectBody`, `homeSyncFailed`, `homeReadErrorBody`,
+dùng lại `homeCountLabel`, `homeStart`, `ankiTitle`, `ankiErrorTitle`, `ankiRetry`.
 
 ## Luyện (`Practice`, `Timed`, `Sentence`) · route `/practice`
 

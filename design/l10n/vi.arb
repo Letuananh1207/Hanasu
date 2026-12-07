@@ -152,5 +152,17 @@
   "ankiNoteType": "Note type {name}",
   "@ankiNoteType": { "description": "Dòng chỉ note type đang ghép; tên in đậm (AnkiMapping, AnkiFieldPicker).", "placeholders": {"name": {"type": "String", "example": "Core 2k"}} },
   "ankiPickerTitle": "Trường cho {field}",
-  "@ankiPickerTitle": { "description": "Tiêu đề khay chọn trường; field = nhãn ô, vd. Tình huống (AnkiFieldPicker).", "placeholders": {"field": {"type": "String", "example": "Tình huống"}} }
+  "@ankiPickerTitle": { "description": "Tiêu đề khay chọn trường; field = nhãn ô, vd. Tình huống (AnkiFieldPicker).", "placeholders": {"field": {"type": "String", "example": "Tình huống"}} },
+  "homeEmptyNote": "Hôm nay không còn từ nào để nói. Từ bạn đã nhớ chắc trong Anki (ôn cách nhau từ 21 ngày) sẽ tự vào đây.",
+  "@homeEmptyNote": { "description": "Câu dưới số 0 ở Trang chủ (HomeEmpty), R-VAO-1." },
+  "homeSyncing": "Đang lấy từ của bạn từ Anki…",
+  "@homeSyncing": { "description": "Thay số từ khi đồng bộ Anki lần đầu (HomeSyncing)." },
+  "homeConnectTitle": "Kết nối Anki để bắt đầu",
+  "@homeConnectTitle": { "description": "Tiêu đề Trang chủ khi chưa kết nối Anki (HomeNotConnected)." },
+  "homeConnectBody": "Hanasu lấy những từ bạn đã thuộc trong AnkiDroid và giúp bạn nói được chúng.",
+  "@homeConnectBody": { "description": "Mô tả (HomeNotConnected)." },
+  "homeSyncFailed": "Không đọc được Anki lần này. Đang dùng từ đã có.",
+  "@homeSyncFailed": { "description": "Dải dưới đáy Trang chủ khi lần đồng bộ gần nhất lỗi (HomeSyncFailed)." },
+  "homeReadErrorBody": "Mở AnkiDroid một lần để nó sẵn sàng, rồi thử lại.",
+  "@homeReadErrorBody": { "description": "Mô tả khi không đọc được Anki và chưa có từ nào (HomeReadError)." }
 }

@@ -3,6 +3,22 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.2 · Trang chủ — 0 từ, đang đồng bộ, chưa kết nối, không đọc được Anki
+
+- Loại: giao diện · chuỗi · luồng
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-07-trang-chu-trong.md`
+- Luật: R-PHIEN-4, R-VAO-1, R-VAO-3, SPEC §7
+- Màn: Trang chủ — `HomeEmpty` (0 từ, mic tắt giữ chỗ), `HomeSyncing` (đồng bộ lần đầu), `HomeNotConnected` (nút
+  "Kết nối Anki" mở luồng 2026-12-08.1), `HomeSyncFailed` (lỗi đọc nhưng đã có từ: dải báo dưới đáy, vẫn luyện được),
+  `HomeReadError` (lỗi đọc, chưa có từ: "Thử lại").
+- Quyết định: mic tắt thay vì ẩn khi 0 từ; đồng bộ các lần sau không hiện gì; nút chính ở Trang chủ rộng vừa chữ.
+- Widget: dải báo lỗi đồng bộ (mới); nút mic tắt, nút chính, khối thông báo, vòng xoay dùng lại.
+- Token mới: không.
+- Chuỗi mới: `homeEmptyNote`, `homeSyncing`, `homeConnectTitle`, `homeConnectBody`, `homeSyncFailed`, `homeReadErrorBody`.
+- File: `source/canvas.json`, `source/Home*.dc.html` (5 file mới), `docs/screen_specs.md`, `docs/components.md`,
+  `docs/navigation.json`, `l10n/vi.arb`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.1 · Cài đặt (khay) · Kết nối Anki — chọn deck, ghép trường
 
 - Loại: giao diện · chuỗi · token · luồng
@@ -24,7 +40,7 @@ luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 - File: `source/canvas.json`, `source/Settings.dc.html`, `source/Anki*.dc.html` (13 file), `docs/screen_specs.md`,
   `docs/components.md`, `docs/navigation.json`, `l10n/vi.arb`, `tokens/design_tokens.json`.
 - Ảnh màn: chưa có ảnh.
-- Còn mở: lối vào luồng từ Trang chủ khi chưa kết nối (phiếu `2026-12-07-trang-chu-trong.md`).
+- Lối vào luồng từ Trang chủ khi chưa kết nối: 2026-12-08.2.
 
 ## 2026-12-07.3 · Luyện · kết quả trượt — "Tôi đã nói đúng", nhắc lại chưa khớp, trượt lần 3
 
