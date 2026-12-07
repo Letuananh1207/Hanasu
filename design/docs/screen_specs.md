@@ -126,13 +126,14 @@ Hai loại:
 | 1 | Vừa từ chối quyền micro (còn hỏi lại được) | `MicDenied` | icon mic gạch · `micDeniedTitle` · `micDeniedBody` · nút `micAllow` (gọi lại hộp thoại quyền của hệ điều hành) · `micLater`. Hiện khi giữ mic lần đầu bị từ chối. |
 | 2 | Từ chối hẳn ("không hỏi lại") | `MicBlocked` | icon mic gạch · `micBlockedTitle` · `micBlockedBody` · bước `micBlockedStep1…3` · nút `ankiOpenAppSettings` (mở cài đặt ứng dụng) · `micLater`. Quay lại app có quyền → khay tự đóng. |
 | 3 | Máy chưa có nhận giọng / gói tiếng Nhật | `SttMissing` | icon sóng âm · `sttMissingTitle` · `sttMissingBody` · bước `sttMissingStep1…3` · nút `sttOpenSettings` (mở cài đặt nhận giọng nói của máy) · `ankiRetry` (kiểm lại). **Kiểm khi bấm Bắt đầu** ở Trang chủ (khay hiện ngay khi vào Luyện, trước thẻ đầu); gặp giữa chừng cũng hiện khay này. |
-| 4 | Không nghe được gì (văn bản rỗng, ồn, thả sớm) | `PracticeNotHeard` (tầng 1), `TimedNotHeard` (tầng 3) | dòng trên mic đổi thành **báo nhẹ** (`role="status"`): icon sóng 16 + chữ 14/500 `textPrimary`, gap 6 — tầng 1 `practiceNotHeard`, tầng 2–3 `practiceNotHeardShort`. Giữ 3 giây (hoặc tới lần giữ mic kế) rồi về dòng thường. Mic bật như chờ nói. Tầng 2–3: vòng thời gian **chạy tiếp**. Bước nhắc lại (`FailRepeat`) dùng cùng cách, chữ `practiceNotHeard`. |
+| 4 | Không nghe được gì (văn bản rỗng, ồn, thả sớm) | `PracticeNotHeard` (tầng 1), `TimedNotHeard` (tầng 3) | dòng trên mic đổi thành **báo nhẹ** (`role="status"`): icon sóng 16 + chữ 14/500 `textPrimary`, gap 6 — tầng 1 `practiceNotHeard`, tầng 2–3 `practiceNotHeardShort`. Giữ 3 giây (hoặc tới lần giữ mic kế) rồi về dòng thường. Mic bật như chờ nói. Tầng 2–3: vòng thời gian **chạy tiếp** (chỉ lỗi thoáng qua; khay lỗi cố định thì tạm dừng, xem dưới bảng). Bước nhắc lại (`FailRepeat`) dùng cùng cách, chữ `practiceNotHeard`. |
 | 5 | Không có giọng đọc tiếng Nhật (âm mẫu khi trượt) | `FailNoVoice` | như `FailRepeat` (bỏ bước phát mẫu, vào thẳng chờ nhắc lại) nhưng nút loa **tắt**: nền `track`, icon loa gạch `textSecondary`, `aria-label` = `a11yNoVoice`. Cuối thẻ một hàng (viền trên `border`, cao ≥ 44, gap 8, chữ 14 `textSecondary`): icon loa gạch 16 + `noVoiceNote` + liên kết `noVoiceHowTo` (500, `textPrimary`, gạch chân) → khay `VoiceMissing`. Hàng này chỉ hiện ở **lần trượt đầu tiên trong phiên**; các lần sau chỉ có nút loa tắt. Dòng trên mic: `practiceReadThenRepeat`. |
 | 5b | Cách thêm giọng đọc | `VoiceMissing` | khay: icon loa · `voiceMissingTitle` · `voiceMissingBody` · bước `voiceMissingStep1…3` · nút `voiceOpenSettings` (mở cài đặt chuyển văn bản thành giọng nói) · `micLater`. |
 
-**Còn mở** (chưa đổi luật): đề xuất **tạm dừng** đồng hồ tầng 2–3 khi khay lỗi cố định (1–3) đang mở, vì không phải lỗi
-của người học. R-CHAM-11 hiện nói đồng hồ chạy tiếp → thiết kế theo luật; nếu người dùng đồng ý tạm dừng, phiên code sửa
-sổ `docs/testing/quy_tac.md` trước.
+**Đồng hồ tầng 2–3 khi khay lỗi cố định (1–3) đang mở: TẠM DỪNG** (người dùng chốt 2026-12-08.5). Khay mở → vòng thời
+gian đứng yên (giữ nguyên phần còn lại, không chạy, không về đầy); đóng khay / sửa xong → chạy tiếp từ chỗ dừng. Lỗi
+thoáng qua (4, văn bản rỗng) **vẫn chạy tiếp** như cũ. **Chờ sổ luật**: R-CHAM-11 hiện ghi "đồng hồ chạy tiếp" cho cả
+trường hợp bị từ chối quyền micro / dịch vụ lỗi — phiên code sửa R-CHAM-11 (và test) trước khi áp phần tạm dừng.
 
 Chuỗi mới: `micDeniedTitle`, `micDeniedBody`, `micAllow`, `micLater`, `micBlockedTitle`, `micBlockedBody`,
 `micBlockedStep1`, `micBlockedStep2`, `micBlockedStep3`, `sttMissingTitle`, `sttMissingBody`, `sttMissingStep1`,

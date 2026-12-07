@@ -3,6 +3,15 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.5 · Luyện — tạm dừng đồng hồ khi khay lỗi cố định đang mở
+
+- Loại: luồng/luật
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-08-loi-micro.md` (mục "Còn mở" của 2026-12-08.4)
+- Luật: R-CHAM-11 — **cần sửa sổ luật trước khi áp** (hiện ghi đồng hồ chạy tiếp cả khi bị từ chối quyền / dịch vụ lỗi)
+- Quyết định (người dùng): tầng 2–3, khay `MicDenied` / `MicBlocked` / `SttMissing` đang mở → vòng thời gian tạm dừng,
+  đóng khay thì chạy tiếp từ chỗ dừng. Văn bản rỗng (`PracticeNotHeard` / `TimedNotHeard`) vẫn chạy tiếp.
+- File: `docs/screen_specs.md`. Không đổi artboard, chuỗi, token.
+
 ## 2026-12-08.4 · Luyện — lỗi micro, nhận giọng, giọng đọc
 
 - Loại: giao diện · chuỗi · luồng
