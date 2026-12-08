@@ -6,6 +6,9 @@ import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import 'app_icon.dart';
 
+/// Icon loa gạch nhỏ ở hàng "Cách thêm" (design: 16 — không có token riêng).
+const _noteIcon = 16.0;
+
 /// Dấu trong thẻ kết quả trượt.
 enum FailMark {
   /// "Chưa đạt": vòng đen, gạch ngang trắng.
@@ -16,7 +19,8 @@ enum FailMark {
 }
 
 /// Thẻ kết quả trượt (design: Fail*): từ đích + cách đọc + nút loa; dấu Chưa đạt / Đã ghi nhận,
-/// (tuỳ) nút chữ "Tôi đã nói đúng" (R-CHAM-9); (tuỳ) dòng cuối.
+/// (tuỳ) nút chữ "Tôi đã nói đúng" (R-CHAM-9); (tuỳ) dòng cuối. Máy không có giọng đọc (FailNoVoice, R-CHAM-12): loa tắt,
+/// (tuỳ) hàng "Máy chưa có giọng đọc tiếng Nhật. Cách thêm".
 class FailResultCard extends StatelessWidget {
   const FailResultCard({
     super.key,
@@ -28,6 +32,8 @@ class FailResultCard extends StatelessWidget {
     this.showClaimCorrect = false,
     this.onClaimCorrect,
     this.footnote,
+    this.voiceAvailable = true,
+    this.onVoiceHelp,
   });
 
   /// Từ đích tiếng Nhật.
@@ -47,6 +53,12 @@ class FailResultCard extends StatelessWidget {
 
   /// Dòng cuối thẻ ("gặp lại trong phiên" / "gặp lại vào ngày mai"); null = không có.
   final String? footnote;
+
+  /// false → nút loa tắt (nền `track`, loa gạch).
+  final bool voiceAvailable;
+
+  /// Có → hàng "Cách thêm" cuối thẻ, bấm mở khay VoiceMissing.
+  final VoidCallback? onVoiceHelp;
 
   @override
   Widget build(BuildContext context) {
@@ -87,11 +99,14 @@ class FailResultCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: AppSpacing.s12),
-                _SpeakerButton(
-                  playing: speakerPlaying,
-                  semanticLabel: l10n.a11yReplayModel,
-                  onPressed: onReplay,
-                ),
+                if (voiceAvailable)
+                  _SpeakerButton(
+                    playing: speakerPlaying,
+                    semanticLabel: l10n.a11yReplayModel,
+                    onPressed: onReplay,
+                  )
+                else
+                  _SpeakerOff(semanticLabel: l10n.a11yNoVoice),
               ],
             ),
             const SizedBox(height: AppSpacing.s12),
@@ -123,6 +138,14 @@ class FailResultCard extends StatelessWidget {
             if (footnote != null) ...[
               const SizedBox(height: AppSpacing.s12),
               Text(footnote!, style: AppTextStyles.caption),
+            ],
+            if (onVoiceHelp != null) ...[
+              const SizedBox(height: AppSpacing.s12),
+              _VoiceHelpRow(
+                note: l10n.noVoiceNote,
+                link: l10n.noVoiceHowTo,
+                onTap: onVoiceHelp!,
+              ),
             ],
           ],
         ),
@@ -207,6 +230,95 @@ class _SpeakerButton extends StatelessWidget {
   }
 }
 
+/// Nút loa tắt khi máy không có giọng đọc tiếng Nhật: nền `track`, loa gạch `textSecondary`, không bấm được.
+class _SpeakerOff extends StatelessWidget {
+  const _SpeakerOff({required this.semanticLabel});
+
+  final String semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      enabled: false,
+      label: semanticLabel,
+      child: Container(
+        width: AppSizes.touchMin,
+        height: AppSizes.touchMin,
+        decoration: const BoxDecoration(
+          color: AppColors.track,
+          shape: BoxShape.circle,
+        ),
+        child: const Center(
+          child: AppIcon(
+            AppIconKind.speakerOff,
+            size: AppSizes.iconHeader,
+            color: AppColors.textSecondary,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Hàng cuối thẻ: viền trên `border`, cao ≥ 44, loa gạch 16 + ghi chú `caption` + liên kết 500 `textPrimary` gạch chân.
+class _VoiceHelpRow extends StatelessWidget {
+  const _VoiceHelpRow({
+    required this.note,
+    required this.link,
+    required this.onTap,
+  });
+
+  final String note;
+  final String link;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final linkStyle = AppTextStyles.caption.copyWith(
+      color: AppColors.textPrimary,
+      fontWeight: FontWeight.w500,
+      fontVariations: const [FontVariation('wght', 500)],
+      decoration: TextDecoration.underline,
+      decorationColor: AppColors.textPrimary,
+    );
+    return Semantics(
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          constraints: const BoxConstraints(minHeight: AppSizes.touchMin),
+          padding: const EdgeInsets.only(top: AppSpacing.s4),
+          decoration: const BoxDecoration(
+            border: Border(top: BorderSide(color: AppColors.border)),
+          ),
+          child: Row(
+            children: [
+              const AppIcon(
+                AppIconKind.speakerOff,
+                size: _noteIcon,
+                color: AppColors.textSecondary,
+              ),
+              const SizedBox(width: AppSpacing.s8),
+              Expanded(
+                child: Text.rich(
+                  TextSpan(
+                    style: AppTextStyles.caption,
+                    children: [
+                      TextSpan(text: '$note '),
+                      TextSpan(text: link, style: linkStyle),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// Nút chữ nhỏ "Tôi đã nói đúng": `caption`, gạch chân cách 3, không nền/viền, cao 44.
 class _ClaimCorrectButton extends StatelessWidget {
   const _ClaimCorrectButton({required this.label, this.onPressed});
@@ -230,10 +342,7 @@ class _ClaimCorrectButton extends StatelessWidget {
               style: AppTextStyles.caption.copyWith(
                 color: Colors.transparent,
                 shadows: const [
-                  Shadow(
-                    color: AppColors.textSecondary,
-                    offset: Offset(0, -3),
-                  ),
+                  Shadow(color: AppColors.textSecondary, offset: Offset(0, -3)),
                 ],
                 decoration: TextDecoration.underline,
                 decorationColor: AppColors.textSecondary,

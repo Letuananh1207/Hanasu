@@ -6,11 +6,13 @@ import io.flutter.embedding.engine.FlutterEngine
 class MainActivity : FlutterActivity() {
     private var anki: AnkiDroidChannel? = null
     private var morph: MorphChannel? = null
+    private var system: SystemSettingsChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         anki = AnkiDroidChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         morph = MorphChannel(flutterEngine.dartExecutor.binaryMessenger)
+        system = SystemSettingsChannel(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
@@ -18,6 +20,8 @@ class MainActivity : FlutterActivity() {
         anki = null
         morph?.dispose()
         morph = null
+        system?.dispose()
+        system = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

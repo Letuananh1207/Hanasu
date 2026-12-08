@@ -16,6 +16,8 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../logic/practice_notifier.dart';
 import '../logic/practice_view_state.dart';
 import 'widgets/hint_card.dart';
+import 'widgets/not_heard_status.dart';
+import 'widgets/speech_fault_host.dart';
 import 'widgets/session_done.dart';
 
 /// Màn Luyện (design `Practice`, `Timed`, `Sentence`, `Fail*`, `Hint*`, `Session*`): đề bài, mic giữ để nói, Gợi ý; kết quả hiện tại chỗ.
@@ -31,56 +33,60 @@ class PracticeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final view = ref.watch(practiceViewProvider);
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(
-                AppSpacing.s20,
-                AppSpacing.s20,
-                AppSpacing.s20,
-                AppSpacing.s8,
-              ),
-              child: Row(
-                children: [
-                  HeaderIconButton(
-                    icon: AppIconKind.close,
-                    semanticLabel: l10n.a11yClose,
-                    color: AppColors.textPrimary,
-                    onPressed: onClose,
-                  ),
-                  const SizedBox(width: AppSpacing.s12),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(right: AppSpacing.s16),
-                      child: AppProgressBar(value: view?.progress ?? 0),
+    return SpeechFaultHost(
+      child: Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.s20,
+                  AppSpacing.s20,
+                  AppSpacing.s20,
+                  AppSpacing.s8,
+                ),
+                child: Row(
+                  children: [
+                    HeaderIconButton(
+                      icon: AppIconKind.close,
+                      semanticLabel: l10n.a11yClose,
+                      color: AppColors.textPrimary,
+                      onPressed: onClose,
                     ),
-                  ),
-                ],
-              ),
-            ),
-            if (view != null && view.sessionDone)
-              Expanded(child: SessionDone(onBackHome: onClose))
-            else if (view != null) ...[
-              Expanded(
-                child: _Body(
-                  view,
-                  onReplay: () =>
-                      ref.read(practiceProvider.notifier).replayModel(),
-                  onClaimCorrect: () =>
-                      ref.read(practiceProvider.notifier).claimCorrect(),
+                    const SizedBox(width: AppSpacing.s12),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: AppSpacing.s16),
+                        child: AppProgressBar(value: view?.progress ?? 0),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              _Footer(
-                view,
-                onHoldStart: () =>
-                    ref.read(practiceProvider.notifier).holdStart(),
-                onHoldEnd: () => ref.read(practiceProvider.notifier).holdEnd(),
-                onHint: () => ref.read(practiceProvider.notifier).openHint(),
-              ),
+              if (view != null && view.sessionDone)
+                Expanded(child: SessionDone(onBackHome: onClose))
+              else if (view != null) ...[
+                Expanded(
+                  child: _Body(
+                    view,
+                    onReplay: () =>
+                        ref.read(practiceProvider.notifier).replayModel(),
+                    onClaimCorrect: () =>
+                        ref.read(practiceProvider.notifier).claimCorrect(),
+                    onVoiceHelp: () => showVoiceMissingSheet(context, ref),
+                  ),
+                ),
+                _Footer(
+                  view,
+                  onHoldStart: () =>
+                      ref.read(practiceProvider.notifier).holdStart(),
+                  onHoldEnd: () =>
+                      ref.read(practiceProvider.notifier).holdEnd(),
+                  onHint: () => ref.read(practiceProvider.notifier).openHint(),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
@@ -88,11 +94,17 @@ class PracticeScreen extends ConsumerWidget {
 }
 
 class _Body extends StatelessWidget {
-  const _Body(this.view, {this.onReplay, this.onClaimCorrect});
+  const _Body(
+    this.view, {
+    this.onReplay,
+    this.onClaimCorrect,
+    this.onVoiceHelp,
+  });
 
   final PracticeViewState view;
   final VoidCallback? onReplay;
   final VoidCallback? onClaimCorrect;
+  final VoidCallback? onVoiceHelp;
 
   @override
   Widget build(BuildContext context) {
@@ -147,7 +159,9 @@ class _Body extends StatelessWidget {
               mark: phase == PracticePhase.failClaimed
                   ? FailMark.claimed
                   : FailMark.failed,
-              speakerPlaying: phase.playingModel,
+              speakerPlaying: phase.playingModel && !view.noVoice,
+              voiceAvailable: !view.noVoice,
+              onVoiceHelp: view.voiceHelp ? onVoiceHelp : null,
               showClaimCorrect: phase.canClaimCorrect,
               footnote: switch (phase) {
                 PracticePhase.failDone => l10n.practiceCardReturns,
@@ -193,6 +207,8 @@ class _Footer extends StatelessWidget {
             PracticePhase.failTimeUp => l10n.practiceTimeUp,
             PracticePhase.failHintsUsedUp => l10n.practiceHintsUsedUp,
             PracticePhase.failPlayingModel => l10n.practicePlayingModel,
+            PracticePhase.failAwaitRepeat when view.noVoice =>
+              l10n.practiceReadThenRepeat,
             PracticePhase.failAwaitRepeat => l10n.practiceHoldToRepeat,
             PracticePhase.failRepeatMismatch => l10n.practiceRepeatMismatch,
           };
@@ -229,7 +245,15 @@ class _Footer extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(caption, style: AppTextStyles.caption),
+          // Không nghe được gì → báo nhẹ thay dòng chữ 3 giây (PracticeNotHeard / TimedNotHeard, R-CHAM-11).
+          if (view.notHeard)
+            NotHeardStatus(
+              text: view.timeLimited && !phase.isFail
+                  ? l10n.practiceNotHeardShort
+                  : l10n.practiceNotHeard,
+            )
+          else
+            Text(caption, style: AppTextStyles.caption),
           SizedBox(height: timed ? AppSpacing.s16 : AppSpacing.s20),
           if (timed)
             TimerRing(

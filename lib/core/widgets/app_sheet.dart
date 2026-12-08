@@ -29,7 +29,8 @@ Future<T?> showAppSheet<T>(
 }) {
   return showModalBottomSheet<T>(
     context: context,
-    isScrollControlled: height != AppSheetHeight.low,
+    // Khay thấp cũng tự quyết chiều cao (cao theo nội dung, tối đa tới `sheetTop`) — không bị giới hạn 9/16 màn hình.
+    isScrollControlled: true,
     useSafeArea: false,
     backgroundColor: AppColors.background,
     barrierColor: AppColors.scrim,
@@ -45,8 +46,16 @@ Future<T?> showAppSheet<T>(
         AppSheetHeight.child => _childSheetTop,
       };
       final child = builder(context);
-      if (top == null) return child;
       final media = MediaQuery.of(context);
+      if (top == null) {
+        return ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight:
+                media.size.height - media.padding.top - AppSizes.sheetTop,
+          ),
+          child: child,
+        );
+      }
       return SizedBox(
         height: media.size.height - media.padding.top - top,
         child: child,
@@ -56,10 +65,11 @@ Future<T?> showAppSheet<T>(
 }
 
 /// Khung khay: tay kéo · header (tiêu đề `brand`, dòng phụ `caption` tuỳ chọn, nút Đóng) · thân · footer tuỳ chọn.
+/// Không có [title] (khay lỗi trên màn Luyện): header chỉ còn nút Đóng căn phải, padding 4 8 0.
 class AppSheetFrame extends StatelessWidget {
   const AppSheetFrame({
     super.key,
-    required this.title,
+    this.title,
     required this.closeLabel,
     required this.body,
     this.subtitle,
@@ -67,7 +77,7 @@ class AppSheetFrame extends StatelessWidget {
     this.expand = true,
   });
 
-  final String title;
+  final String? title;
   final String? subtitle;
   final String closeLabel;
   final Widget body;
@@ -97,41 +107,63 @@ class AppSheetFrame extends StatelessWidget {
             ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.s20,
-            AppSpacing.s4,
-            AppSpacing.s8,
-            AppSpacing.s8,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Semantics(
-                      header: true,
-                      child: Text(title, style: AppTextStyles.brand),
-                    ),
-                    if (subtitle != null) ...[
-                      const SizedBox(height: AppSpacing.s2),
-                      Text(subtitle!, style: AppTextStyles.caption),
-                    ],
-                  ],
-                ),
-              ),
-              const SizedBox(width: AppSpacing.s12),
-              HeaderIconButton(
+        if (title == null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.s8,
+              AppSpacing.s4,
+              AppSpacing.s8,
+              0,
+            ),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: HeaderIconButton(
                 icon: AppIconKind.close,
                 semanticLabel: closeLabel,
                 color: AppColors.textPrimary,
                 onPressed: () => Navigator.of(context).maybePop(),
               ),
-            ],
+            ),
+          )
+        else
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.s20,
+              AppSpacing.s4,
+              AppSpacing.s8,
+              AppSpacing.s8,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(title!, style: AppTextStyles.brand),
+                      ),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: AppSpacing.s2),
+                        Text(subtitle!, style: AppTextStyles.caption),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.s12),
+                HeaderIconButton(
+                  icon: AppIconKind.close,
+                  semanticLabel: closeLabel,
+                  color: AppColors.textPrimary,
+                  onPressed: () => Navigator.of(context).maybePop(),
+                ),
+              ],
+            ),
           ),
-        ),
-        if (expand) Expanded(child: body) else body,
+        if (expand)
+          Expanded(child: body)
+        else
+          Flexible(child: SingleChildScrollView(child: body)),
         if (footer != null)
           DecoratedBox(
             decoration: const BoxDecoration(

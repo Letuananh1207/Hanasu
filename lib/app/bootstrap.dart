@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/db/app_database.dart';
+import '../core/speech/device_speech_system.dart';
 import '../core/speech/morph_tokenizer.dart';
 import '../core/speech/speech.dart';
 import '../core/speech/stt_log_repository.dart';
@@ -22,14 +23,16 @@ import '../features/cards/data/drift_card_repository.dart';
 /// Anki để test không đụng đĩa hay kênh nền tảng.
 ProviderContainer createAppContainer() {
   final db = AppDatabase.onDevice();
+  const system = DeviceSpeechSystem();
   return ProviderContainer(
     overrides: [
+      speechSystemProvider.overrideWithValue(system),
       cardRepositoryProvider.overrideWithValue(DriftCardRepository(db)),
       ankiConfigRepositoryProvider.overrideWithValue(
         DriftAnkiConfigRepository(db),
       ),
       sttLogRepositoryProvider.overrideWithValue(DriftSttLogRepository(db)),
-      speechRecognizerProvider.overrideWithValue(SttSpeechRecognizer()),
+      speechRecognizerProvider.overrideWithValue(SttSpeechRecognizer(system: system)),
       modelVoiceProvider.overrideWithValue(TtsModelVoice()),
       if (Platform.isAndroid) ...[
         ankiSourceProvider.overrideWithValue(const AndroidAnkiSource()),

@@ -1,10 +1,13 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hanasu/core/speech/speech.dart';
 import 'package:hanasu/core/speech/stt_speech_recognizer.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 import 'package:speech_to_text_platform_interface/speech_to_text_platform_interface.dart';
+
+import '../../fakes/speech_fake.dart';
 
 /// Nền nhận giọng giả: ghi lại lệnh, cho test đẩy kết quả / lỗi như máy thật.
 final class _FakePlatform extends SpeechToTextPlatform with MockPlatformInterfaceMixin {
@@ -15,6 +18,11 @@ final class _FakePlatform extends SpeechToTextPlatform with MockPlatformInterfac
 
   /// Kết quả trả khi bị dừng (null = không trả gì, như máy không nhận ra câu nào).
   String? finalOnStop;
+
+  /// Ngôn ngữ máy nhận được (`id:tên`).
+  List<String> localeList = ['ja_JP:日本語'];
+
+  void error(String msg) => onError!(jsonEncode({'errorMsg': msg, 'permanent': true}));
 
   void result(String words, {bool last = false}) => onTextRecognition!(jsonEncode({
         'alternates': [
@@ -54,18 +62,21 @@ final class _FakePlatform extends SpeechToTextPlatform with MockPlatformInterfac
   Future<void> cancel() async => cancels++;
 
   @override
-  Future<List<dynamic>> locales() async => ['ja_JP:日本語'];
+  Future<List<dynamic>> locales() async => localeList;
 }
 
 void main() {
   late _FakePlatform platform;
   late SttSpeechRecognizer recognizer;
+  late FakeSpeechSystem system;
 
   setUp(() {
     platform = _FakePlatform();
+    system = FakeSpeechSystem();
     SpeechToTextPlatform.instance = platform;
     // ignore: invalid_use_of_visible_for_testing_member
     recognizer = SttSpeechRecognizer(
+      system: system,
       stt: SpeechToText.withMethodChannel(),
       finalWait: const Duration(milliseconds: 20),
     );
@@ -87,10 +98,38 @@ void main() {
     expect(await recognizer.stop(), 'あきらめ');
   });
 
-  test('máy không có dịch vụ / bị từ chối quyền → SpeechUnavailable', () async {
+  Matcher fault(SpeechFault f) =>
+      throwsA(isA<SpeechFaultException>().having((e) => e.fault, 'fault', f));
+
+  test('khởi tạo lỗi: từ chối quyền → MicDenied; từ chối hẳn → MicBlocked; có quyền → SttMissing', () async {
     platform.available = false;
-    await expectLater(recognizer.start(), throwsA(isA<SpeechUnavailable>()));
+    system.permission = MicPermission.denied;
+    await expectLater(recognizer.start(), fault(SpeechFault.micDenied));
+    system.permission = MicPermission.blocked;
+    await expectLater(recognizer.start(), fault(SpeechFault.micBlocked));
+    system.permission = MicPermission.granted;
+    await expectLater(recognizer.start(), fault(SpeechFault.sttMissing));
     expect(await recognizer.stop(), '');
+  });
+
+  test('dịch vụ báo thiếu gói tiếng Nhật khi nghe → thả mic báo SttMissing', () async {
+    await recognizer.start();
+    platform.error('error_language_unavailable');
+    await expectLater(recognizer.stop(), fault(SpeechFault.sttMissing));
+  });
+
+  test('lỗi khác khi nghe (không nghe thấy) → văn bản rỗng, không phải lỗi cố định', () async {
+    await recognizer.start();
+    platform.error('error_no_match');
+    expect(await recognizer.stop(), '');
+  });
+
+  test('kiểm trước: có tiếng Nhật → được; không có → SttMissing; chưa có quyền → chưa kết luận', () async {
+    expect(await recognizer.check(), isNull);
+    platform.localeList = ['en_US:English'];
+    expect(await recognizer.check(), SpeechFault.sttMissing);
+    system.permission = MicPermission.denied;
+    expect(await recognizer.check(), isNull);
   });
 
   test('huỷ giữa chừng (hết giờ) → không còn kết quả', () async {

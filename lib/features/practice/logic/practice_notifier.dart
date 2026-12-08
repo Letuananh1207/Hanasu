@@ -15,8 +15,14 @@ import 'prompt.dart';
 import 'repeat_step.dart';
 import 'session.dart';
 
+part 'practice_notifier_faults.dart';
+part 'practice_notifier_view.dart';
+
 /// Thời gian hiện kết quả trước khi tự chuyển thẻ (R-PHIEN-3). SPEC/thiết kế chưa ghi số — [TK], chờ người dùng chốt.
 const autoAdvanceDelay = Duration(milliseconds: 1500);
+
+/// Báo nhẹ "Chưa nghe rõ" giữ ngần này (design 2026-12-08.4).
+const notHeardDuration = Duration(seconds: 3);
 
 /// Nhịp cập nhật vòng thời gian.
 const _tick = Duration(milliseconds: 50);
@@ -39,8 +45,20 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
   Duration _elapsed = Duration.zero;
   RepeatStep? _repeat;
 
-  /// Khay lỗi cố định (từ chối quyền micro, thiếu / lỗi nhận giọng) đang mở → đồng hồ tạm dừng (R-CHAM-11).
-  bool _speechFault = false;
+  /// Khay lỗi cố định đang mở (từ chối quyền micro, thiếu / lỗi nhận giọng) → đồng hồ tạm dừng (R-CHAM-11, 13).
+  SpeechFault? _fault;
+  bool get _speechFault => _fault != null;
+
+  /// Báo nhẹ "Chưa nghe rõ" đang hiện (PracticeNotHeard / TimedNotHeard, 3 giây).
+  bool _notHeard = false;
+  Timer? _notHeardTimer;
+
+  /// Máy không có giọng đọc tiếng Nhật (kiểm lúc trượt, R-CHAM-12).
+  bool _noVoice = false;
+
+  /// Hàng "Cách thêm" giọng đọc: chỉ ở lần trượt đầu tiên trong phiên (R-CHAM-12).
+  bool _voiceHelp = false;
+  bool _hadFail = false;
   /// Lần trượt hiện tại có phải lần thử đầu trong phiên (chỉ lần này được chấm, R-TANG-5).
   bool _failedOnFirstAttempt = false;
   bool _leavesOnFail = false;
@@ -50,6 +68,9 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
   Timer? _advance;
 
   CardRepository get _repo => ref.read(cardRepositoryProvider);
+
+  /// Cho các phần mở rộng ở `part` (`ref` chỉ dùng được trong thân lớp).
+  Ref get _ref => ref;
 
   @override
   Future<PracticeViewState> build() async {
@@ -63,6 +84,11 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
       ..addEntries(due.map((c) => MapEntry(c.ankiNoteId, c)));
     _session = Session.start([for (final c in due) c.ankiNoteId]);
     _startCard();
+    // R-CHAM-13: máy chưa nhận được tiếng Nhật → khay hiện ngay, trước thẻ đầu.
+    if (!_session.isDone) {
+      final fault = await _check();
+      if (fault != null) _setFault(fault);
+    }
     return _view();
   }
 
@@ -75,6 +101,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
   /// Giữ mic: nói đáp án, hoặc nhắc lại sau khi trượt.
   Future<void> holdStart() async {
     if (_speechFault) return;
+    _clearNotHeard();
     final repeat = _repeat;
     if (repeat != null) {
       if (repeat.phase != RepeatPhase.awaitRepeat) return;
@@ -87,33 +114,12 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
     _emit();
     try {
       await ref.read(speechRecognizerProvider).start();
+    } on SpeechFaultException catch (e) {
+      // Không tính lần nói; khay lỗi mở, đồng hồ dừng (R-CHAM-11, 13).
+      if (ref.mounted) _faultWhileSpeaking(e.fault);
     } on Object {
-      // Micro bị từ chối / nhận giọng thiếu hoặc lỗi → không tính lần nói; khay lỗi mở, đồng hồ dừng (R-CHAM-11).
-      if (!ref.mounted) return;
-      _speechFault = true;
-      _ticker?.cancel();
-      _heardNothing();
+      if (ref.mounted) _faultWhileSpeaking(SpeechFault.sttMissing);
     }
-  }
-
-  /// Đóng khay lỗi cố định (Đóng, "Để sau", sửa xong): đồng hồ tầng 2–3 chạy tiếp từ chỗ dừng (R-CHAM-11).
-  void dismissSpeechFault() {
-    if (!_speechFault) return;
-    _speechFault = false;
-    if (_repeat == null && _answer == _Answer.waiting) _startTicker();
-    _emit();
-  }
-
-  /// R-CHAM-11: không nghe được gì → quay lại chờ nói (đồng hồ tầng 2–3 chạy tiếp, trừ khi khay lỗi đang mở).
-  void _heardNothing() {
-    final repeat = _repeat;
-    if (repeat != null) {
-      _repeat = repeat.heardNothing();
-    } else if (_answer == _Answer.listening || _answer == _Answer.recognizing) {
-      _answer = _Answer.waiting;
-      if (_ticker?.isActive != true && !_speechFault) _startTicker();
-    }
-    _emit();
   }
 
   /// Thả mic: chấm (R-CHAM-3, 5, 7) hoặc kiểm câu nhắc lại (R-NHAC-2, 3).
@@ -132,6 +138,9 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
     String transcript;
     try {
       transcript = await ref.read(speechRecognizerProvider).stop();
+    } on SpeechFaultException catch (e) {
+      if (ref.mounted) _faultWhileSpeaking(e.fault);
+      return;
     } on Object {
       transcript = '';
     }
@@ -185,6 +194,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
   Future<void> replayModel() async {
     final repeat = _repeat;
     if (repeat == null || repeat.phase != RepeatPhase.awaitRepeat) return;
+    if (_noVoice) return;
     _repeat = repeat.replayStarted();
     await _playModel();
   }
@@ -208,7 +218,10 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
     _stopTimers();
     _before = _card;
     _answer = _Answer.waiting;
-    _speechFault = false;
+    _fault = null;
+    _clearNotHeard();
+    _noVoice = false;
+    _voiceHelp = false;
     _hints = 0;
     _elapsed = Duration.zero;
     _repeat = null;
@@ -244,6 +257,12 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
     if (result == AttemptResult.failed) {
       _failedOnFirstAttempt = first;
       _leavesOnFail = _session.currentLeavesOnFail;
+      _clearNotHeard();
+      _noVoice = !await _voiceAvailable();
+      if (!ref.mounted) return;
+      // R-CHAM-12: hàng "Cách thêm" chỉ ở lần trượt đầu tiên trong phiên.
+      _voiceHelp = _noVoice && !_hadFail;
+      _hadFail = true;
       _repeat = RepeatStep.start(reason);
       _emit();
       _repeat = _repeat!.modelStarted();
@@ -255,12 +274,23 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
     }
   }
 
+  Future<bool> _voiceAvailable() async {
+    try {
+      return await ref.read(modelVoiceProvider).available();
+    } on Object {
+      return false;
+    }
+  }
+
   Future<void> _playModel() async {
     final card = _card!;
-    _emit();
-    await ref
-        .read(modelVoiceProvider)
-        .play(target: card.target, reading: card.reading);
+    // R-CHAM-12: không có giọng đọc → bỏ bước phát mẫu, vào thẳng chờ nhắc lại.
+    if (!_noVoice) {
+      _emit();
+      await ref
+          .read(modelVoiceProvider)
+          .play(target: card.target, reading: card.reading);
+    }
     if (!ref.mounted || _repeat == null) return;
     _repeat = _repeat!.modelFinished();
     _emit();
@@ -320,72 +350,11 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
   void _stopTimers() {
     _ticker?.cancel();
     _advance?.cancel();
+    _notHeardTimer?.cancel();
   }
 
   void _emit() {
     if (ref.mounted) state = AsyncData(_view());
-  }
-
-  PracticeViewState _view() {
-    final card = _before;
-    if (_session.isDone || card == null) {
-      return const PracticeViewState.sessionDone();
-    }
-    final limit = _limit;
-    final lastCard = _lastCard;
-    return PracticeViewState(
-      progress: lastCard ? 1 : _session.progress,
-      promptKind: promptKindFor(card.tier),
-      prompt: promptFor(card),
-      phase: _phase(),
-      timeLimited: limit != null,
-      timeRemaining: limit == null
-          ? 1
-          : (1 - _elapsed.inMicroseconds / limit.inMicroseconds).clamp(
-              0.0,
-              1.0,
-            ),
-      sentence: _sentence,
-      highlightStart: _span?.start ?? 0,
-      highlightEnd: _span?.end ?? 0,
-      target: card.target,
-      reading: card.reading,
-      hintsOpened: _hints,
-      hints: _hints == 0
-          ? null
-          : hintsFor(
-              card,
-              ref.read(kanjiRadicalsProvider).value ??
-                  const MapKanjiRadicals({}),
-            ),
-      lastCard: lastCard,
-      speechFaultOpen: _speechFault,
-    );
-  }
-
-  PracticePhase _phase() {
-    final repeat = _repeat;
-    if (repeat == null) {
-      return switch (_answer) {
-        _Answer.waiting => PracticePhase.waiting,
-        _Answer.listening => PracticePhase.listening,
-        _Answer.recognizing => PracticePhase.recognizing,
-        _Answer.passed => PracticePhase.passed,
-      };
-    }
-    return switch (repeat.phase) {
-      RepeatPhase.failed =>
-        repeat.reason == FailReason.timeUp
-            ? PracticePhase.failTimeUp
-            : PracticePhase.failHintsUsedUp,
-      RepeatPhase.playingModel => PracticePhase.failPlayingModel,
-      RepeatPhase.awaitRepeat => PracticePhase.failAwaitRepeat,
-      RepeatPhase.listening => PracticePhase.failRepeatListening,
-      RepeatPhase.mismatchReplaying => PracticePhase.failRepeatMismatch,
-      RepeatPhase.done =>
-        _leavesOnFail ? PracticePhase.failDoneLast : PracticePhase.failDone,
-      RepeatPhase.claimed => PracticePhase.failClaimed,
-    };
   }
 }
 

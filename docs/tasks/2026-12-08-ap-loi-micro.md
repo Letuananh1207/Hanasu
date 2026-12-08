@@ -1,7 +1,7 @@
 # Áp thiết kế 2026-12-08.4–.5 — Luyện: lỗi micro, nhận giọng, giọng đọc
 
 - Yêu cầu: "/ui-apply" (mục 2026-12-08.4, 2026-12-08.5)
-- Loại: giao diện + luồng/luật + chuỗi · Cỡ: lớn · Trạng thái: chờ duyệt
+- Loại: giao diện + luồng/luật + chuỗi · Cỡ: lớn · Trạng thái: xong (còn thử máy)
 
 ## Mục thiết kế
 
@@ -44,12 +44,24 @@ lúc mở màn Luyện, Trang chủ không đổi.
 - Quay lại app sau khi cấp quyền trong cài đặt → khay `MicBlocked` tự đóng (kiểm lại khi app trở lại foreground).
 
 ## Nhiệm vụ
-- [ ] 1. Sổ quy tắc: sửa R-CHAM-11, thêm quy tắc hàng "Cách thêm" — test đỏ trong `test/rules/`.
-- [ ] 2. Lớp lỗi + kiểm trước ở `core/speech` (quyền, gói tiếng Nhật, giọng đọc) + kênh mở cài đặt — test với nền giả.
-- [ ] 3. Notifier: khay lỗi / báo nhẹ / không có giọng đọc / tạm dừng đồng hồ — test `test/rules/`.
-- [ ] 4. Chuỗi + icon + widget (danh sách bước, báo nhẹ, nút loa tắt, hàng "Cách thêm").
-- [ ] 5. Màn Luyện: 4 khay, báo nhẹ, `FailNoVoice` — test widget từng artboard.
-- [ ] 6. `appliedVersion` 2026-12-08.5, phiếu `2026-12-08-loi-micro.md` → đã áp, bản đồ `lead`.
+- [x] 1. Sổ quy tắc: sửa R-CHAM-11, thêm quy tắc hàng "Cách thêm" — test đỏ trong `test/rules/`.
+- [x] 2. Lớp lỗi + kiểm trước ở `core/speech` (quyền, gói tiếng Nhật, giọng đọc) + kênh mở cài đặt — test với nền giả.
+- [x] 3. Notifier: khay lỗi / báo nhẹ / không có giọng đọc / tạm dừng đồng hồ — test `test/rules/`.
+- [x] 4. Chuỗi + icon + widget (danh sách bước, báo nhẹ, nút loa tắt, hàng "Cách thêm").
+- [x] 5. Màn Luyện: 4 khay, báo nhẹ, `FailNoVoice` — test widget từng artboard.
+- [x] 6. `appliedVersion` 2026-12-08.5, phiếu `2026-12-08-loi-micro.md` → đã áp, bản đồ `lead`.
+
+## Ghi chú khi làm
+- R-CHAM-11 (tạm dừng đồng hồ khi khay lỗi mở) đã có sẵn từ trước trong sổ + code; lần này thêm báo nhẹ 3 giây vào
+  R-CHAM-11, thêm **R-CHAM-12** (không có giọng đọc, hàng "Cách thêm" chỉ lần trượt đầu phiên) và **R-CHAM-13** (khay
+  lỗi cố định: "Để sau" chỉ đóng khay, kiểm khi vào Luyện, tự đóng khi lỗi hết).
+- Notifier tách 2 `part`: `practice_notifier_faults.dart` (lỗi giọng nói), `practice_notifier_view.dart` (dựng trạng
+  thái màn) — giữ dưới 400 dòng.
+- Khay thấp (`showAppSheet` low) nay cao theo nội dung tới `sheetTop`, thân cuộn được (khay MicBlocked ~540 cao hơn
+  9/16 màn hình). Khay Cài đặt cũng đi qua đây — xem trên máy.
+- Lệch thiết kế: danh sách bước không in đậm tên mục cài đặt ("Quyền", "Micro"…) — chuỗi trong `vi.arb` không đánh dấu
+  phần nào in đậm. Cần phiên thiết kế thêm đánh dấu nếu muốn giữ.
+- Quyết định gói: `.claude/skills/hanasu-dev/decisions/0004-quyen-micro.md`.
 
 ## Kiểm tra cuối
 dart tool/check.dart --changed && flutter analyze && flutter test -r failures-only && dart tool/rule_trace.dart && flutter build apk --debug

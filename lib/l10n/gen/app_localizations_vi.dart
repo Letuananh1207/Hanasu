@@ -326,4 +326,89 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get sessionBackHome => 'Về Trang chủ';
+
+  @override
+  String get micDeniedTitle => 'Hanasu cần micro';
+
+  @override
+  String get micDeniedBody =>
+      'Để nghe bạn nói tiếng Nhật. Âm thanh chỉ dùng để nhận dạng trên máy, không lưu lại.';
+
+  @override
+  String get micAllow => 'Cho phép micro';
+
+  @override
+  String get micLater => 'Để sau';
+
+  @override
+  String get micBlockedTitle => 'Micro đang bị tắt cho Hanasu';
+
+  @override
+  String get micBlockedBody => 'Máy không hỏi lại nữa. Bật lại trong cài đặt:';
+
+  @override
+  String get micBlockedStep1 => 'Mở cài đặt ứng dụng Hanasu';
+
+  @override
+  String get micBlockedStep2 => 'Vào Quyền → Micro';
+
+  @override
+  String get micBlockedStep3 => 'Chọn Cho phép khi dùng ứng dụng';
+
+  @override
+  String get sttMissingTitle => 'Máy chưa nhận được tiếng Nhật';
+
+  @override
+  String get sttMissingBody =>
+      'Hanasu dùng dịch vụ nhận giọng nói của máy. Hãy thêm tiếng Nhật:';
+
+  @override
+  String get sttMissingStep1 => 'Mở cài đặt giọng nói (Google)';
+
+  @override
+  String get sttMissingStep2 => 'Vào Nhận dạng giọng nói ngoại tuyến';
+
+  @override
+  String get sttMissingStep3 => 'Tải Tiếng Nhật (日本語), rồi quay lại';
+
+  @override
+  String get sttOpenSettings => 'Mở cài đặt giọng nói';
+
+  @override
+  String get practiceNotHeard => 'Chưa nghe rõ, giữ mic và nói lại';
+
+  @override
+  String get practiceNotHeardShort => 'Chưa nghe rõ, nói lại';
+
+  @override
+  String get a11yNoVoice => 'Chưa có giọng đọc tiếng Nhật';
+
+  @override
+  String get noVoiceNote => 'Máy chưa có giọng đọc tiếng Nhật.';
+
+  @override
+  String get noVoiceHowTo => 'Cách thêm';
+
+  @override
+  String get practiceReadThenRepeat => 'Đọc theo cách đọc rồi giữ để nhắc lại';
+
+  @override
+  String get voiceMissingTitle => 'Thêm giọng đọc tiếng Nhật';
+
+  @override
+  String get voiceMissingBody =>
+      'Âm mẫu dùng giọng đọc của máy. Không có cũng vẫn luyện được — chỉ thiếu âm mẫu khi trượt.';
+
+  @override
+  String get voiceMissingStep1 => 'Mở cài đặt Chuyển văn bản thành giọng nói';
+
+  @override
+  String get voiceMissingStep2 =>
+      'Chọn công cụ của Google → Cài đặt dữ liệu giọng nói';
+
+  @override
+  String get voiceMissingStep3 => 'Tải Tiếng Nhật (日本語)';
+
+  @override
+  String get voiceOpenSettings => 'Mở cài đặt giọng đọc';
 }

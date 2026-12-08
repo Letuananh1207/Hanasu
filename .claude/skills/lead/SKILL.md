@@ -78,11 +78,11 @@ dart tool/check.dart --changed && flutter analyze && flutter test -r failures-on
 | Người dùng nói | Từ khoá cho script | Thư mục |
 |---|---|---|
 | trang chủ, màn chính, số từ hôm nay, nút Bắt đầu | `home` | `lib/features/home/` (artboard `Main`) |
-| luyện, màn luyện, đề bài, nút mic, gợi ý, kết quả, vòng thời gian, hết phiên, bộ kanji | `practice` | `lib/features/practice/` (artboard `Practice`, `Timed`, `Sentence`, `Fail*`, `Hint*`, `Session*`; phiên, chấm, nhắc lại, gợi ý ở `logic/`; bảng bộ kanji ở `data/` + `assets/data/`) |
+| luyện, màn luyện, đề bài, nút mic, gợi ý, kết quả, vòng thời gian, hết phiên, bộ kanji | `practice` | `lib/features/practice/` (artboard `Practice`, `Timed`, `Sentence`, `Fail*`, `Hint*`, `Session*`, `Mic*`, `SttMissing`, `VoiceMissing`, `*NotHeard`; khay lỗi `ui/widgets/speech_fault_host.dart`; phiên, chấm, nhắc lại, gợi ý ở `logic/`; bảng bộ kanji ở `data/` + `assets/data/`) |
 | thẻ, từ, tầng, tốt nghiệp, lịch ôn, đến hạn | `cards` | `lib/features/cards/data/` (model `Card`, `CardRepository`); chuyển tầng / lịch ôn ở `practice/logic/grading.dart` |
 | Anki, đồng bộ, deck, ghép trường, từ mới mỗi ngày, interval 21 ngày | `anki` | `lib/features/anki/` (SPEC §3; R-VAO) — đồng bộ `logic/anki_sync.dart`, ghép trường `logic/field_mapper.dart`, AnkiDroid `data/android_anki_source.dart` + Kotlin `AnkiDroidChannel.kt`; khay Kết nối Anki `ui/anki_sheet.dart`, luồng `logic/anki_setup_notifier.dart` |
 | lưu trữ, cơ sở dữ liệu, drift | `db` | `lib/core/db/app_database.dart` (bảng), repository ở `features/*/data/` |
-| nhận giọng nói, speech-to-text, chấm, so từ đích, phát âm mẫu, log STT, Kuromoji | `speech` | `lib/core/speech/` (SPEC §4; R-CHAM; `decisions/0003-giong-noi.md`) — nhận giọng `stt_speech_recognizer.dart`, so khớp `morph_target_matcher.dart` + Kuromoji `android/.../MorphChannel.kt`, âm mẫu `tts_model_voice.dart`, log `stt_log_repository.dart` |
+| nhận giọng nói, speech-to-text, chấm, so từ đích, phát âm mẫu, log STT, Kuromoji, quyền micro, lỗi micro, giọng đọc | `speech` | `lib/core/speech/` (SPEC §4; R-CHAM; `decisions/0003-giong-noi.md`) — nhận giọng `stt_speech_recognizer.dart`, so khớp `morph_target_matcher.dart` + Kuromoji `android/.../MorphChannel.kt`, âm mẫu `tts_model_voice.dart`, log `stt_log_repository.dart`, quyền micro + mở cài đặt `device_speech_system.dart` + `SystemSettingsChannel.kt` (`decisions/0004-quyen-micro.md`) |
 | cài đặt, nút ba chấm, khay Cài đặt | `settings` | `lib/features/anki/ui/settings_sheet.dart` — khay trên Trang chủ, chỉ một dòng "Kết nối Anki" (thiết kế 2026-12-08.1) |
 | điều hướng, route, chuyển màn | `router` | `lib/app/router.dart` |
 | màu, chữ, theme, khoảng cách, kích thước | `theme` | `lib/core/theme/` |

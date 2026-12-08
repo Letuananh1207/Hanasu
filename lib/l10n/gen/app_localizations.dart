@@ -675,6 +675,168 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Về Trang chủ'**
   String get sessionBackHome;
+
+  /// Tiêu đề khay khi vừa từ chối quyền micro (MicDenied).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hanasu cần micro'**
+  String get micDeniedTitle;
+
+  /// Mô tả (MicDenied), R-CHAM-10.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để nghe bạn nói tiếng Nhật. Âm thanh chỉ dùng để nhận dạng trên máy, không lưu lại.'**
+  String get micDeniedBody;
+
+  /// Nút chính gọi lại hộp thoại quyền micro (MicDenied).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cho phép micro'**
+  String get micAllow;
+
+  /// Nút chữ đóng khay lỗi, quay lại chờ nói (MicDenied, MicBlocked, VoiceMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get micLater;
+
+  /// Tiêu đề khay khi quyền micro bị từ chối hẳn (MicBlocked).
+  ///
+  /// In vi, this message translates to:
+  /// **'Micro đang bị tắt cho Hanasu'**
+  String get micBlockedTitle;
+
+  /// Mô tả (MicBlocked).
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy không hỏi lại nữa. Bật lại trong cài đặt:'**
+  String get micBlockedBody;
+
+  /// Bước 1 (MicBlocked).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở cài đặt ứng dụng Hanasu'**
+  String get micBlockedStep1;
+
+  /// Bước 2 (MicBlocked); "Quyền", "Micro" in đậm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào Quyền → Micro'**
+  String get micBlockedStep2;
+
+  /// Bước 3 (MicBlocked); tên lựa chọn in đậm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn Cho phép khi dùng ứng dụng'**
+  String get micBlockedStep3;
+
+  /// Tiêu đề khay khi thiếu dịch vụ / gói nhận giọng tiếng Nhật (SttMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chưa nhận được tiếng Nhật'**
+  String get sttMissingTitle;
+
+  /// Mô tả (SttMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Hanasu dùng dịch vụ nhận giọng nói của máy. Hãy thêm tiếng Nhật:'**
+  String get sttMissingBody;
+
+  /// Bước 1 (SttMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở cài đặt giọng nói (Google)'**
+  String get sttMissingStep1;
+
+  /// Bước 2 (SttMissing); tên mục in đậm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào Nhận dạng giọng nói ngoại tuyến'**
+  String get sttMissingStep2;
+
+  /// Bước 3 (SttMissing); tên ngôn ngữ in đậm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải Tiếng Nhật (日本語), rồi quay lại'**
+  String get sttMissingStep3;
+
+  /// Nút chính mở cài đặt nhận giọng nói của máy (SttMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở cài đặt giọng nói'**
+  String get sttOpenSettings;
+
+  /// Báo nhẹ trên mic khi không nghe được gì, tầng 1 và bước nhắc lại (PracticeNotHeard), R-CHAM-11.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa nghe rõ, giữ mic và nói lại'**
+  String get practiceNotHeard;
+
+  /// Báo nhẹ trên mic khi không nghe được gì, tầng 2–3 (TimedNotHeard), R-CHAM-11.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa nghe rõ, nói lại'**
+  String get practiceNotHeardShort;
+
+  /// Nhãn trợ năng nút loa tắt (FailNoVoice).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có giọng đọc tiếng Nhật'**
+  String get a11yNoVoice;
+
+  /// Hàng cuối thẻ trượt, lần trượt đầu trong phiên (FailNoVoice).
+  ///
+  /// In vi, this message translates to:
+  /// **'Máy chưa có giọng đọc tiếng Nhật.'**
+  String get noVoiceNote;
+
+  /// Liên kết mở khay VoiceMissing (FailNoVoice).
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách thêm'**
+  String get noVoiceHowTo;
+
+  /// Dòng trên mic khi không có âm mẫu (FailNoVoice).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc theo cách đọc rồi giữ để nhắc lại'**
+  String get practiceReadThenRepeat;
+
+  /// Tiêu đề khay cách thêm giọng đọc (VoiceMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm giọng đọc tiếng Nhật'**
+  String get voiceMissingTitle;
+
+  /// Mô tả (VoiceMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm mẫu dùng giọng đọc của máy. Không có cũng vẫn luyện được — chỉ thiếu âm mẫu khi trượt.'**
+  String get voiceMissingBody;
+
+  /// Bước 1 (VoiceMissing); tên mục in đậm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở cài đặt Chuyển văn bản thành giọng nói'**
+  String get voiceMissingStep1;
+
+  /// Bước 2 (VoiceMissing); tên mục in đậm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn công cụ của Google → Cài đặt dữ liệu giọng nói'**
+  String get voiceMissingStep2;
+
+  /// Bước 3 (VoiceMissing); tên ngôn ngữ in đậm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tải Tiếng Nhật (日本語)'**
+  String get voiceMissingStep3;
+
+  /// Nút chính mở cài đặt chuyển văn bản thành giọng nói (VoiceMissing).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở cài đặt giọng đọc'**
+  String get voiceOpenSettings;
 }
 
 class _AppLocalizationsDelegate

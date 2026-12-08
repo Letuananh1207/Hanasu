@@ -1,69 +1,13 @@
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hanasu/core/speech/speech.dart';
-import 'package:hanasu/core/speech/stt_log_repository.dart';
 import 'package:hanasu/core/widgets/mic_button.dart';
-import 'package:hanasu/core/utils/clock.dart';
-import 'package:hanasu/features/cards/data/card_repository.dart';
 import 'package:hanasu/features/cards/data/models/card.dart';
-import 'package:hanasu/features/practice/data/kanji_radicals.dart';
 import 'package:hanasu/features/practice/logic/practice_notifier.dart';
 import 'package:hanasu/features/practice/logic/practice_view_state.dart';
-import 'package:hanasu/features/practice/ui/practice_screen.dart';
 
 import '../fakes/cards.dart';
-import '../fakes/speech_fake.dart';
-import '../helpers/pump_app.dart';
-
-/// Luồng một phiên qua notifier + màn Luyện, với speech/so khớp/âm mẫu giả. Ngày học: ngày 0.
-class Harness {
-  Harness(this.tester, List<Card> cards) : repo = InMemoryCardRepository(cards);
-
-  final WidgetTester tester;
-  final InMemoryCardRepository repo;
-  final speech = FakeRecognizer();
-  final voice = FakeVoice();
-  final log = InMemorySttLogRepository();
-
-  Future<void> start() async {
-    await tester.pumpApp(
-      const PracticeScreen(),
-      overrides: [
-        cardRepositoryProvider.overrideWithValue(repo),
-        clockProvider.overrideWithValue(FakeClock(DateTime(2026, 12, 1, 10))),
-        speechRecognizerProvider.overrideWithValue(speech),
-        targetMatcherProvider.overrideWithValue(FakeMatcher()),
-        modelVoiceProvider.overrideWithValue(voice),
-        sttLogRepositoryProvider.overrideWithValue(log),
-        kanjiRadicalsProvider.overrideWithValue(
-          const AsyncData(MapKanjiRadicals({'諦': '言'})),
-        ),
-      ],
-    );
-    await tester.pump();
-  }
-
-  ProviderContainer get _c =>
-      ProviderScope.containerOf(tester.element(find.byType(PracticeScreen)));
-
-  PracticeNotifier get n => _c.read(practiceProvider.notifier);
-
-  PracticeViewState? get view => _c.read(practiceViewProvider);
-
-  Future<void> say(String text) async {
-    speech.say.add(text);
-    await n.holdStart();
-    await n.holdEnd();
-    await tester.pump();
-  }
-
-  Future<void> advance() => tester.pump(autoAdvanceDelay);
-
-  Future<Card> stored(int id) async =>
-      (await repo.all()).firstWhere((c) => c.ankiNoteId == id);
-}
+import '../helpers/practice_harness.dart';
 
 void main() {
   testWidgets('R-PHIEN-3: đạt → hiện kết quả, tự chuyển thẻ tiếp theo', (tester) async {
@@ -324,6 +268,8 @@ void main() {
     await h.say('');
     expect(h.view!.phase, PracticePhase.waiting);
     expect(h.view!.hintsOpened, 3);
+    // Báo nhẹ "Chưa nghe rõ" 3 giây rồi về dòng thường (design 2026-12-08.4).
+    await tester.pump(notHeardDuration);
     expect(find.text('Lần nói này là lần cuối'), findsOneWidget);
     expect((await h.stored(1)).tier, CardTier.tier1);
     expect((await h.stored(1)).dueDate, day(0));

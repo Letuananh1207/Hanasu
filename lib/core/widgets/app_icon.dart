@@ -49,13 +49,22 @@ enum AppIconKind {
   ),
 
   /// Điện thoại (iOS chưa hỗ trợ), nét 1.8.
-  phone('<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>', 1.8),
+  phone(
+    '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/>',
+    1.8,
+  ),
 
   /// Cảnh báo (vòng tròn + chấm than), nét 1.8.
-  warning('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.2"/>', 1.8),
+  warning(
+    '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.2"/>',
+    1.8,
+  ),
 
   /// Cảnh báo, nét 2 (dòng lỗi dưới ô chọn trường).
-  warningBold('<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.2"/>', 2),
+  warningBold(
+    '<circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.3v.2"/>',
+    2,
+  ),
 
   /// Đồng bộ (hai mũi tên vòng), nét 1.8.
   sync(
@@ -70,7 +79,23 @@ enum AppIconKind {
   chevronDown('<path d="M6 9l6 6 6-6"/>', 1.8),
 
   /// Dấu tích trong ô tích tròn / vòng "đã kết nối", nét 2.5.
-  tick('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.5);
+  tick('<path d="M5 12.5l4.5 4.5L19 7.5"/>', 2.5),
+
+  /// Mic gạch (MicDenied, MicBlocked), nét 1.8.
+  micOff(
+    '<path d="M9 9v2a3 3 0 0 0 5.1 2.1M15 9.3V6a3 3 0 0 0-5.7-1.3"/>'
+    '<path d="M5 11a7 7 0 0 0 11.4 5.4M19 11a7 7 0 0 1-.6 2.8M12 18v3M3 3l18 18"/>',
+    1.8,
+  ),
+
+  /// Sóng âm (SttMissing, báo nhẹ "Chưa nghe rõ"), nét 1.8.
+  wave('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>', 1.8),
+
+  /// Loa gạch (không có giọng đọc, FailNoVoice), nét 1.8.
+  speakerOff(
+    '<path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M16 9l5 6M21 9l-5 6"/>',
+    1.8,
+  );
 
   const AppIconKind(this.body, this.strokeWidth);
 
@@ -83,7 +108,12 @@ enum AppIconKind {
 }
 
 class AppIcon extends StatelessWidget {
-  const AppIcon(this.kind, {super.key, required this.size, required this.color});
+  const AppIcon(
+    this.kind, {
+    super.key,
+    required this.size,
+    required this.color,
+  });
 
   final AppIconKind kind;
   final double size;

@@ -1,3 +1,4 @@
+import '../../../core/speech/speech.dart';
 import 'hints.dart';
 
 /// Đề bài theo tầng (R-CHAM-1): tầng 1–2 nghĩa tiếng Việt, tầng 3 tình huống tiếng Việt.
@@ -84,7 +85,10 @@ final class PracticeViewState {
     this.hintsOpened = 0,
     this.hints,
     this.lastCard = false,
-    this.speechFaultOpen = false,
+    this.fault,
+    this.notHeard = false,
+    this.noVoice = false,
+    this.voiceHelp = false,
   }) : sessionDone = false;
 
   /// Hết phiên (SessionDone, R-PHIEN-2): header với tiến độ đầy + lời kết, nút về Trang chủ.
@@ -103,7 +107,10 @@ final class PracticeViewState {
       hintsOpened = 0,
       hints = null,
       lastCard = false,
-      speechFaultOpen = false,
+      fault = null,
+      notHeard = false,
+      noVoice = false,
+      voiceHelp = false,
       sessionDone = true;
 
   /// Tiến độ phiên, 0–1.
@@ -138,9 +145,19 @@ final class PracticeViewState {
   /// Kết quả đang hiện là của thẻ cuối phiên (SessionLastCard): mic tắt, không Gợi ý, tự chuyển sang hết phiên.
   final bool lastCard;
 
-  /// Khay lỗi cố định đang mở (MicDenied / MicBlocked / SttMissing, R-CHAM-11): đồng hồ tầng 2–3 tạm dừng.
-  /// Đóng bằng `PracticeNotifier.dismissSpeechFault`.
-  final bool speechFaultOpen;
+  /// Khay lỗi cố định đang mở (MicDenied / MicBlocked / SttMissing, R-CHAM-11, 13): đồng hồ tầng 2–3 tạm dừng.
+  /// Đóng bằng `PracticeSpeechFaults.dismissSpeechFault`.
+  final SpeechFault? fault;
+  bool get speechFaultOpen => fault != null;
+
+  /// Báo nhẹ "Chưa nghe rõ" thay dòng trên mic (PracticeNotHeard / TimedNotHeard, 3 giây).
+  final bool notHeard;
+
+  /// Máy không có giọng đọc tiếng Nhật: nút loa tắt, không phát mẫu (FailNoVoice, R-CHAM-12).
+  final bool noVoice;
+
+  /// Hiện hàng "Máy chưa có giọng đọc tiếng Nhật. Cách thêm" (lần trượt đầu trong phiên, R-CHAM-12).
+  final bool voiceHelp;
 
   /// Hết phiên (SessionDone).
   final bool sessionDone;

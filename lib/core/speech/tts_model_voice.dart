@@ -1,11 +1,13 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_tts/flutter_tts.dart';
 
 import 'speech.dart';
 
 /// Phát âm mẫu bằng giọng đọc tiếng Nhật của máy (`flutter_tts`, ja-JP), đọc theo cách đọc (R-TANG-4).
-/// Máy không có giọng tiếng Nhật / lỗi → coi như phát xong để bước nhắc lại không bị kẹt.
+/// Không có giọng tiếng Nhật → [available] = false (FailNoVoice, R-CHAM-12); lỗi khi phát → coi như phát xong để bước
+/// nhắc lại không bị kẹt.
 final class TtsModelVoice implements ModelVoice {
   TtsModelVoice({FlutterTts? tts, this.maxWait = defaultMaxWait})
     : _tts = tts ?? FlutterTts();
@@ -20,6 +22,21 @@ final class TtsModelVoice implements ModelVoice {
   bool _ready = false;
 
   @override
+  Future<bool> available() async {
+    try {
+      final ok = await _tts.isLanguageAvailable(language);
+      if (ok != true) return false;
+      // Android: ngôn ngữ "có" nhưng dữ liệu giọng chưa tải → chưa đọc được.
+      if (Platform.isAndroid) {
+        return await _tts.isLanguageInstalled(language) == true;
+      }
+      return true;
+    } on Object {
+      return false;
+    }
+  }
+
+  @override
   Future<void> play({required String target, required String reading}) async {
     final text = reading.trim().isNotEmpty ? reading.trim() : target.trim();
     if (text.isEmpty) return;
@@ -31,7 +48,7 @@ final class TtsModelVoice implements ModelVoice {
       }
       await _tts.speak(text).timeout(maxWait);
     } on Object {
-      // Không phát được: bỏ qua (chưa có thiết kế báo lỗi giọng đọc — docs/phieu_thiet_ke/2026-12-08-loi-micro.md).
+      // Không phát được: coi như xong (thiếu giọng đọc đã báo qua [available]).
     }
   }
 }
