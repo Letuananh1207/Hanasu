@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hanasu – Từ chờ vào app · không có từ chờ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1A1A1A;text-decoration:none}a:hover{color:#000}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1A1A1A; font-family: Inter, 'Noto Sans JP', system-ui, sans-serif; overflow: hidden">
+  <div aria-hidden="true" style="position: absolute; inset: 0; display: flex; flex-direction: column">
+    <header style="display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 8px">
+      <div style="display: flex; align-items: center; gap: 10px">
+        <div style="width: 32px; height: 32px; border-radius: 9px; background: #1A1A1A; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Noto Sans JP'; font-weight: 700; font-size: 16px">話</div>
+        <span style="font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Hanasu</span>
+      </div>
+      <span style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #5F5F5F"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.2"></circle><circle cx="12" cy="12" r="1.2"></circle><circle cx="19" cy="12" r="1.2"></circle></svg></span>
+    </header>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 0 32px 80px">
+      <span style="font-size: 64px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">12</span>
+      <span style="font-size: 17px; color: #5F5F5F">từ để nói hôm nay</span>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(26, 26, 26, 0.4)"></div>
+  <section role="dialog" aria-label="Từ chờ vào app" style="position: absolute; left: 0; right: 0; top: 48px; bottom: 0; background: #FFFFFF; border-radius: 20px 20px 0 0; display: flex; flex-direction: column">
+    <div aria-hidden="true" style="align-self: center; width: 36px; height: 4px; border-radius: 999px; background: #E7E7E4; margin-top: 8px"></div>
+    <header style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px 8px 20px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">Từ chờ vào app</h1>
+      </div>
+      <button aria-label="Đóng" style="width: 44px; height: 44px; border: 0; background: transparent; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #1A1A1A"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+    </header>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; padding: 8px 20px 0; overflow: hidden">
+      <div role="tablist" style="display: flex; gap: 0; padding: 4px; border-radius: 999px; background: #EFEFEC">
+        <button role="tab" aria-selected="true" style="flex: 1 1 auto; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: #1A1A1A; color: #FFFFFF; font-size: 14px; font-weight: 500; white-space: nowrap">Đang chờ</button>
+        <button role="tab" aria-selected="false" style="flex: 1 1 auto; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #5F5F5F; font-size: 14px; font-weight: 500; white-space: nowrap">Đã vào app</button>
+        <button role="tab" aria-selected="false" style="flex: 1 1 auto; height: 36px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: #5F5F5F; font-size: 14px; font-weight: 500; white-space: nowrap">Thiếu tình huống</button>
+      </div>
+      <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 16px; padding: 0 8px 80px">
+        <span style="width: 64px; height: 64px; border-radius: 999px; background: #F3F3F1; display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="13" height="13" rx="2.5"></rect><path d="M8 4h9.5A2.5 2.5 0 0 1 20 6.5V16"></path></svg></span>
+        <h2 style="margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.01em">Chưa có từ nào chờ</h2><p style="margin: 0; font-size: 15px; line-height: 1.5; color: #5F5F5F">Từ bạn đã nhớ chắc trong Anki (khoảng cách ôn từ 21 ngày) sẽ hiện ở đây.</p>
+      </div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

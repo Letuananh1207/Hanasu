@@ -387,6 +387,97 @@
       "w": 390,
       "h": 844,
       "title": "Cài đặt · chưa kết nối Anki (ẩn ước lượng)"
+    },
+    "SettingsWords.dc.html": {
+      "x": 23970,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cài đặt · thêm dòng Từ chờ vào app"
+    },
+    "WordsQueue.dc.html": {
+      "x": 24440,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Từ chờ vào app · đang chờ (mặc định đều chọn)"
+    },
+    "WordsQueueUnchecked.dc.html": {
+      "x": 24910,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Từ chờ vào app · có từ đã bỏ chọn"
+    },
+    "WordsQueueEmpty.dc.html": {
+      "x": 25380,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Từ chờ vào app · không có từ chờ"
+    },
+    "WordsInApp.dc.html": {
+      "x": 25850,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Từ chờ vào app · tab Đã vào app (bỏ chọn để thôi luyện)"
+    },
+    "WordsMissing.dc.html": {
+      "x": 26320,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Từ chờ vào app · mục lọc Thiếu tình huống"
+    },
+    "WordsMissingEmpty.dc.html": {
+      "x": 26790,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Từ chờ vào app · Thiếu tình huống trống"
+    },
+    "WordsNotConnected.dc.html": {
+      "x": 27260,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Từ chờ vào app · chưa kết nối Anki"
+    },
+    "WordsReadingPick.dc.html": {
+      "x": 27730,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Từ chờ vào app · chọn cách đọc (khay con, 3 cách)"
+    },
+    "PracticeReadingAsk.dc.html": {
+      "x": 28200,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · hỏi cách đọc lần đầu (sau kết quả)"
+    },
+    "PracticeReadingChosen.dc.html": {
+      "x": 28670,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · đã chọn cách đọc"
+    },
+    "TimedNoSituation.dc.html": {
+      "x": 29140,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 3, thẻ không có tình huống"
+    },
+    "TimedNoSituationShort.dc.html": {
+      "x": 29610,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 3 không tình huống, mới nói mỗi từ"
     }
   },
   "order": [
@@ -441,6 +532,19 @@
     "SettingsMinutesChanged.dc.html",
     "SettingsMinutesNoNew.dc.html",
     "SettingsMinutesNoAnki.dc.html",
+    "SettingsWords.dc.html",
+    "WordsQueue.dc.html",
+    "WordsQueueUnchecked.dc.html",
+    "WordsQueueEmpty.dc.html",
+    "WordsInApp.dc.html",
+    "WordsMissing.dc.html",
+    "WordsMissingEmpty.dc.html",
+    "WordsNotConnected.dc.html",
+    "WordsReadingPick.dc.html",
+    "PracticeReadingAsk.dc.html",
+    "PracticeReadingChosen.dc.html",
+    "TimedNoSituation.dc.html",
+    "TimedNoSituationShort.dc.html",
     "AppIcon.dc.html",
     "Icons.dc.html",
     "Motion.dc.html"
@@ -494,6 +598,13 @@
       "text": "Cài đặt · phút luyện mỗi ngày",
       "kind": "title1",
       "maxW": 1800
+    },
+    "t8": {
+      "x": 23970,
+      "y": -260,
+      "text": "Từ chờ vào app · chọn cách đọc · tầng 3 không tình huống",
+      "kind": "title1",
+      "maxW": 6000
     }
   },
   "designSystems": []

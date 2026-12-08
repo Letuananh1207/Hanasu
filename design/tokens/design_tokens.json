@@ -96,7 +96,7 @@
     "grid":   { "value": 24, "use": "lưới vẽ mọi icon", "code": "-" },
     "stroke": { "value": 1.8, "use": "nét mọi icon (thay iconStroke 1.7–1.8)", "code": "-" },
     "strokeBadge": { "value": 2.5, "use": "dấu tích / gạch ngang 14 trong vòng 22", "code": "-" },
-    "set": { "value": "mic, micOff, audioLines, volume, volumeOff, hint, close, more, check, minus, chevronRight, chevronDown, cards, sync, alert, lock, phone", "use": "17 icon, SVG trong design/source/Icons.dc.html", "code": "AppIcons.<tên>" }
+    "set": { "value": "mic, micOff, audioLines, volume, volumeOff, hint, close, more, check, minus, chevronRight, chevronDown, cards, sync, alert, lock, phone, list", "use": "18 icon, SVG trong design/source/Icons.dc.html", "code": "AppIcons.<tên>" }
   },
   "appIcon": {
     "background": { "value": "#1A1A1A", "use": "nền icon ứng dụng (textPrimary)", "code": "-" },

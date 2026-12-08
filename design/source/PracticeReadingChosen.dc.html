@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hanasu – Luyện · đã chọn cách đọc</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1A1A1A;text-decoration:none}a:hover{color:#000}
+button{font-family:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #1A1A1A; font-family: Inter, 'Noto Sans JP', system-ui, sans-serif; overflow: hidden; display: flex; flex-direction: column">
+  <header style="display: flex; align-items: center; gap: 12px; padding: 20px 20px 8px">
+    <a href="Main.dc.html" aria-label="Đóng" style="width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div style="flex-grow: 1; height: 4px; border-radius: 999px; background: #EFEFEC; overflow: hidden; margin-right: 16px">
+      <div style="width: 33%; height: 4px; background: #1A1A1A; border-radius: 999px"></div>
+    </div>
+  </header>
+  <main style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 0 28px 24px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <span style="font-size: 15px; color: #5F5F5F">Nói bằng tiếng Nhật</span>
+      <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2">hôm nay</h1>
+    </div>
+    <section aria-label="Kết quả" style="display: flex; flex-direction: column; gap: 12px; background: #F7F7F5; border-radius: 20px; padding: 18px">
+      <p lang="ja" style="margin: 0; font-family: 'Noto Sans JP'; font-size: 32px; font-weight: 500; line-height: 1.3">今日</p>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span id="rd" style="font-size: 14px; color: #5F5F5F">Từ này đọc là</span>
+        <div role="radiogroup" aria-labelledby="rd" style="display: flex; flex-wrap: wrap; gap: 8px"><button role="radio" aria-checked="true" lang="ja" style="height: 44px; padding: 0 18px; border-radius: 999px; background: #1A1A1A; color: #FFFFFF; border: 1px solid #1A1A1A; font-family: 'Noto Sans JP'; font-size: 17px; font-weight: 500">きょう</button><button role="radio" aria-checked="false" lang="ja" style="height: 44px; padding: 0 18px; border-radius: 999px; background: #FFFFFF; color: #1A1A1A; border: 1px solid #E7E7E4; font-family: 'Noto Sans JP'; font-size: 17px; font-weight: 500">こんにち</button></div>
+        <span style="font-size: 14px; color: #5F5F5F">Đã lưu, lần sau không hỏi nữa</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; min-height: 44px">
+        <span style="width: 22px; height: 22px; border-radius: 999px; background: #0B7A52; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"></path></svg></span>
+        <span style="font-size: 15px; font-weight: 500">Đạt</span>
+      </div>
+    </section>
+  </main>
+  <footer style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 0 20px 48px">
+    <span style="font-size: 14px; color: #5F5F5F; font-weight: 400">Đang chuyển sang từ tiếp theo…</span>
+    <button aria-label="Giữ để nói" disabled style="width: 88px; height: 88px; border-radius: 999px; border: 0; background: #EFEFEC; color: #5F5F5F; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></button>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

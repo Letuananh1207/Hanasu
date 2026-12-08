@@ -3,6 +3,31 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.8 · Từ chờ vào app · chọn cách đọc · tầng 3 không tình huống
+
+- Loại: giao diện · chuỗi · token (icon)
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-08-tu-cho-vao-app.md`. Luật: R-VAO-2, R-VAO-7, R-VAO-8, R-VAO-9, R-CHAM-1,
+  R-CHAM-14, R-TANG-8.
+- Quyết định (người dùng): khay Từ chờ vào app có 3 tab (Đang chờ · Đã vào app · Thiếu tình huống); hỏi cách đọc ở cả hai
+  chỗ — trong danh sách (khay con) và trên thẻ kết quả màn Luyện lần đầu gặp (chỉ sau khi hiện kết quả).
+- Artboard mới: `SettingsWords`, `WordsQueue`, `WordsQueueUnchecked`, `WordsQueueEmpty`, `WordsInApp`, `WordsMissing`,
+  `WordsMissingEmpty`, `WordsNotConnected`, `WordsReadingPick`, `PracticeReadingAsk`, `PracticeReadingChosen`,
+  `TimedNoSituation`, `TimedNoSituationShort`.
+- Sửa: `AnkiMapping`, `AnkiMappingMulti`, `AnkiMappingMissing` — câu `ankiSituationsNote` theo R-TANG-8 (thiếu tình huống
+  vẫn lên tầng 3).
+- Đề xuất thiết kế: thẻ chờ chọn cách đọc không tự chuyển sau kết quả cho tới khi chọn; tầng 3 không tình huống đổi nhãn
+  thành "Nói một câu có từ" + báo nhẹ "Nói thành câu, thêm vài từ nữa" khi mới nói mỗi từ.
+- Icon mới: `AppIcons.list` (ô mới trong `Icons`; `icon.set` 18 icon). Chuyển động: không ô mới — #11 mở rộng phạm vi
+  (tab, ô tích, nút chọn cách đọc); khay #8, chuyển thẻ #2, báo nhẹ #10.
+- Chuỗi mới: `wordsTitle`, `wordsTabQueue`, `wordsTabInApp`, `wordsTabMissing`, `wordsQueueIntro`, `wordsInAppIntro`,
+  `wordsMissingIntro`, `wordsQueueEmptyTitle`, `wordsQueueEmptyBody`, `wordsInAppEmptyTitle`, `wordsMissingEmptyTitle`,
+  `wordsNotConnectedTitle`, `wordsNotConnectedBody`, `wordsPickReading`, `readingPickTitle`, `readingPickBody`,
+  `readingPickCurrent`, `practiceReadingAsk`, `practiceReadingNeeded`, `practiceReadingSaved`,
+  `practicePromptNoSituation`, `practiceNeedSentence`. Đổi: `ankiSituationsNote`.
+- File: `source/canvas.json`, 13 `source/*.dc.html` mới, `source/{Icons,AnkiMapping,AnkiMappingMulti,AnkiMappingMissing}.dc.html`,
+  `docs/screen_specs.md`, `docs/components.md`, `docs/navigation.json`, `tokens/design_tokens.json`, `l10n/vi.arb`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.7 · Cài đặt — phút luyện mỗi ngày
 
 - Loại: giao diện · chuỗi

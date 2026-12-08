@@ -42,7 +42,11 @@
         "PracticeNotHeard",
         "TimedNotHeard",
         "FailNoVoice",
-        "VoiceMissing"
+        "VoiceMissing",
+        "PracticeReadingAsk",
+        "PracticeReadingChosen",
+        "TimedNoSituation",
+        "TimedNoSituationShort"
       ],
       "route": "/practice",
       "code": null
@@ -54,7 +58,23 @@
         "SettingsMinutes",
         "SettingsMinutesChanged",
         "SettingsMinutesNoNew",
-        "SettingsMinutesNoAnki"
+        "SettingsMinutesNoAnki",
+        "SettingsWords"
+      ],
+      "route": null,
+      "code": null
+    },
+    {
+      "name": "Từ chờ vào app (khay trên Trang chủ)",
+      "artboard": [
+        "WordsQueue",
+        "WordsQueueUnchecked",
+        "WordsQueueEmpty",
+        "WordsInApp",
+        "WordsMissing",
+        "WordsMissingEmpty",
+        "WordsNotConnected",
+        "WordsReadingPick"
       ],
       "route": null,
       "code": null
@@ -295,6 +315,21 @@
       "from": "Luyện · không có giọng đọc (FailNoVoice)",
       "to": "Luyện · cách thêm giọng đọc (VoiceMissing)",
       "trigger": "bấm \"Cách thêm\""
+    },
+    {
+      "from": "Cài đặt (khay trên Trang chủ)",
+      "to": "Từ chờ vào app (khay trên Trang chủ)",
+      "trigger": "bấm dòng \"Từ chờ vào app\"; khay cao (Motion #8)"
+    },
+    {
+      "from": "Từ chờ vào app (khay trên Trang chủ)",
+      "to": "Kết nối Anki (khay trên Trang chủ)",
+      "trigger": "chưa kết nối: bấm \"Kết nối Anki\""
+    },
+    {
+      "from": "Từ chờ vào app (khay trên Trang chủ)",
+      "to": "Chọn cách đọc (khay con)",
+      "trigger": "bấm \"Chọn cách đọc\" trên dòng từ; chọn xong tự đóng"
     }
   ]
 }

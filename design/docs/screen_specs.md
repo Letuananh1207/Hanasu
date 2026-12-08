@@ -188,6 +188,33 @@ Chuyển: trượt → (ngay) phát âm mẫu → chờ nhắc lại → giữ m
 - không khớp lần 1 → `FailRepeatMismatch` → `FailRepeat`; không khớp lần 2 → chấp nhận → `FailDone` / `FailDoneLast`.
 Bấm "Tôi đã nói đúng" ở bất kỳ trạng thái có nút → `FailClaimed` → thẻ tiếp theo.
 
+### Hỏi cách đọc lần đầu (`PracticeReading*`) · 2026-12-08.8
+
+Phiếu: `docs/phieu_thiet_ke/2026-12-08-tu-cho-vao-app.md` (mục 2). Luật: R-VAO-7.
+
+- Chỉ với thẻ có nhiều cách đọc mà người học **chưa chọn** (`readingSource` ≠ `user`, có ≥ 2 cách đọc). Chỉ hỏi **sau khi
+  đã hiện kết quả** (đạt hoặc trượt) — hỏi trước sẽ lộ đáp án. Hỏi một lần; chọn ở đây hay trong danh sách Từ chờ vào app
+  đều lưu như nhau.
+- Thẻ kết quả: thay dòng cách đọc dưới từ đích bằng khối (gap 8): `practiceReadingAsk` "Từ này đọc là" (`caption`) ·
+  hàng nút chọn một (wrap, gap 8): mỗi cách đọc một nút cao 44, padding ngang 18, bo `pill`, chữ Noto Sans JP 17/500 —
+  chưa chọn: nền `background`, viền 1 `border`; đã chọn: nền `textPrimary`, chữ `onPrimary`. Không có nút loa cho tới khi
+  chọn xong (âm mẫu phụ thuộc cách đọc).
+- Chưa chọn: **không tự chuyển thẻ**; dòng trên mic đổi thành `practiceReadingNeeded` "Chọn cách đọc để sang từ tiếp
+  theo" (`caption` 500 `textPrimary`); mic tắt (nền `track`).
+- Chọn xong: hiện `practiceReadingSaved` "Đã lưu, lần sau không hỏi nữa" (`caption`) dưới hàng nút, dòng trên mic về
+  `practiceNextCard` "Đang chuyển sang từ tiếp theo…" rồi chuyển thẻ như thường.
+- Chuyển động: đổi nút chọn #11; chuyển thẻ #2.
+
+### Tầng 3, thẻ không có tình huống (`TimedNoSituation*`) · 2026-12-08.8
+
+Phiếu: `docs/phieu_thiet_ke/2026-12-08-tu-cho-vao-app.md` (mục 3). Luật: R-CHAM-1, R-CHAM-14, R-TANG-8.
+
+- Khung như `Timed` (vòng thời gian 8 s). Nhãn `practicePromptNoSituation` "Nói một câu có từ" (thay
+  `practicePromptSituation`), dưới là **nghĩa** ở cỡ chữ tình huống (24/600).
+- Nói đúng từ đích mà chưa có từ nội dung khác, còn giờ (`TimedNoSituationShort`): dòng trên mic báo nhẹ
+  `practiceNeedSentence` "Nói thành câu, thêm vài từ nữa" (`caption` 500 `textPrimary`, Motion #10); vòng thời gian chạy
+  tiếp, giữ mic nói tiếp được. Hết giờ mà vẫn thiếu → như nói chưa đúng (Kết quả trượt).
+
 ## Icon ứng dụng và màn khởi động (`AppIcon`) · 2026-12-08.6
 
 - Icon: chữ 話 (Noto Sans JP 700, `onPrimary`, cao 55 % cạnh, căn giữa quang học) trên nền `textPrimary` — cùng logo ở
@@ -210,6 +237,8 @@ SPEC §1 (chỉ 2 màn) → Cài đặt **không** là màn thứ ba mà là kha
   bo 12 nền `surfaceMuted` (icon thẻ 22) · cột (gap 2) `ankiTitle` (`button`, 16/500) + trạng thái (`caption`):
   `ankiStatusNotConnected` / `ankiStatusConnected` · chevron phải 20 `textSecondary`. Bấm → luồng **Kết nối Anki**.
 - Chuỗi: `settingsTitle`, `ankiTitle`, `ankiStatusNotConnected`, `ankiStatusConnected`, `a11yClose`.
+- Dòng thứ hai (2026-12-08.8) **"Từ chờ vào app"** ngay dưới "Kết nối Anki": cùng kiểu dòng (ô icon 40 với `AppIcons.list`)
+  nhưng chỉ một dòng chữ `wordsTitle`, không có trạng thái, không có số đếm · chevron. Bấm → khay **Từ chờ vào app**.
 - Không thêm mục nào khác ngoài phần **Phút luyện mỗi ngày** bên dưới (không thống kê, mục tiêu ngày… — SPEC §7).
 
 ### Phút luyện mỗi ngày (`SettingsMinutes*`) · 2026-12-08.7
@@ -236,6 +265,37 @@ Phiếu: `docs/phieu_thiet_ke/2026-12-08-phut-moi-ngay.md`. Luật: R-NGAN-1, R-
   chỉ là mờ).
 - Chuỗi: `dailyMinutesQuestion`, `dailyMinutesOption`, `dailyMinutesEstimate`, `dailyMinutesNoNew`,
   `dailyMinutesNextDay`.
+
+## Từ chờ vào app (`Words*`) · khay cao trên Trang chủ (2026-12-08.8)
+
+Phiếu: `docs/phieu_thiet_ke/2026-12-08-tu-cho-vao-app.md` (mục 1, 2). Luật: R-VAO-2, R-VAO-7, R-VAO-8, R-VAO-9, SPEC §3, §7.
+Mở từ dòng "Từ chờ vào app" trong khay Cài đặt (`SettingsWords`).
+
+- Khung: khay cao như Kết nối Anki (từ y = 48, `scrim`, tay kéo, header tiêu đề `wordsTitle` + nút Đóng). Thân padding
+  8 20 0, cuộn dọc.
+- **Tab** (`role=tablist`): nền `track`, bo `pill`, padding 4; 3 tab co theo chữ, cao 36, padding ngang 12, chữ 14/500:
+  đang chọn nền `textPrimary` chữ `onPrimary`; chưa chọn nền trong suốt chữ `textSecondary`. Tab: `wordsTabQueue` "Đang
+  chờ" · `wordsTabInApp` "Đã vào app" · `wordsTabMissing` "Thiếu tình huống". Không có số đếm trên tab.
+- Dòng hướng dẫn dưới tab (`caption`, lh 1.5, cách trên 12): `wordsQueueIntro` · `wordsInAppIntro` · `wordsMissingIntro`.
+- **Dòng từ** (cao ≥ 60, gap 12, viền dưới `border`): ô tích tròn 22 (như danh sách deck) · cột (gap 2): từ (Noto Sans
+  JP 17/500, `lang="ja"`) + nghĩa (`caption`) · (tuỳ) nút chữ `wordsPickReading` "Chọn cách đọc" (14/500 gạch chân, cao
+  44). Bỏ chọn: ô tích rỗng, chữ từ `textSecondary`; dòng **giữ nguyên chỗ** để chọn lại. Bấm cả dòng = đổi chọn, lưu
+  ngay. Không hiện tầng, số lượt, tỉ lệ (SPEC §7).
+- Tab **Đang chờ**: thẻ đủ điều kiện chưa vào app, theo thứ tự sẽ vào app (R-VAO-2), mặc định đều chọn (R-VAO-8).
+- Tab **Đã vào app**: thẻ đã vào app, bỏ chọn → không ra khi luyện, tiến độ giữ; chọn lại → luyện tiếp (R-VAO-8).
+- Tab **Thiếu tình huống**: thẻ (đang chờ lẫn đã vào app) chưa có tình huống, theo thứ tự R-VAO-9; dòng **không có ô
+  tích**, không có nút sửa — chỉ để biết.
+- Trống: khối thông báo (vòng 64 `surfaceMuted`) — Đang chờ: icon `cards`, `wordsQueueEmptyTitle` + `wordsQueueEmptyBody`;
+  Thiếu tình huống: icon `check`, `wordsMissingEmptyTitle`. Đã vào app (không vẽ riêng): như Đang chờ trống, icon `cards`,
+  chỉ tiêu đề `wordsInAppEmptyTitle`.
+- Chưa kết nối Anki (`WordsNotConnected`): không có tab; khối thông báo icon `cards`, `wordsNotConnectedTitle` +
+  `wordsNotConnectedBody`; nút chính `ankiTitle` "Kết nối Anki" (cao 52, đáy padding 34) → luồng Kết nối Anki.
+- **Chọn cách đọc** (`WordsReadingPick`): bấm "Chọn cách đọc" → khay con (từ y = 120, `scrim` thứ hai): tiêu đề
+  `readingPickTitle` · từ (Noto 32/500) + nghĩa (15 `textSecondary`) · `readingPickBody` (`caption`) · danh sách chọn một:
+  mỗi cách đọc một dòng cao ≥ 56 (vòng 22 · kana Noto 20/500 · cách đang dùng tạm ghi `readingPickCurrent` "đang dùng
+  tạm" `caption`). Bấm một dòng → lưu (`readingSource` = `user`), đóng khay con, dòng từ bỏ nút "Chọn cách đọc".
+- Chuyển động: khay #8 (khay con cũng vậy); đổi tab, bật/tắt ô tích #11 (mờ chéo `fast`, nội dung tab mới mờ vào, không
+  trượt ngang).
 
 ## Kết nối Anki (`Anki*`) · khay cao trên Trang chủ (2026-12-08.1)
 
@@ -296,8 +356,8 @@ Mở từ khay Cài đặt (và sau này từ Trang chủ khi chưa kết nối 
     `background`, viền 1 `border`, chữ 14, gap 6, xuống dòng khi tràn).
   - Bấm ô 1 trường → khay con chọn **một** trường (như `AnkiFieldPicker` nhưng ô tích là chọn một, chọn xong tự đóng).
     Bấm ô Tình huống → `AnkiFieldPicker` (chọn nhiều, nút `ankiDone`).
-- **Ghi chú tình huống** (`ankiSituationsNote`, `caption` 14, lh 1.5) ngay dưới ô Tình huống; cụm "ít nhất 3 tình huống" in
-  `textPrimary` 500 (R-TANG-8, R-VAO-6).
+- **Ghi chú tình huống** (`ankiSituationsNote`, `caption` 14, lh 1.5) ngay dưới ô Tình huống; cụm "lên tầng 3" in
+  `textPrimary` 500 (R-TANG-8, R-VAO-6; câu sửa 2026-12-08.8 theo luật mới: thiếu tình huống vẫn lên tầng 3).
 - **Thẻ mẫu** (`aria-label` = `ankiPreviewLabel`): nền `surface`, bo `card` 20, padding 18, gap 8: `ankiPreviewLabel` (`caption`) ·
   từ đích (Noto Sans JP 24/500, lh 1.3) + cách đọc (Noto Sans JP 15 `textSecondary`) cùng hàng, canh baseline, gap 10 ·
   nghĩa (15/500) · danh sách tình huống đánh số (14, lh 1.5, `textSecondary`). Lấy **một thẻ thật** trong deck đã chọn của note
