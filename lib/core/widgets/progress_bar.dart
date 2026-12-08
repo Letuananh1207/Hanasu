@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 
 /// Thanh tiến độ phiên (design: header Luyện): cao 4, bo tròn, nền `track`, phần đã làm `textPrimary`.
@@ -19,8 +20,13 @@ class AppProgressBar extends StatelessWidget {
         height: AppSizes.progressHeight,
         color: AppColors.track,
         alignment: Alignment.centerLeft,
-        child: FractionallySizedBox(
-          widthFactor: value.clamp(0.0, 1.0),
+        // Dài ra `base` khi sang thẻ kế (design Motion #2); giảm chuyển động: nhảy thẳng.
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(end: value.clamp(0.0, 1.0)),
+          duration: AppMotion.reduced(context) ? Duration.zero : AppMotion.base,
+          curve: AppMotion.easeOut,
+          builder: (_, width, child) =>
+              FractionallySizedBox(widthFactor: width, child: child),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: AppColors.textPrimary,

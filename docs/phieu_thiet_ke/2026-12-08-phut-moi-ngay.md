@@ -1,6 +1,6 @@
 # Phiếu: Phút luyện mỗi ngày (trong khay Cài đặt)
 
-- Ngày: 2026-12-08 · Trạng thái: đã vẽ (2026-12-08.7)
+- Ngày: 2026-12-08 · Trạng thái: đã áp (2026-12-08.7)
 - Đợi: kế hoạch `docs/tasks/2026-12-08-spec-ngan-sach-thoi-gian.md` (nhiệm vụ 7). Logic đã xong, chỉ thiếu giao diện.
 
 ## Dán vào canvas

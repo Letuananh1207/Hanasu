@@ -15,6 +15,9 @@ class TimerRing extends StatelessWidget {
     required this.child,
   });
 
+  /// Nhịp đồng hồ của màn Luyện — vòng trượt đều giữa hai nhịp.
+  static const tickSmoothing = Duration(milliseconds: 50);
+
   /// Phần thời gian còn lại, 0–1.
   final double remaining;
   final String semanticLabel;
@@ -32,8 +35,13 @@ class TimerRing extends StatelessWidget {
             child: Semantics(
               label: semanticLabel,
               image: true,
-              child: CustomPaint(
-                painter: _RingPainter(remaining.clamp(0.0, 1.0)),
+              // Tuyến tính theo giờ thật (design Motion #5): nội suy giữa hai nhịp đồng hồ, không easing; vẫn chạy khi
+              // giảm chuyển động (là thông tin).
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: remaining.clamp(0.0, 1.0)),
+                duration: tickSmoothing,
+                builder: (_, value, _) =>
+                    CustomPaint(painter: _RingPainter(value)),
               ),
             ),
           ),

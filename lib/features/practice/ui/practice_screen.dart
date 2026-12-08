@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/widgets/action_footer.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/fail_result_card.dart';
 import '../../../core/widgets/header_icon_button.dart';
 import '../../../core/widgets/hint_button.dart';
 import '../../../core/widgets/mic_button.dart';
+import '../../../core/widgets/motion.dart';
 import '../../../core/widgets/progress_bar.dart';
 import '../../../core/widgets/result_card.dart';
 import '../../../core/widgets/timer_ring.dart';
@@ -35,20 +38,22 @@ class PracticeScreen extends ConsumerWidget {
     final view = ref.watch(practiceViewProvider);
     return SpeechFaultHost(
       child: Scaffold(
+        // Đáy: footer tự tính từ đáy màn (mốc thiết kế đã gồm thanh home, design `Layout`).
         body: SafeArea(
+          bottom: false,
           child: Column(
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(
                   AppSpacing.s20,
-                  AppSpacing.s20,
+                  AppSizes.headerTop,
                   AppSpacing.s20,
                   AppSpacing.s8,
                 ),
                 child: Row(
                   children: [
                     HeaderIconButton(
-                      icon: AppIconKind.close,
+                      icon: AppIcons.close,
                       semanticLabel: l10n.a11yClose,
                       color: AppColors.textPrimary,
                       onPressed: onClose,
@@ -67,13 +72,19 @@ class PracticeScreen extends ConsumerWidget {
                 Expanded(child: SessionDone(onBackHome: onClose))
               else if (view != null) ...[
                 Expanded(
-                  child: _Body(
-                    view,
-                    onReplay: () =>
-                        ref.read(practiceProvider.notifier).replayModel(),
-                    onClaimCorrect: () =>
-                        ref.read(practiceProvider.notifier).claimCorrect(),
-                    onVoiceHelp: () => showVoiceMissingSheet(context, ref),
+                  // Sang thẻ kế: đề cũ lùi trái, đề mới vào từ phải (design Motion #2).
+                  child: CardSwitcher(
+                    turn: view.turn,
+                    child: _Body(
+                      view,
+                      onReplay: () =>
+                          ref.read(practiceProvider.notifier).replayModel(),
+                      onClaimCorrect: () =>
+                          ref.read(practiceProvider.notifier).claimCorrect(),
+                      onVoiceHelp: () => showVoiceMissingSheet(context, ref),
+                      onChooseReading: (r) =>
+                          ref.read(practiceProvider.notifier).chooseReading(r),
+                    ),
                   ),
                 ),
                 _Footer(
@@ -99,9 +110,11 @@ class _Body extends StatelessWidget {
     this.onReplay,
     this.onClaimCorrect,
     this.onVoiceHelp,
+    this.onChooseReading,
   });
 
   final PracticeViewState view;
+  final ValueChanged<String>? onChooseReading;
   final VoidCallback? onReplay;
   final VoidCallback? onClaimCorrect;
   final VoidCallback? onVoiceHelp;
@@ -114,24 +127,23 @@ class _Body extends StatelessWidget {
     final passed = phase == PracticePhase.passed;
     final hints = view.hints;
     final showHints = hints != null && !passed && !phase.isFail;
-    final hasCard = passed || phase.isFail || showHints;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
+    // Đề neo cố định dưới header (design `Layout`, 2026-12-08.10): thẻ kết quả / gợi ý mọc xuống, đề không nhảy.
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
         AppSpacing.s28,
-        0,
+        AppSizes.contentTop,
         AppSpacing.s28,
-        hasCard ? AppSpacing.s24 : AppSpacing.s40,
+        AppSpacing.s24,
       ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            isMeaning
-                ? l10n.practicePromptMeaning
-                : l10n.practicePromptSituation,
-            style: AppTextStyles.body,
-          ),
+          Text(switch (view.promptKind) {
+            PromptKind.meaning => l10n.practicePromptMeaning,
+            PromptKind.situation => l10n.practicePromptSituation,
+            // Tầng 3 không tình huống: nghĩa ở cỡ chữ tình huống (TimedNoSituation, R-CHAM-1).
+            PromptKind.sentence => l10n.practicePromptNoSituation,
+          }, style: AppTextStyles.body),
           const SizedBox(height: AppSpacing.s12),
           Text(
             view.prompt,
@@ -143,32 +155,44 @@ class _Body extends StatelessWidget {
           ],
           if (passed) ...[
             const SizedBox(height: AppSpacing.s28),
-            ResultCard(
-              sentence: view.sentence,
-              highlightStart: view.highlightStart,
-              highlightEnd: view.highlightEnd,
+            // Thẻ kết quả mờ vào + lên (design Motion #6).
+            FadeSlideIn(
+              child: ResultCard(
+                sentence: view.sentence,
+                highlightStart: view.highlightStart,
+                highlightEnd: view.highlightEnd,
+                target: view.target,
+                readingChoices: view.readingChoices,
+                readingChosen: view.readingChosen,
+                onChooseReading: onChooseReading,
+              ),
             ),
           ],
           if (phase.isFail) ...[
             const SizedBox(height: AppSpacing.s28),
-            FailResultCard(
-              onReplay: onReplay,
-              onClaimCorrect: onClaimCorrect,
-              target: view.target,
-              reading: view.reading,
-              mark: phase == PracticePhase.failClaimed
-                  ? FailMark.claimed
-                  : FailMark.failed,
-              speakerPlaying: phase.playingModel && !view.noVoice,
-              voiceAvailable: !view.noVoice,
-              onVoiceHelp: view.voiceHelp ? onVoiceHelp : null,
-              showClaimCorrect: phase.canClaimCorrect,
-              footnote: switch (phase) {
-                PracticePhase.failDone => l10n.practiceCardReturns,
-                PracticePhase.failDoneLast ||
-                PracticePhase.failClaimed => l10n.practiceCardTomorrow,
-                _ => null,
-              },
+            FadeSlideIn(
+              child: FailResultCard(
+                onReplay: onReplay,
+                onClaimCorrect: onClaimCorrect,
+                target: view.target,
+                reading: view.reading,
+                mark: phase == PracticePhase.failClaimed
+                    ? FailMark.claimed
+                    : FailMark.failed,
+                speakerPlaying: phase.playingModel && !view.noVoice,
+                voiceAvailable: !view.noVoice,
+                onVoiceHelp: view.voiceHelp ? onVoiceHelp : null,
+                showClaimCorrect: phase.canClaimCorrect,
+                readingChoices: view.readingChoices,
+                readingChosen: view.readingChosen,
+                onChooseReading: onChooseReading,
+                footnote: switch (phase) {
+                  PracticePhase.failDone => l10n.practiceCardReturns,
+                  PracticePhase.failDoneLast ||
+                  PracticePhase.failClaimed => l10n.practiceCardTomorrow,
+                  _ => null,
+                },
+              ),
             ),
           ],
         ],
@@ -176,6 +200,9 @@ class _Body extends StatelessWidget {
     );
   }
 }
+
+/// Báo nhẹ mờ về dòng thường (design Motion #10).
+const _statusFadeBack = Duration(milliseconds: 200);
 
 class _Footer extends StatelessWidget {
   const _Footer(this.view, {this.onHoldStart, this.onHoldEnd, this.onHint});
@@ -190,7 +217,11 @@ class _Footer extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final phase = view.phase;
     final allHints = view.hintsOpened >= 3;
-    final caption = view.lastCard
+    final caption = view.awaitingReading
+        ? (phase.isFail
+              ? l10n.practiceReadingNeededFail
+              : l10n.practiceReadingNeeded)
+        : view.lastCard
         ? l10n.practiceLastCardDone
         : switch (phase) {
             // Tầng 1 mở hết gợi ý → lần nói này là lần cuối (R-CHAM-7).
@@ -228,56 +259,76 @@ class _Footer extends StatelessWidget {
         !view.lastCard &&
         phase != PracticePhase.recognizing &&
         (!phase.isFail || phase.micEnabledInFail);
-    final mic = MicButton.practice(
+    MicButton micWith(double level) => MicButton.practice(
       onHoldStart: onHoldStart,
       onHoldEnd: onHoldEnd,
       ring: micEnabled && !timed,
       listening: listening,
+      level: level,
       enabled: micEnabled,
       semanticLabel: l10n.practiceHoldToSpeak,
     );
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(
-        AppSpacing.s20,
-        0,
-        AppSpacing.s20,
-        AppSpacing.s48,
+    // Chỉ nút mic vẽ lại theo âm lượng (design Motion #4). Luôn bọc Consumer để cây không đổi lúc bắt đầu nghe
+    // (nút mic giữ trạng thái nhấn, lần thả vẫn tới đúng chỗ).
+    final Widget mic = Consumer(
+      builder: (_, ref, _) => micWith(
+        listening && !timed ? ref.watch(micLevelProvider).value ?? 0 : 0,
       ),
-      child: Column(
-        children: [
-          // Không nghe được gì → báo nhẹ thay dòng chữ 3 giây (PracticeNotHeard / TimedNotHeard, R-CHAM-11).
-          if (view.notHeard)
-            NotHeardStatus(
+    );
+    final status = FadeSwitcher(
+      duration: view.notHeard || view.needSentence
+          ? AppMotion.fast
+          : _statusFadeBack,
+      child: view.notHeard
+          ? NotHeardStatus(
+              key: const ValueKey('notHeard'),
               text: view.timeLimited && !phase.isFail
                   ? l10n.practiceNotHeardShort
                   : l10n.practiceNotHeard,
             )
-          else
-            Text(caption, style: AppTextStyles.caption),
-          SizedBox(height: timed ? AppSpacing.s16 : AppSpacing.s20),
-          if (timed)
-            TimerRing(
+          // Tầng 3 không tình huống, mới nói mỗi từ đích (TimedNoSituationShort, Motion #10).
+          : view.needSentence
+          ? NotHeardStatus(
+              key: const ValueKey('needSentence'),
+              text: l10n.practiceNeedSentence,
+              icon: false,
+            )
+          : Text(
+              caption,
+              key: ValueKey(caption),
+              style: view.awaitingReading
+                  ? AppTextStyles.caption.copyWith(
+                      color: AppColors.textPrimary,
+                      fontWeight: FontWeight.w500,
+                      fontVariations: const [FontVariation('wght', 500)],
+                    )
+                  : AppTextStyles.caption,
+            ),
+    );
+    // Tâm mic luôn ở y 676; Gợi ý ẩn (sau khi trượt, thẻ cuối) vẫn giữ chỗ (design `Layout`).
+    return ActionFooter(
+      status: status,
+      gap: timed ? AppSpacing.s16 : AppSpacing.s20,
+      anchor: (timed ? AppSizes.timerRing : AppSizes.micPractice) / 2,
+      primary: timed
+          ? TimerRing(
               remaining: phase == PracticePhase.failTimeUp
                   ? 0
                   : view.timeRemaining,
               semanticLabel: l10n.a11yTimeLeft,
               child: mic,
             )
-          else
-            mic,
-          // Không có Gợi ý sau khi trượt (design Fail*) và ở thẻ cuối (SessionLastCard).
-          if (!phase.isFail && !view.lastCard) ...[
-            SizedBox(height: timed ? AppSpacing.s16 : AppSpacing.s20),
-            HintButton(
+          : mic,
+      // Không có Gợi ý sau khi trượt (design Fail*) và ở thẻ cuối (SessionLastCard).
+      secondary: phase.isFail || view.lastCard
+          ? null
+          : HintButton(
               opened: view.hintsOpened,
               // Tắt khi đang nghe / nhận dạng (PracticeListening) và khi đã mở đủ 3 (HintAll).
               onPressed: phase == PracticePhase.waiting && !allHints
                   ? onHint
                   : null,
             ),
-          ],
-        ],
-      ),
     );
   }
 }

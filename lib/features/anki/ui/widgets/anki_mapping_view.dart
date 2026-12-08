@@ -15,7 +15,11 @@ import 'preview_card.dart';
 
 /// Bước 2 · Ghép trường (design `AnkiMapping`, `AnkiMappingMulti`, `AnkiMappingMissing`).
 class AnkiMappingView extends StatelessWidget {
-  const AnkiMappingView({super.key, required this.state, required this.notifier});
+  const AnkiMappingView({
+    super.key,
+    required this.state,
+    required this.notifier,
+  });
 
   final SetupMapping state;
   final AnkiSetupNotifier notifier;
@@ -26,29 +30,38 @@ class AnkiMappingView extends StatelessWidget {
     final type = state.current;
     final draft = state.currentDraft;
     if (type == null || draft == null) {
-      return AppSheetBody(children: [Text(l10n.ankiGuessed, style: AppTextStyles.body)]);
+      return AppSheetBody(
+        children: [Text(l10n.ankiGuessed, style: AppTextStyles.body)],
+      );
     }
     final sample = state.currentSample;
 
-    Future<void> pickOne(String label, String? current, ValueChanged<String?> set) =>
-        showFieldPicker(
-          context,
-          title: l10n.ankiPickerTitle(label),
-          noteTypeName: type.name,
-          type: type,
-          sample: sample,
-          selected: [?current],
-          multiple: false,
-          onDone: (v) => set(v.firstOrNull),
-        );
+    Future<void> pickOne(
+      String label,
+      String? current,
+      ValueChanged<String?> set,
+    ) => showFieldPicker(
+      context,
+      title: l10n.ankiPickerTitle(label),
+      noteTypeName: type.name,
+      type: type,
+      sample: sample,
+      selected: [?current],
+      multiple: false,
+      onDone: (v) => set(v.firstOrNull),
+    );
 
     return AppSheetBody(
       children: [
-        if (state.noteTypes.length >= 2) _NoteTypeTabs(state: state, onSelect: notifier.selectNoteType),
+        if (state.noteTypes.length >= 2)
+          _NoteTypeTabs(state: state, onSelect: notifier.selectNoteType),
         if (!draft.isComplete)
           _WarningNote(text: l10n.ankiUnmappedWarning)
         else ...[
-          Text(l10n.ankiGuessed, style: AppTextStyles.body.copyWith(height: 1.5)),
+          Text(
+            l10n.ankiGuessed,
+            style: AppTextStyles.body.copyWith(height: 1.5),
+          ),
           if (state.noteTypes.length < 2)
             boldPart(
               l10n.ankiNoteType(type.name),
@@ -61,19 +74,28 @@ class AnkiMappingView extends StatelessWidget {
           label: l10n.ankiFieldTarget,
           values: [?draft.target],
           error: draft.target == null,
-          onTap: () => pickOne(l10n.ankiFieldTarget, draft.target, notifier.setTarget),
+          onTap: () =>
+              pickOne(l10n.ankiFieldTarget, draft.target, notifier.setTarget),
         ),
         FieldBox(
           label: l10n.ankiFieldMeaning,
           values: [?draft.meaningVi],
           error: draft.meaningVi == null,
-          onTap: () => pickOne(l10n.ankiFieldMeaning, draft.meaningVi, notifier.setMeaning),
+          onTap: () => pickOne(
+            l10n.ankiFieldMeaning,
+            draft.meaningVi,
+            notifier.setMeaning,
+          ),
         ),
         FieldBox(
           label: l10n.ankiFieldReading,
           optional: true,
           values: [?draft.reading],
-          onTap: () => pickOne(l10n.ankiFieldReading, draft.reading, notifier.setReading),
+          onTap: () => pickOne(
+            l10n.ankiFieldReading,
+            draft.reading,
+            notifier.setReading,
+          ),
         ),
         FieldBox(
           label: l10n.ankiFieldSituations,
@@ -105,7 +127,12 @@ class AnkiMappingView extends StatelessWidget {
 }
 
 /// [full] với đoạn [bold] in đậm (lần xuất hiện đầu tiên).
-Widget boldPart(String full, String bold, TextStyle style, TextStyle boldStyle) {
+Widget boldPart(
+  String full,
+  String bold,
+  TextStyle style,
+  TextStyle boldStyle,
+) {
   final i = full.indexOf(bold);
   if (bold.isEmpty || i < 0) return Text(full, style: style);
   return Text.rich(
@@ -137,7 +164,9 @@ class _NoteTypeTabs extends StatelessWidget {
             if (i > 0) const SizedBox(width: AppSpacing.s8),
             _Tab(
               label: t.name,
-              suffix: state.isComplete(t.id) ? null : ' · ${l10n.ankiNoteTypeUnmapped}',
+              suffix: state.isComplete(t.id)
+                  ? null
+                  : ' · ${l10n.ankiNoteTypeUnmapped}',
               selected: t.id == state.currentTypeId,
               onTap: () => onSelect(t.id),
             ),
@@ -149,7 +178,12 @@ class _NoteTypeTabs extends StatelessWidget {
 }
 
 class _Tab extends StatelessWidget {
-  const _Tab({required this.label, required this.selected, required this.onTap, this.suffix});
+  const _Tab({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.suffix,
+  });
 
   final String label;
   final String? suffix;
@@ -165,7 +199,9 @@ class _Tab extends StatelessWidget {
       child: Material(
         color: selected ? AppColors.textPrimary : AppColors.background,
         shape: StadiumBorder(
-          side: BorderSide(color: selected ? AppColors.textPrimary : AppColors.border),
+          side: BorderSide(
+            color: selected ? AppColors.textPrimary : AppColors.border,
+          ),
         ),
         child: InkWell(
           onTap: onTap,
@@ -182,7 +218,9 @@ class _Tab extends StatelessWidget {
                   if (suffix != null)
                     TextSpan(
                       text: suffix,
-                      style: AppTextStyles.body.copyWith(color: color.withValues(alpha: 0.75)),
+                      style: AppTextStyles.body.copyWith(
+                        color: color.withValues(alpha: 0.75),
+                      ),
                     ),
                 ],
               ),
@@ -203,7 +241,10 @@ class _WarningNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s14, vertical: AppSpacing.s12),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s14,
+        vertical: AppSpacing.s12,
+      ),
       decoration: BoxDecoration(
         color: AppColors.surface,
         borderRadius: BorderRadius.circular(AppRadius.field),
@@ -213,13 +254,20 @@ class _WarningNote extends StatelessWidget {
         children: [
           const Padding(
             padding: EdgeInsets.only(top: 1),
-            child: AppIcon(AppIconKind.warning, size: AppSizes.iconHint, color: AppColors.textPrimary),
+            child: AppIcon(
+              AppIcons.alert,
+              size: AppSizes.iconHint,
+              color: AppColors.textPrimary,
+            ),
           ),
           const SizedBox(width: AppSpacing.s10),
           Expanded(
             child: Text(
               text,
-              style: AppTextStyles.caption.copyWith(color: AppColors.textPrimary, height: 1.5),
+              style: AppTextStyles.caption.copyWith(
+                color: AppColors.textPrimary,
+                height: 1.5,
+              ),
             ),
           ),
         ],

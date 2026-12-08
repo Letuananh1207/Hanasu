@@ -35,6 +35,17 @@ final class DeviceSpeechSystem implements SpeechSystem {
   @override
   Future<void> openVoiceSettings() => _open('openVoiceSettings');
 
+  @override
+  Future<bool> recognizerSelected() async {
+    try {
+      return await _channel.invokeMethod<bool>('recognizerSelected') ?? true;
+    } on MissingPluginException {
+      return true;
+    } on PlatformException {
+      return true;
+    }
+  }
+
   /// Máy không có trang cài đặt đó → mở cài đặt ứng dụng thay.
   Future<void> _open(String method) async {
     try {

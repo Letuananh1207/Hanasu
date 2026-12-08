@@ -24,9 +24,6 @@ const graduatedFirstInterval = 30;
 /// Số ngày đạt tầng 3 để tốt nghiệp (R-TANG-6).
 const tier3DaysToGraduate = 3;
 
-/// Số tình huống tối thiểu để lên tầng 3 (R-TANG-8) — mỗi ngày đạt tầng 3 một tình huống khác (R-TANG-6).
-const minSituations = tier3DaysToGraduate;
-
 /// Thẻ sau khi chấm [result] ở ngày học [today]: chuyển tầng (R-TANG) + lịch ôn (R-LICH).
 Card applyResult(Card card, AttemptResult result, DateTime today) {
   final nextDay = addDays(today, 1);
@@ -66,10 +63,8 @@ Card applyResult(Card card, AttemptResult result, DateTime today) {
           );
         case CardTier.tier2:
           return card.copyWith(
-            // R-TANG-8: thiếu tình huống → giữ tầng 2, lịch ôn vẫn giãn.
-            tier: card.situationsVi.length < minSituations
-                ? CardTier.tier2
-                : CardTier.tier3,
+            // R-TANG-8: thiếu tình huống vẫn lên tầng 3 (xoay vòng / đường lùi).
+            tier: CardTier.tier3,
             intervalStep: step,
             dueDate: addDays(today, interval),
           );

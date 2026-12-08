@@ -39,6 +39,27 @@ final class MorphTargetMatcher implements TargetMatcher {
     }
     return matchSurface(transcript, target: target, reading: reading);
   }
+
+  @override
+  Future<bool> hasOtherContentWord(String transcript, MatchSpan span) async {
+    final tokenizer = _tokenizer;
+    if (tokenizer != null) {
+      try {
+        final tokens = await tokenizer.tokenize(transcript);
+        if (tokens.every((t) => t.pos.isEmpty)) {
+          return hasOtherTextOutside(transcript, span);
+        }
+        return tokens.any(
+          (t) =>
+              (t.end <= span.start || t.start >= span.end) &&
+              isContentPos(t.pos),
+        );
+      } on Object {
+        // Kênh native lỗi → dự phòng.
+      }
+    }
+    return hasOtherTextOutside(transcript, span);
+  }
 }
 
 /// Bước 1: so theo từ đã tách.
@@ -125,3 +146,32 @@ bool _hasKanji(String s) => s.runes.any((c) => c >= 0x4E00 && c <= 0x9FFF);
 String toKatakana(String s) => String.fromCharCodes(
   s.codeUnits.map((c) => c >= 0x3041 && c <= 0x3096 ? c + 0x60 : c),
 );
+
+/// Katakana → hiragana (giữ nguyên độ dài chuỗi, ký tự khác giữ nguyên).
+String toHiragana(String s) => String.fromCharCodes(
+  s.codeUnits.map((c) => c >= 0x30A1 && c <= 0x30F6 ? c - 0x60 : c),
+);
+
+/// Toàn kana (hiragana, katakana, dấu kéo dài) — từ không cần tra cách đọc.
+bool isAllKana(String s) =>
+    s.isNotEmpty &&
+    s.runes.every(
+      (c) => (c >= 0x3041 && c <= 0x309F) || (c >= 0x30A0 && c <= 0x30FF),
+    );
+
+/// Từ loại IPADIC tính là **từ nội dung** (R-CHAM-14): danh từ, động từ, tính từ, phó từ, liên thể từ — trừ loại
+/// phụ thuộc (`非自立`), hậu tố (`接尾`), đại từ số (`数` vẫn tính).
+bool isContentPos(String pos) {
+  final parts = pos.split(',');
+  const content = {'名詞', '動詞', '形容詞', '副詞', '連体詞'};
+  if (!content.contains(parts.first)) return false;
+  final sub = parts.length > 1 ? parts[1] : '';
+  return sub != '非自立' && sub != '接尾';
+}
+
+/// Dự phòng khi không tách được từ: ngoài đoạn từ đích còn ít nhất 2 ký tự chữ (không tính dấu câu, khoảng trắng).
+bool hasOtherTextOutside(String transcript, MatchSpan span) {
+  final rest =
+      transcript.substring(0, span.start) + transcript.substring(span.end);
+  return rest.replaceAll(RegExp(r'[\s、。！？!?,.・ー〜…「」]'), '').length >= 2;
+}

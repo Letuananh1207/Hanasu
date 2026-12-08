@@ -32,7 +32,16 @@ flutter gen-l10n
 dart tool/check.dart --changed        # quy tắc bộ chuẩn trên file vừa đổi
 dart tool/rule_trace.dart             # quy tắc nghiệp vụ ↔ test
 dart tool/guard.dart pre-commit       # chốt chặn (hook Stop và pre-commit cũng gọi)
+python tool/device_check.py --build   # đo trải nghiệm R-TN trên máy thật (bản demo); --reset xoá dữ liệu demo
+python tool/device_speak.py --build   # thử chấm điểm im lặng: --kind tu|doc|sai|im_lang, --say <câu>
 ```
+
+**App thử nghiệm "Hanasu Demo"** (dữ liệu giả, cài song song app thật, id `com.hanasu.app.demo`): thêm
+`--dart-define=HANASU_DEMO=true` vào `flutter run` / `flutter build apk`. Dữ liệu giả của người dùng `assets/demo/hanasu_mock.json`, mã
+`lib/app/demo/`. Làm lại từ đầu: xoá dữ liệu app "Hanasu Demo" trong cài đặt máy.
+Thêm `--dart-define=HANASU_FAKE_STT=true` → **giọng nói giả, im lặng** (không micro, không loa): câu "nói" do
+`python tool/device_speak.py` đẩy vào qua adb — Claude tự thử chấm điểm mà không cần người nói, không gây ồn
+(người dùng ở nơi cần yên lặng). Âm thanh thật để sau: `tool/gen_test_audio.py` + `device_speak.py --loa` (có tiếng).
 
 ## Quy tắc khi viết code
 
@@ -49,6 +58,10 @@ dart tool/guard.dart pre-commit       # chốt chặn (hook Stop và pre-commit 
 ## Quy tắc nghiệp vụ
 
 Sổ `docs/testing/quy_tac.md`. Đổi hành vi nghiệp vụ: sửa sổ trước → test (`test/rules/`, tên bắt đầu `R-…`) → code.
+
+**Trải nghiệm là quy tắc** (nhóm R-TN: phản hồi ≤ 100 ms, màn ≤ 300 ms, không màn trắng / nháy sai, dịch vụ ngoài
+không chặn màn, mic ≤ 300 ms, kết quả ≤ 1 s, khung chậm ≤ 5 %). Chạm giao diện / luồng → xong khi
+`python tool/device_check.py --build` đạt hết trên máy thật, Claude tự chạy (không chuyển cho người dùng).
 
 ## Hai phiên, hai vai
 

@@ -1,6 +1,6 @@
 # Phiếu: Từ chờ vào app · chọn cách đọc · đề tầng 3 không có tình huống
 
-- Ngày: 2026-12-08 · Trạng thái: đã vẽ (2026-12-08.8)
+- Ngày: 2026-12-08 · Trạng thái: đã áp (2026-12-08.8)
 - Đợi: kế hoạch `docs/tasks/2026-12-08-spec-ban-2-tu-cho-vao-app.md` (nhiệm vụ 6). Logic đã xong và có test; chỉ thiếu
   giao diện.
 

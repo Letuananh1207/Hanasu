@@ -1,0 +1,11 @@
+# Màn khởi động (design 2026-12-08.6, artboard AppIcon): nền trắng, icon ~56 ở giữa, không chữ, không vòng xoay.
+# Ảnh gốc: python tool/make_branding.py · Sinh lại: dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#FFFFFF"
+  image: assets/branding/splash_icon.png
+  android_12:
+    color: "#FFFFFF"
+    image: assets/branding/splash_icon_android12.png
+  ios: true
+  android: true
+  web: false

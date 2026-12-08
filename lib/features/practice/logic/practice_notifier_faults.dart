@@ -4,10 +4,30 @@ part of 'practice_notifier.dart';
 extension PracticeSpeechFaults on PracticeNotifier {
   Future<SpeechFault?> _check() async {
     try {
-      return await _ref.read(speechRecognizerProvider).check();
+      // Dịch vụ không trả lời thì vẫn vào thẻ đầu (L-1).
+      return await _ref
+          .read(speechRecognizerProvider)
+          .check()
+          .timeout(speechCheckWait, onTimeout: () => null);
     } on Object {
       return null;
     }
+  }
+
+  /// Rời màn lúc đang nghe → tắt micro (L-1).
+  void _releaseMic(SpeechRecognizer recognizer) {
+    if (_answer == _Answer.listening ||
+        _repeat?.phase == RepeatPhase.listening) {
+      unawaited(recognizer.cancel().catchError((Object _) {}));
+    }
+  }
+
+  Future<void> _checkOnEntry() async {
+    final fault = await _check();
+    if (fault == null || !_ref.mounted || _fault != null) return;
+    // Đã bắt đầu nói: lần nghe này tự báo thiếu gói nếu có (R-CHAM-13), không chen khay giữa chừng.
+    if (_answer != _Answer.waiting || _repeat != null) return;
+    _setFault(fault);
   }
 
   void _faultWhileSpeaking(SpeechFault fault) {
@@ -17,6 +37,7 @@ extension PracticeSpeechFaults on PracticeNotifier {
 
   void _setFault(SpeechFault fault) {
     _fault = fault;
+    _probe.event('fault', fault.name);
     _ticker?.cancel();
     _clearNotHeard();
     _emit();
@@ -83,5 +104,17 @@ extension PracticeSpeechFaults on PracticeNotifier {
   void _clearNotHeard() {
     _notHeardTimer?.cancel();
     _notHeard = false;
+    _needSentence = false;
+  }
+
+  /// Tầng 3 không tình huống, mới nói mỗi từ đích, còn giờ (TimedNoSituationShort, R-CHAM-14): báo nhẹ 3 giây, đồng
+  /// hồ chạy tiếp, nói tiếp được.
+  void _shortSentence() {
+    _clearNotHeard();
+    _needSentence = true;
+    _notHeardTimer = Timer(notHeardDuration, () {
+      _needSentence = false;
+      _emit();
+    });
   }
 }

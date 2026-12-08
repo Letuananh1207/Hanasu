@@ -40,7 +40,9 @@ class PrimaryButton extends StatelessWidget {
               child: Text(
                 label,
                 style: AppTextStyles.button.copyWith(
-                  color: enabled ? AppColors.onPrimary : AppColors.textSecondary,
+                  color: enabled
+                      ? AppColors.onPrimary
+                      : AppColors.textSecondary,
                 ),
               ),
             ),
@@ -58,15 +60,20 @@ class TextLinkButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.strong = false,
+    this.style,
   });
 
   final String label;
   final VoidCallback? onPressed;
   final bool strong;
 
+  /// Kiểu chữ riêng (vd. "Chọn cách đọc": `caption` 500 `textPrimary`), padding ngang 2.
+  final TextStyle? style;
+
   @override
   Widget build(BuildContext context) {
-    final base = strong ? AppTextStyles.bodyStrong : AppTextStyles.caption;
+    final base =
+        style ?? (strong ? AppTextStyles.bodyStrong : AppTextStyles.caption);
     return Semantics(
       button: true,
       child: InkWell(
@@ -74,7 +81,11 @@ class TextLinkButton extends StatelessWidget {
         child: SizedBox(
           height: AppSizes.touchMin,
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: strong ? AppSpacing.s4 : 0),
+            padding: EdgeInsets.symmetric(
+              horizontal: style != null
+                  ? AppSpacing.s2
+                  : (strong ? AppSpacing.s4 : 0),
+            ),
             child: Center(
               widthFactor: 1,
               // Gạch chân cách chữ 3: đổ bóng chữ lên 3 và tô trong suốt (TextDecoration không có offset).
@@ -82,7 +93,9 @@ class TextLinkButton extends StatelessWidget {
                 label,
                 style: base.copyWith(
                   color: Colors.transparent,
-                  shadows: [Shadow(color: base.color!, offset: const Offset(0, -3))],
+                  shadows: [
+                    Shadow(color: base.color!, offset: const Offset(0, -3)),
+                  ],
                   decoration: TextDecoration.underline,
                   decorationColor: base.color,
                 ),

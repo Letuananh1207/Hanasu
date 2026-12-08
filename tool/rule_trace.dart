@@ -4,11 +4,13 @@
 //   dart tool/rule_trace.dart -v    thêm số test của từng mã
 //
 // Sổ: docs/testing/quy_tac.md — dòng bảng `| R-… | Quy tắc | Ví dụ | App |`, trạng thái = chữ đầu ô cuối
-// (ok · sửa · tk). Test: mã R-[A-Z]+-\d+ trong mọi *_test.dart ở test/, integration_test/.
+// (ok · sửa · tk · máy). Test: mã R-[A-Z]+-\d+ trong mọi *_test.dart ở test/, integration_test/. Quy tắc `máy` (chỉ đo
+// được trên máy thật) phải có mã trong tool/device_check.py.
 
 import 'dart:io';
 
 const _book = 'docs/testing/quy_tac.md';
+const _device = 'tool/device_check.py';
 final _code = RegExp(r'R-[A-Z]+-\d+');
 final _row = RegExp(r'^\|\s*(R-[A-Z]+-\d+)\s*\|');
 
@@ -35,7 +37,9 @@ void main(List<String> args) {
             ? 'sửa'
             : last.startsWith('tk')
                 ? 'tk'
-                : '?';
+                : last.startsWith('máy')
+                    ? 'máy'
+                    : '?';
     status[m.group(1)!] = st;
   }
 
@@ -51,10 +55,14 @@ void main(List<String> args) {
     }
   }
 
+  final device = File(_device).existsSync()
+      ? _code.allMatches(File(_device).readAsStringSync()).map((m) => m.group(0)!).toSet()
+      : <String>{};
+
   int n(String s) => status.values.where((v) => v == s).length;
   final needTest = status.entries.where((e) => e.value == 'ok' || e.value == 'tk');
   final covered = needTest.where((e) => (counts[e.key] ?? 0) > 0).length;
-  stdout.writeln('Quy tắc: ${status.length} · ok ${n('ok')} · sửa ${n('sửa')} · tk ${n('tk')}'
+  stdout.writeln('Quy tắc: ${status.length} · ok ${n('ok')} · sửa ${n('sửa')} · tk ${n('tk')} · máy ${n('máy')}'
       '${n('?') > 0 ? ' · không rõ ${n('?')}' : ''} · ok/tk có test $covered/${needTest.length}');
 
   final fixing = status.entries.where((e) => e.value == 'sửa').map((e) => e.key).toList();
@@ -71,8 +79,11 @@ void main(List<String> args) {
   }
 
   final missing = needTest.where((e) => (counts[e.key] ?? 0) == 0).map((e) => e.key).toList();
-  if (missing.isNotEmpty) {
-    stdout.writeln('THIẾU TEST: ${missing.join(', ')}');
-    exit(1);
-  }
+  final unmeasured = status.entries
+      .where((e) => e.value == 'máy' && !device.contains(e.key))
+      .map((e) => e.key)
+      .toList();
+  if (missing.isNotEmpty) stdout.writeln('THIẾU TEST: ${missing.join(', ')}');
+  if (unmeasured.isNotEmpty) stdout.writeln('THIẾU ĐO TRÊN MÁY ($_device): ${unmeasured.join(', ')}');
+  if (missing.isNotEmpty || unmeasured.isNotEmpty) exit(1);
 }

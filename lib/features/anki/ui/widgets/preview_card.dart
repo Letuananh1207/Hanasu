@@ -47,7 +47,9 @@ class PreviewCard extends StatelessWidget {
                 if (note.reading.isNotEmpty)
                   Text(
                     note.reading,
-                    style: AppTextStyles.body.copyWith(fontFamily: AppFonts.japanese),
+                    style: AppTextStyles.body.copyWith(
+                      fontFamily: AppFonts.japanese,
+                    ),
                   ),
               ],
             ),

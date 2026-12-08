@@ -57,9 +57,12 @@ Người dùng báo lỗi mà không gõ `/loi` → hỏi một câu "ghi rồi 
 4. **Sửa code** theo skill `hanasu-dev`, nhỏ nhất đủ làm test xanh. Việc lớn (≥ 3 file ngoài phần lỗi, đổi giao diện,
    đổi dữ liệu đã lưu, đổi giao tiếp với server) → chuyển `/lead`, ghi tên kế hoạch vào mục lỗi.
 5. **Kiểm**: `dart tool/check.dart --changed` · `flutter analyze` · `flutter test -r failures-only test/<phần>` ·
-   `dart tool/rule_trace.dart`.
-6. Trạng thái `chờ thử máy`, hoặc `xong` nếu test kiểm trọn lỗi (không dính thứ chỉ máy thật mới thấy). Ghi **Thử máy**:
-   các bước ngắn nhất để người dùng xác nhận + thứ cần gửi nếu còn lỗi.
+   `dart tool/rule_trace.dart` · **`python tool/device_check.py --build`** (máy cắm sẵn; đo trải nghiệm R-TN trên
+   bản Hanasu Demo). Ngoài số đo của script, **tự thử đúng các bước của lỗi** trên máy (adb: chạm, giữ mic bằng
+   `input motionevent DOWN/UP`, chụp màn hình) — không chuyển việc thử cho người dùng.
+6. Trạng thái `xong` khi test xanh **và** Claude đã thử máy đạt (ghi số đo + cách thử vào **Thử máy**). Phần chỉ người
+   dùng làm được (nói tiếng Nhật thật, máy khác) → `chờ thử máy`, ghi các bước ngắn nhất + thứ cần gửi nếu còn lỗi.
+   Lỗi thuộc loại "chạy được nhưng chậm / nháy / treo" → thêm hoặc siết quy tắc R-TN, không chỉ sửa chỗ đó.
 7. Báo: nguyên nhân, đã sửa gì, test nào khoá, các bước thử máy. Không commit khi chưa được bảo; được bảo thì commit
    `fix: … (L-…)` và ghi mã commit vào mục lỗi.
 

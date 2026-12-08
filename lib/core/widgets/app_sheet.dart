@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import 'app_icon.dart';
@@ -18,8 +19,12 @@ enum AppSheetHeight {
   child,
 }
 
-/// Khay con bắt đầu từ y = 120 trên khung 390 × 844 (design `AnkiFieldPicker`).
+/// Khay con bắt đầu từ y = 120 trên khung 390 × 844 (design `AnkiFieldPicker`; khung gồm thanh trạng thái từ
+/// 2026-12-08.10).
 const _childSheetTop = 120.0;
+
+/// Khay đóng: trượt xuống trong ngần này (design Motion #8).
+const _sheetClose = Duration(milliseconds: 200);
 
 /// Mở khay đáy phủ trên màn hiện tại: lớp phủ `scrim`, bấm lớp phủ / kéo xuống / X → đóng.
 Future<T?> showAppSheet<T>(
@@ -27,6 +32,8 @@ Future<T?> showAppSheet<T>(
   required AppSheetHeight height,
   required WidgetBuilder builder,
 }) {
+  // Trong khay `padding.top` là 0 → đo vùng an toàn thật (thanh trạng thái) ở màn gọi khay.
+  final safeTop = MediaQuery.paddingOf(context).top;
   return showModalBottomSheet<T>(
     context: context,
     // Khay thấp cũng tự quyết chiều cao (cao theo nội dung, tối đa tới `sheetTop`) — không bị giới hạn 9/16 màn hình.
@@ -39,27 +46,36 @@ Future<T?> showAppSheet<T>(
       borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.card)),
     ),
     clipBehavior: Clip.antiAlias,
+    // Mở: trượt lên `slow` `easeOut`; đóng: trượt xuống 200 ms `easeIn` (design Motion #8). Giảm chuyển động: `fast`.
+    sheetAnimationStyle: AppMotion.reduced(context)
+        ? const AnimationStyle(
+            duration: AppMotion.fast,
+            reverseDuration: AppMotion.fast,
+          )
+        : const AnimationStyle(
+            duration: AppMotion.slow,
+            reverseDuration: _sheetClose,
+            curve: AppMotion.easeOut,
+            reverseCurve: AppMotion.easeIn,
+          ),
     builder: (context) {
-      final top = switch (height) {
-        AppSheetHeight.low => null,
-        AppSheetHeight.tall => AppSizes.sheetTop,
+      // Mốc thiết kế tính từ đỉnh khung (gồm thanh trạng thái 47) → đổi thành khoảng dưới thanh trạng thái thật.
+      final designTop = switch (height) {
+        AppSheetHeight.low || AppSheetHeight.tall => AppSizes.sheetTop,
         AppSheetHeight.child => _childSheetTop,
       };
+      final maxHeight =
+          MediaQuery.sizeOf(context).height -
+          safeTop -
+          (designTop - AppSizes.safeTop);
       final child = builder(context);
-      final media = MediaQuery.of(context);
-      if (top == null) {
+      if (height == AppSheetHeight.low) {
         return ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight:
-                media.size.height - media.padding.top - AppSizes.sheetTop,
-          ),
+          constraints: BoxConstraints(maxHeight: maxHeight),
           child: child,
         );
       }
-      return SizedBox(
-        height: media.size.height - media.padding.top - top,
-        child: child,
-      );
+      return SizedBox(height: maxHeight, child: child);
     },
   );
 }
@@ -118,7 +134,7 @@ class AppSheetFrame extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerRight,
               child: HeaderIconButton(
-                icon: AppIconKind.close,
+                icon: AppIcons.close,
                 semanticLabel: closeLabel,
                 color: AppColors.textPrimary,
                 onPressed: () => Navigator.of(context).maybePop(),
@@ -152,7 +168,7 @@ class AppSheetFrame extends StatelessWidget {
                 ),
                 const SizedBox(width: AppSpacing.s12),
                 HeaderIconButton(
-                  icon: AppIconKind.close,
+                  icon: AppIcons.close,
                   semanticLabel: closeLabel,
                   color: AppColors.textPrimary,
                   onPressed: () => Navigator.of(context).maybePop(),

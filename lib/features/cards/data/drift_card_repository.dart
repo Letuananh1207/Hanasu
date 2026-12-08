@@ -15,7 +15,9 @@ final class DriftCardRepository implements CardRepository {
   $CardEntriesTable get _t => _db.cardEntries;
 
   SimpleSelectStatement<$CardEntriesTable, CardRow> _due(DateTime day) =>
-      _db.select(_t)..where((c) => c.dueDate.isSmallerOrEqualValue(day));
+      _db.select(_t)..where(
+        (c) => c.dueDate.isSmallerOrEqualValue(day) & c.selected.equals(true),
+      );
 
   @override
   Future<List<Card>> dueCards(DateTime day) async =>
@@ -26,7 +28,7 @@ final class DriftCardRepository implements CardRepository {
     final count = _t.ankiNoteId.count();
     final query = _db.selectOnly(_t)
       ..addColumns([count])
-      ..where(_t.dueDate.isSmallerOrEqualValue(day));
+      ..where(_t.dueDate.isSmallerOrEqualValue(day) & _t.selected.equals(true));
     return query.map((r) => r.read(count) ?? 0).watchSingle();
   }
 
@@ -42,28 +44,34 @@ final class DriftCardRepository implements CardRepository {
   Future<void> close() => _db.close();
 
   static Card _toCard(CardRow r) => Card(
-        ankiNoteId: r.ankiNoteId,
-        target: r.target,
-        reading: r.reading,
-        meaningVi: r.meaningVi,
-        situationsVi: (jsonDecode(r.situationsVi) as List).cast<String>(),
-        tier: CardTier.values.byName(r.tier),
-        tier3PassDays: r.tier3PassDays,
-        intervalStep: r.intervalStep,
-        dueDate: r.dueDate,
-        addedOn: r.addedOn,
-      );
+    ankiNoteId: r.ankiNoteId,
+    target: r.target,
+    reading: r.reading,
+    meaningVi: r.meaningVi,
+    situationsVi: (jsonDecode(r.situationsVi) as List).cast<String>(),
+    tier: CardTier.values.byName(r.tier),
+    tier3PassDays: r.tier3PassDays,
+    intervalStep: r.intervalStep,
+    dueDate: r.dueDate,
+    addedOn: r.addedOn,
+    selected: r.selected,
+    readingSource: ReadingSource.values.byName(r.readingSource),
+    readingChoices: (jsonDecode(r.readingChoices) as List).cast<String>(),
+  );
 
   static CardEntriesCompanion _toRow(Card c) => CardEntriesCompanion.insert(
-        ankiNoteId: Value(c.ankiNoteId),
-        target: c.target,
-        reading: c.reading,
-        meaningVi: c.meaningVi,
-        situationsVi: jsonEncode(c.situationsVi),
-        tier: c.tier.name,
-        tier3PassDays: c.tier3PassDays,
-        intervalStep: c.intervalStep,
-        dueDate: c.dueDate,
-        addedOn: c.addedOn,
-      );
+    ankiNoteId: Value(c.ankiNoteId),
+    target: c.target,
+    reading: c.reading,
+    meaningVi: c.meaningVi,
+    situationsVi: jsonEncode(c.situationsVi),
+    tier: c.tier.name,
+    tier3PassDays: c.tier3PassDays,
+    intervalStep: c.intervalStep,
+    dueDate: c.dueDate,
+    addedOn: c.addedOn,
+    selected: Value(c.selected),
+    readingSource: Value(c.readingSource.name),
+    readingChoices: Value(jsonEncode(c.readingChoices)),
+  );
 }

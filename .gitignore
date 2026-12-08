@@ -46,3 +46,6 @@ app.*.map.json
 
 # Gradle build của android/ (flutter build apk)
 /android/build/
+
+# Âm thanh thử nhận giọng — tạo lại bằng python tool/gen_test_audio.py
+/test_assets/audio/

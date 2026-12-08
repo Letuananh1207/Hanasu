@@ -8,14 +8,28 @@ import '../fakes/morph_fixtures.dart';
 /// Tách từ hỏng (máy không có Kuromoji / kênh lỗi) → chỉ còn bộ dự phòng.
 final class _BrokenTokenizer implements MorphTokenizer {
   @override
-  Future<List<MorphToken>> tokenize(String text) async => throw StateError('no tokenizer');
+  Future<List<MorphToken>> tokenize(String text) async =>
+      throw StateError('no tokenizer');
+
+  @override
+  Future<List<String>> readings(String word) async =>
+      throw StateError('no tokenizer');
 }
 
 void main() {
   final matcher = MorphTargetMatcher(FixtureTokenizer());
 
-  Future<String?> hit(String transcript, String target, String reading, {TargetMatcher? m}) async {
-    final span = await (m ?? matcher).find(transcript, target: target, reading: reading);
+  Future<String?> hit(
+    String transcript,
+    String target,
+    String reading, {
+    TargetMatcher? m,
+  }) async {
+    final span = await (m ?? matcher).find(
+      transcript,
+      target: target,
+      reading: reading,
+    );
     return span == null ? null : transcript.substring(span.start, span.end);
   }
 

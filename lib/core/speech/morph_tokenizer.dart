@@ -8,6 +8,7 @@ final class MorphToken {
     required this.baseForm,
     required this.reading,
     required this.start,
+    this.pos = '',
   });
 
   /// Mặt chữ trong câu, vd. `諦め`.
@@ -22,12 +23,18 @@ final class MorphToken {
   /// Vị trí đầu trong câu.
   final int start;
 
+  /// Từ loại 2 mức của IPADIC, vd. `名詞,一般`, `助詞,格助詞`; rỗng = không biết.
+  final String pos;
+
   int get end => start + surface.length;
 }
 
 /// Tách câu tiếng Nhật thành từ (R-CHAM-3). Bản Android: Kuromoji IPADIC qua kênh `hanasu/morph`.
 abstract interface class MorphTokenizer {
   Future<List<MorphToken>> tokenize(String text);
+
+  /// Các cách đọc (katakana) của **nguyên** [word] trong từ điển, hay dùng trước; không có → rỗng (R-VAO-7).
+  Future<List<String>> readings(String word);
 }
 
 /// Kuromoji chạy trong app Android (`MorphChannel.kt`). Lần gọi đầu nạp từ điển (1–3 giây) — gọi [warmUp] sớm.
@@ -53,9 +60,15 @@ final class ChannelMorphTokenizer implements MorphTokenizer {
           baseForm: t['baseForm']! as String,
           reading: t['reading']! as String,
           start: t['start']! as int,
+          pos: t['pos'] as String? ?? '',
         ),
     ];
   }
+
+  @override
+  Future<List<String>> readings(String word) async =>
+      await _channel.invokeListMethod<String>('readings', {'word': word}) ??
+      const [];
 }
 
 /// Bộ tách từ của máy; null = không có (iOS, desktop) → so khớp chỉ dùng bộ dự phòng.

@@ -15,6 +15,8 @@
 //   W-FONT      fontSize: bằng số ngoài lib/core/theme/app_text_styles.dart
 //   W-STRING    chuỗi tiếng Việt viết thẳng (phải qua l10n)
 //   W-LONG      file quá 400 dòng
+//   E-BUILDWAIT build() async của notifier / FutureProvider trong features/ chờ thứ không phải kho dữ liệu (R-TN-4:
+//               chờ dịch vụ ngoài không được chặn màn). Có lý do thật → ghi `// tn-ok: <lý do>` trên dòng đó hoặc ngay trên.
 //
 // Bỏ qua file sinh tự động: lib/l10n/gen/, *.g.dart, *.freezed.dart.
 
@@ -30,7 +32,40 @@ const _rules = <String, String>{
   'W-FONT': 'fontSize viết số — dùng AppTextStyles',
   'W-STRING': 'chuỗi tiếng Việt viết thẳng — dùng AppLocalizations',
   'W-LONG': 'file quá 400 dòng',
+  'E-BUILDWAIT': 'build()/FutureProvider chờ thứ không phải kho dữ liệu — chạy nền, cập nhật sau (R-TN-4)',
 };
+
+/// Đầu một hàm dựng trạng thái màn hình: `build() async {` của notifier, hoặc thân `FutureProvider…((ref) async {`.
+final _buildStart = RegExp(r'(\bbuild\(\)\s*async\s*\{)|(FutureProvider\S*\(\s*\(ref\)\s*async\s*\{)');
+
+/// Được chờ trong build: kho dữ liệu (repository) trên máy.
+final _repoAwait = RegExp(r'await\s+\S*(repo|Repo|Repository|repository)');
+
+/// Dòng `await` không hợp lệ trong các hàm dựng (R-TN-4), 0-based.
+List<int> buildWaits(List<String> lines) {
+  final out = <int>[];
+  var depth = 0;
+  var inBuild = false;
+  for (var i = 0; i < lines.length; i++) {
+    final line = lines[i];
+    if (!inBuild && _buildStart.hasMatch(line)) {
+      inBuild = true;
+      depth = 0;
+    }
+    if (!inBuild) continue;
+    final t = line.trim();
+    final code = t.startsWith('//') ? '' : line;
+    if (code.contains('await ') &&
+        !_repoAwait.hasMatch(code) &&
+        !line.contains('tn-ok:') &&
+        !(i > 0 && lines[i - 1].contains('tn-ok:'))) {
+      out.add(i);
+    }
+    depth += '{'.allMatches(code).length - '}'.allMatches(code).length;
+    if (depth <= 0) inBuild = false;
+  }
+  return out;
+}
 
 const _pkg = 'hanasu';
 final _vi = RegExp(r'[À-ỹĐđ]');
@@ -194,6 +229,11 @@ void main(List<String> args) {
     if (from == null) hits['E-STRUCT']!.add(Hit(f, 1, rel));
     if (lines.length > 400) {
       hits['W-LONG']!.add(Hit(f, 1, '${lines.length} dòng'));
+    }
+    if (rel.startsWith('features/')) {
+      for (final i in buildWaits(lines)) {
+        hits['E-BUILDWAIT']!.add(Hit(f, i + 1, lines[i].trim()));
+      }
     }
     final isColors = rel == 'core/theme/app_colors.dart';
     final isText = rel == 'core/theme/app_text_styles.dart';

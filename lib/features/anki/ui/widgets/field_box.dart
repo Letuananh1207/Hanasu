@@ -44,7 +44,10 @@ class FieldBox extends StatelessWidget {
         children: [for (final v in values) _Chip(v)],
       );
     } else {
-      value = Text(values.first, style: AppTextStyles.body.copyWith(color: AppColors.textPrimary));
+      value = Text(
+        values.first,
+        style: AppTextStyles.body.copyWith(color: AppColors.textPrimary),
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -55,7 +58,10 @@ class FieldBox extends StatelessWidget {
             children: [
               TextSpan(text: label),
               if (optional)
-                TextSpan(text: ' ${l10n.ankiOptional}', style: AppTextStyles.caption),
+                TextSpan(
+                  text: ' ${l10n.ankiOptional}',
+                  style: AppTextStyles.caption,
+                ),
             ],
           ),
         ),
@@ -89,7 +95,7 @@ class FieldBox extends StatelessWidget {
                       Expanded(child: value),
                       const SizedBox(width: AppSpacing.s8),
                       const AppIcon(
-                        AppIconKind.chevronDown,
+                        AppIcons.chevronDown,
                         size: AppSizes.iconHint,
                         color: AppColors.textSecondary,
                       ),
@@ -104,9 +110,15 @@ class FieldBox extends StatelessWidget {
           const SizedBox(height: AppSpacing.s6),
           Row(
             children: [
-              const AppIcon(AppIconKind.warningBold, size: _errorIcon, color: AppColors.textPrimary),
+              const AppIcon(
+                AppIcons.alert,
+                size: _errorIcon,
+                color: AppColors.textPrimary,
+              ),
               const SizedBox(width: AppSpacing.s6),
-              Expanded(child: Text(l10n.ankiFieldRequired, style: AppTextStyles.label)),
+              Expanded(
+                child: Text(l10n.ankiFieldRequired, style: AppTextStyles.label),
+              ),
             ],
           ),
         ],
@@ -131,7 +143,10 @@ class _Chip extends StatelessWidget {
       ),
       child: Center(
         widthFactor: 1,
-        child: Text(text, style: AppTextStyles.caption.copyWith(color: AppColors.textPrimary)),
+        child: Text(
+          text,
+          style: AppTextStyles.caption.copyWith(color: AppColors.textPrimary),
+        ),
       ),
     );
   }

@@ -11,7 +11,7 @@ extension _PracticeView on PracticeNotifier {
     final lastCard = _lastCard;
     return PracticeViewState(
       progress: lastCard ? 1 : _session.progress,
-      promptKind: promptKindFor(card.tier),
+      promptKind: promptKindFor(card),
       prompt: promptFor(card),
       phase: _phase(),
       timeLimited: limit != null,
@@ -38,7 +38,11 @@ extension _PracticeView on PracticeNotifier {
       fault: _fault,
       notHeard: _notHeard,
       noVoice: _noVoice,
+      turn: _turn,
       voiceHelp: _voiceHelp,
+      needSentence: _needSentence,
+      readingChoices: _askReading ? card.readingChoices : const [],
+      readingChosen: _readingChosen,
     );
   }
 

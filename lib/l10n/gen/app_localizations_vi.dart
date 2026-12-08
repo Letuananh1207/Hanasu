@@ -191,7 +191,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get ankiSituationsNote =>
-      'Mỗi dòng trong trường là một tình huống. Thẻ cần ít nhất 3 tình huống mới lên tầng 3; thiếu thì dừng ở tầng 2 — thêm trong Anki, lần mở app sau tự cập nhật.';
+      'Mỗi dòng trong trường là một tình huống. Thiếu tình huống thẻ vẫn lên tầng 3: ít hơn 3 thì dùng xoay vòng, không có thì app hỏi bằng nghĩa và bạn nói một câu. Thêm trong Anki, lần mở app sau tự cập nhật.';
 
   @override
   String get ankiPreviewLabel => 'Thẻ mẫu theo cách ghép này';
@@ -262,7 +262,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get devAnkiSituationsBold => 'ít nhất 3 tình huống';
+  String get devAnkiSituationsBold => 'lên tầng 3';
 
   @override
   String get homeEmptyNote =>
@@ -411,4 +411,98 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get voiceOpenSettings => 'Mở cài đặt giọng đọc';
+
+  @override
+  String get dailyMinutesQuestion => 'Mỗi ngày bạn luyện được bao lâu?';
+
+  @override
+  String dailyMinutesOption(int n) {
+    return '$n phút';
+  }
+
+  @override
+  String dailyMinutesEstimate(int n) {
+    return '≈ $n từ mới mỗi ngày';
+  }
+
+  @override
+  String get dailyMinutesNoNew => 'Chỉ đủ thời gian ôn từ đến hạn';
+
+  @override
+  String get dailyMinutesNextDay => 'Áp dụng từ ngày mai';
+
+  @override
+  String get wordsTitle => 'Từ chờ vào app';
+
+  @override
+  String get wordsTabQueue => 'Đang chờ';
+
+  @override
+  String get wordsTabInApp => 'Đã vào app';
+
+  @override
+  String get wordsTabMissing => 'Thiếu tình huống';
+
+  @override
+  String get wordsQueueIntro =>
+      'Theo thứ tự sẽ vào app. Bỏ chọn từ bạn không cần luyện nói.';
+
+  @override
+  String get wordsInAppIntro =>
+      'Bỏ chọn để thôi luyện từ đó. Tiến độ vẫn giữ, chọn lại là luyện tiếp.';
+
+  @override
+  String get wordsMissingIntro =>
+      'Từ chưa có tình huống, từ sắp cần đến ở trên. Thêm trong Anki, lần mở app sau tự cập nhật.';
+
+  @override
+  String get wordsQueueEmptyTitle => 'Chưa có từ nào chờ';
+
+  @override
+  String get wordsQueueEmptyBody =>
+      'Từ bạn đã nhớ chắc trong Anki (khoảng cách ôn từ 21 ngày) sẽ hiện ở đây.';
+
+  @override
+  String get wordsInAppEmptyTitle => 'Chưa có từ nào vào app';
+
+  @override
+  String get wordsMissingEmptyTitle => 'Từ nào cũng có tình huống';
+
+  @override
+  String get wordsNotConnectedTitle => 'Chưa kết nối Anki';
+
+  @override
+  String get wordsNotConnectedBody =>
+      'Kết nối Anki để thấy những từ sắp vào app.';
+
+  @override
+  String get wordsPickReading => 'Chọn cách đọc';
+
+  @override
+  String get readingPickTitle => 'Chọn cách đọc';
+
+  @override
+  String get readingPickBody =>
+      'Từ này có nhiều cách đọc. Chọn cách bạn học trong Anki — chỉ hỏi một lần.';
+
+  @override
+  String get readingPickCurrent => 'đang dùng tạm';
+
+  @override
+  String get practiceReadingAsk => 'Từ này đọc là';
+
+  @override
+  String get practiceReadingNeeded => 'Chọn cách đọc để sang từ tiếp theo';
+
+  @override
+  String get practiceReadingSaved => 'Đã lưu, lần sau không hỏi nữa';
+
+  @override
+  String get practicePromptNoSituation => 'Nói một câu có từ';
+
+  @override
+  String get practiceNeedSentence => 'Nói thành câu, thêm vài từ nữa';
+
+  @override
+  String get practiceReadingNeededFail => 'Chọn cách đọc để nghe âm mẫu';
 }

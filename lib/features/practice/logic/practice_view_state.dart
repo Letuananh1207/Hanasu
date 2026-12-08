@@ -2,7 +2,13 @@ import '../../../core/speech/speech.dart';
 import 'hints.dart';
 
 /// Đề bài theo tầng (R-CHAM-1): tầng 1–2 nghĩa tiếng Việt, tầng 3 tình huống tiếng Việt.
-enum PromptKind { meaning, situation }
+enum PromptKind {
+  meaning,
+  situation,
+
+  /// Tầng 3 không có tình huống: nghĩa + nói một câu có từ đích và một từ nội dung khác (R-CHAM-1, R-CHAM-14).
+  sentence,
+}
 
 /// Các trạng thái màn Luyện (design/docs/screen_specs.md). Gợi ý đã mở nằm ở [PracticeViewState.hintsOpened].
 enum PracticePhase {
@@ -89,6 +95,10 @@ final class PracticeViewState {
     this.notHeard = false,
     this.noVoice = false,
     this.voiceHelp = false,
+    this.turn = 0,
+    this.needSentence = false,
+    this.readingChoices = const [],
+    this.readingChosen,
   }) : sessionDone = false;
 
   /// Hết phiên (SessionDone, R-PHIEN-2): header với tiến độ đầy + lời kết, nút về Trang chủ.
@@ -111,10 +121,17 @@ final class PracticeViewState {
       notHeard = false,
       noVoice = false,
       voiceHelp = false,
+      turn = 0,
+      needSentence = false,
+      readingChoices = const [],
+      readingChosen = null,
       sessionDone = true;
 
   /// Tiến độ phiên, 0–1.
   final double progress;
+
+  /// Lượt thẻ thứ mấy trong phiên (thẻ chèn lại là lượt mới) — đổi thì màn chạy chuyển động chuyển thẻ.
+  final int turn;
   final PromptKind promptKind;
 
   /// Nghĩa hoặc tình huống tiếng Việt.
@@ -158,6 +175,19 @@ final class PracticeViewState {
 
   /// Hiện hàng "Máy chưa có giọng đọc tiếng Nhật. Cách thêm" (lần trượt đầu trong phiên, R-CHAM-12).
   final bool voiceHelp;
+
+  /// Báo nhẹ "Nói thành câu, thêm vài từ nữa" thay dòng trên mic (TimedNoSituationShort, R-CHAM-14, 3 giây).
+  final bool needSentence;
+
+  /// Thẻ kết quả đạt hỏi cách đọc (PracticeReading*, R-VAO-7): các cách đọc để chọn; rỗng = không hỏi.
+  final List<String> readingChoices;
+
+  /// Cách vừa chọn (PracticeReadingChosen); null = chưa chọn → không tự chuyển thẻ, mic tắt.
+  final String? readingChosen;
+
+  /// Đang chờ người học chọn cách đọc.
+  bool get awaitingReading =>
+      readingChoices.isNotEmpty && readingChosen == null;
 
   /// Hết phiên (SessionDone).
   final bool sessionDone;

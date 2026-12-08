@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/motion.dart';
 import '../../../../l10n/gen/app_localizations.dart';
 import '../../logic/hints.dart';
 
@@ -73,6 +74,9 @@ class _HintRow extends StatelessWidget {
   final Widget child;
   final bool last;
 
+  /// Mở một mức gợi ý: mờ chéo (design Motion #7).
+  static const _fade = Duration(milliseconds: 200);
+
   /// Độ mờ nhãn của mức chưa mở.
   static const _lockedOpacity = 0.6;
 
@@ -88,26 +92,34 @@ class _HintRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Opacity(
+          AnimatedOpacity(
             opacity: open ? 1 : _lockedOpacity,
+            duration: _fade,
             child: Text(label, style: AppTextStyles.caption),
           ),
           const SizedBox(width: AppSpacing.s12),
-          if (open)
-            Flexible(child: child)
-          else
-            Semantics(
-              container: true,
-              label: AppLocalizations.of(context).hintLocked,
-              child: Container(
-                width: AppSpacing.s32,
-                height: AppSpacing.s8,
-                decoration: BoxDecoration(
-                  color: AppColors.track,
-                  borderRadius: BorderRadius.circular(AppRadius.pill),
-                ),
-              ),
+          // Mở: vạch xám mờ đi, chữ mờ vào tại chỗ 200 ms (design Motion #7).
+          Flexible(
+            child: FadeSwitcher(
+              duration: _fade,
+              alignment: Alignment.centerRight,
+              child: open
+                  ? KeyedSubtree(key: const ValueKey(true), child: child)
+                  : Semantics(
+                      key: const ValueKey(false),
+                      container: true,
+                      label: AppLocalizations.of(context).hintLocked,
+                      child: Container(
+                        width: AppSpacing.s32,
+                        height: AppSpacing.s8,
+                        decoration: BoxDecoration(
+                          color: AppColors.track,
+                          borderRadius: BorderRadius.circular(AppRadius.pill),
+                        ),
+                      ),
+                    ),
             ),
+          ),
         ],
       ),
     );

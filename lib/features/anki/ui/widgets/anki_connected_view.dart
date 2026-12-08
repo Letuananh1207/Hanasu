@@ -29,12 +29,18 @@ class AnkiConnectedView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final line = AppTextStyles.body.copyWith(color: AppColors.textPrimary, height: 1.5);
+    final line = AppTextStyles.body.copyWith(
+      color: AppColors.textPrimary,
+      height: 1.5,
+    );
     final dim = AppTextStyles.body.copyWith(height: 1.5);
     return AppSheetBody(
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: AppSpacing.s4, bottom: AppSpacing.s8),
+          padding: const EdgeInsets.only(
+            top: AppSpacing.s4,
+            bottom: AppSpacing.s8,
+          ),
           child: Row(
             children: [
               Container(
@@ -45,7 +51,11 @@ class AnkiConnectedView extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: const Center(
-                  child: AppIcon(AppIconKind.tick, size: _tickSize, color: AppColors.onPrimary),
+                  child: AppIcon(
+                    AppIcons.check,
+                    size: _tickSize,
+                    color: AppColors.onPrimary,
+                  ),
                 ),
               ),
               const SizedBox(width: AppSpacing.s8),
@@ -59,11 +69,19 @@ class AnkiConnectedView extends StatelessWidget {
           onAction: onChangeDecks,
           lines: [
             for (final d in state.config.deckNames)
-              Text.rich(TextSpan(style: line, children: [
-                TextSpan(text: d),
-                if (state.parentDecks.contains(d))
-                  TextSpan(text: ' ${l10n.ankiIncludesChildren}', style: dim),
-              ])),
+              Text.rich(
+                TextSpan(
+                  style: line,
+                  children: [
+                    TextSpan(text: d),
+                    if (state.parentDecks.contains(d))
+                      TextSpan(
+                        text: ' ${l10n.ankiIncludesChildren}',
+                        style: dim,
+                      ),
+                  ],
+                ),
+              ),
           ],
         ),
         _Block(
@@ -72,20 +90,26 @@ class AnkiConnectedView extends StatelessWidget {
           onAction: onChangeMapping,
           lines: [
             for (final t in state.noteTypes)
-              Text.rich(TextSpan(style: line, children: [
-                TextSpan(text: t.name),
+              Text.rich(
                 TextSpan(
-                  text: switch (state.config.mappings[t.id]) {
-                    final m? => ' · ${[m.target, m.meaningVi, ?m.reading, ...m.situations].join(', ')}',
-                    null => ' · ${l10n.ankiNoteTypeUnmapped}',
-                  },
-                  style: dim,
+                  style: line,
+                  children: [
+                    TextSpan(text: t.name),
+                    TextSpan(
+                      text: switch (state.config.mappings[t.id]) {
+                        final m? =>
+                          ' · ${[m.target, m.meaningVi, ?m.reading, ...m.situations].join(', ')}',
+                        null => ' · ${l10n.ankiNoteTypeUnmapped}',
+                      },
+                      style: dim,
+                    ),
+                  ],
                 ),
-              ])),
+              ),
           ],
         ),
-        _Info(icon: AppIconKind.sync, text: l10n.ankiAutoSync),
-        _Info(icon: AppIconKind.cards, text: l10n.ankiMatureOnly),
+        _Info(icon: AppIcons.sync, text: l10n.ankiAutoSync),
+        _Info(icon: AppIcons.cards, text: l10n.ankiMatureOnly),
       ],
     );
   }
@@ -119,7 +143,12 @@ class _Block extends StatelessWidget {
               Expanded(
                 child: Semantics(
                   header: true,
-                  child: Text(heading, style: AppTextStyles.label.copyWith(color: AppColors.textSecondary)),
+                  child: Text(
+                    heading,
+                    style: AppTextStyles.label.copyWith(
+                      color: AppColors.textSecondary,
+                    ),
+                  ),
                 ),
               ),
               TextLinkButton(label: action, onPressed: onAction, strong: true),
@@ -135,7 +164,7 @@ class _Block extends StatelessWidget {
 class _Info extends StatelessWidget {
   const _Info({required this.icon, required this.text});
 
-  final AppIconKind icon;
+  final AppIcons icon;
   final String text;
 
   @override
@@ -145,10 +174,16 @@ class _Info extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 1),
-          child: AppIcon(icon, size: AppSizes.iconHint, color: AppColors.textSecondary),
+          child: AppIcon(
+            icon,
+            size: AppSizes.iconHint,
+            color: AppColors.textSecondary,
+          ),
         ),
         const SizedBox(width: AppSpacing.s10),
-        Expanded(child: Text(text, style: AppTextStyles.caption.copyWith(height: 1.5))),
+        Expanded(
+          child: Text(text, style: AppTextStyles.caption.copyWith(height: 1.5)),
+        ),
       ],
     );
   }

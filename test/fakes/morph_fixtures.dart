@@ -66,24 +66,18 @@ const kuromojiOutput = <String, List<MorphToken>>{
     MorphToken(surface: 'た', baseForm: 'た', reading: 'タ', start: 23),
     MorphToken(surface: '。', baseForm: '。', reading: '。', start: 24),
   ],
-  '今日': [
-    MorphToken(surface: '今日', baseForm: '今日', reading: 'キョウ', start: 0),
-  ],
+  '今日': [MorphToken(surface: '今日', baseForm: '今日', reading: 'キョウ', start: 0)],
   'きょうは暑い': [
     MorphToken(surface: 'きょう', baseForm: 'きょう', reading: 'キョウ', start: 0),
     MorphToken(surface: 'は', baseForm: 'は', reading: 'ハ', start: 3),
     MorphToken(surface: '暑い', baseForm: '暑い', reading: 'アツイ', start: 4),
   ],
-  '暑い': [
-    MorphToken(surface: '暑い', baseForm: '暑い', reading: 'アツイ', start: 0),
-  ],
+  '暑い': [MorphToken(surface: '暑い', baseForm: '暑い', reading: 'アツイ', start: 0)],
   'あつかった': [
     MorphToken(surface: 'あつかっ', baseForm: 'あつい', reading: 'アツカッ', start: 0),
     MorphToken(surface: 'た', baseForm: 'た', reading: 'タ', start: 4),
   ],
-  '学校': [
-    MorphToken(surface: '学校', baseForm: '学校', reading: 'ガッコウ', start: 0),
-  ],
+  '学校': [MorphToken(surface: '学校', baseForm: '学校', reading: 'ガッコウ', start: 0)],
   'がっこうに行った': [
     MorphToken(surface: 'がっ', baseForm: 'がる', reading: 'ガッ', start: 0),
     MorphToken(surface: 'こう', baseForm: 'こう', reading: 'コウ', start: 2),
@@ -99,9 +93,7 @@ const kuromojiOutput = <String, List<MorphToken>>{
     MorphToken(surface: 'ちゃっ', baseForm: 'ちゃう', reading: 'チャッ', start: 2),
     MorphToken(surface: 'た', baseForm: 'た', reading: 'タ', start: 5),
   ],
-  '書く': [
-    MorphToken(surface: '書く', baseForm: '書く', reading: 'カク', start: 0),
-  ],
+  '書く': [MorphToken(surface: '書く', baseForm: '書く', reading: 'カク', start: 0)],
   '書いた': [
     MorphToken(surface: '書い', baseForm: '書く', reading: 'カイ', start: 0),
     MorphToken(surface: 'た', baseForm: 'た', reading: 'タ', start: 2),
@@ -127,9 +119,108 @@ const kuromojiOutput = <String, List<MorphToken>>{
     MorphToken(surface: 'し', baseForm: 'する', reading: 'シ', start: 5),
     MorphToken(surface: 'た', baseForm: 'た', reading: 'タ', start: 6),
   ],
-  'キョウ': [
-    MorphToken(surface: 'キョウ', baseForm: '*', reading: '*', start: 0),
+  'チャンス': [
+    MorphToken(
+      surface: 'チャンス',
+      baseForm: 'チャンス',
+      reading: 'チャンス',
+      start: 0,
+      pos: '名詞,一般',
+    ),
   ],
+  'チャンスだ': [
+    MorphToken(
+      surface: 'チャンス',
+      baseForm: 'チャンス',
+      reading: 'チャンス',
+      start: 0,
+      pos: '名詞,一般',
+    ),
+    MorphToken(
+      surface: 'だ',
+      baseForm: 'だ',
+      reading: 'ダ',
+      start: 4,
+      pos: '助動詞,*',
+    ),
+  ],
+  'チャンスだよね': [
+    MorphToken(
+      surface: 'チャンス',
+      baseForm: 'チャンス',
+      reading: 'チャンス',
+      start: 0,
+      pos: '名詞,一般',
+    ),
+    MorphToken(
+      surface: 'だ',
+      baseForm: 'だ',
+      reading: 'ダ',
+      start: 4,
+      pos: '助動詞,*',
+    ),
+    MorphToken(
+      surface: 'よ',
+      baseForm: 'よ',
+      reading: 'ヨ',
+      start: 5,
+      pos: '助詞,終助詞',
+    ),
+    MorphToken(
+      surface: 'ね',
+      baseForm: 'ね',
+      reading: 'ネ',
+      start: 6,
+      pos: '助詞,終助詞',
+    ),
+  ],
+  'いいチャンスがあった': [
+    MorphToken(
+      surface: 'いい',
+      baseForm: 'いい',
+      reading: 'イイ',
+      start: 0,
+      pos: '形容詞,自立',
+    ),
+    MorphToken(
+      surface: 'チャンス',
+      baseForm: 'チャンス',
+      reading: 'チャンス',
+      start: 2,
+      pos: '名詞,一般',
+    ),
+    MorphToken(
+      surface: 'が',
+      baseForm: 'が',
+      reading: 'ガ',
+      start: 6,
+      pos: '助詞,格助詞',
+    ),
+    MorphToken(
+      surface: 'あっ',
+      baseForm: 'ある',
+      reading: 'アッ',
+      start: 7,
+      pos: '動詞,自立',
+    ),
+    MorphToken(
+      surface: 'た',
+      baseForm: 'た',
+      reading: 'タ',
+      start: 9,
+      pos: '助動詞,*',
+    ),
+  ],
+  'キョウ': [MorphToken(surface: 'キョウ', baseForm: '*', reading: '*', start: 0)],
+};
+
+/// Cách đọc nguyên từ trong từ điển IPADIC (đã lọc như `MorphChannel.readings`, chạy trên máy dev 2026-12-08).
+const kuromojiReadings = <String, List<String>>{
+  '今日': ['キョウ', 'コンニチ'],
+  '金': ['キン', 'カネ'],
+  '上手': ['ジョウズ', 'ウワテ', 'カミテ'],
+  '休憩': ['キュウケイ'],
+  '諦める': ['アキラメル'],
 };
 
 /// Tách từ giả: trả đúng đầu ra Kuromoji đã chép; câu chưa chép → lỗi (để test lộ ra thiếu dữ liệu).
@@ -143,4 +234,8 @@ final class FixtureTokenizer implements MorphTokenizer {
     if (tokens == null) throw StateError('Chưa có đầu ra Kuromoji cho "$text"');
     return tokens;
   }
+
+  @override
+  Future<List<String>> readings(String word) async =>
+      kuromojiReadings[word] ?? const [];
 }

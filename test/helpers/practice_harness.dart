@@ -3,6 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hanasu/core/speech/speech.dart';
 import 'package:hanasu/core/speech/stt_log_repository.dart';
 import 'package:hanasu/core/utils/clock.dart';
+import 'package:hanasu/core/utils/haptics.dart';
+import 'package:hanasu/features/budget/data/budget_repository.dart';
 import 'package:hanasu/features/cards/data/card_repository.dart';
 import 'package:hanasu/features/cards/data/models/card.dart';
 import 'package:hanasu/features/practice/data/kanji_radicals.dart';
@@ -23,15 +25,20 @@ class Harness {
   final voice = FakeVoice();
   final log = InMemorySttLogRepository();
   final system = FakeSpeechSystem();
+  final haptics = FakeHaptics();
+  final budget = InMemoryBudgetRepository();
+  final clock = FakeClock(DateTime(2026, 12, 1, 10));
 
   Future<void> start() async {
     await tester.pumpApp(
       const PracticeScreen(),
       overrides: [
         cardRepositoryProvider.overrideWithValue(repo),
-        clockProvider.overrideWithValue(FakeClock(DateTime(2026, 12, 1, 10))),
+        clockProvider.overrideWithValue(clock),
+        budgetRepositoryProvider.overrideWithValue(budget),
         speechRecognizerProvider.overrideWithValue(speech),
         speechSystemProvider.overrideWithValue(system),
+        hapticsProvider.overrideWithValue(haptics),
         targetMatcherProvider.overrideWithValue(FakeMatcher()),
         modelVoiceProvider.overrideWithValue(voice),
         sttLogRepositoryProvider.overrideWithValue(log),
@@ -62,4 +69,3 @@ class Harness {
   Future<Card> stored(int id) async =>
       (await repo.all()).firstWhere((c) => c.ankiNoteId == id);
 }
-

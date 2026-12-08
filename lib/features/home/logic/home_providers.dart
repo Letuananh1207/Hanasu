@@ -12,9 +12,9 @@ final _dueCountStreamProvider = StreamProvider.autoDispose<int>((ref) {
 
 /// Số từ cần nói hôm nay (Trang chủ, R-PHIEN-4, R-PHIEN-6) = thẻ đến hạn, kể cả thẻ tốt nghiệp đến lịch kiểm tra lại
 /// và từ mới vào app hôm nay (vào là đến hạn ngay). Thẻ được ghi lịch mới ngay sau lần thử đầu → số giảm dần trong
-/// phiên; thẻ chèn lại không làm tăng số.
-final dueTodayCountProvider = Provider.autoDispose<int>(
-  (ref) => ref.watch(_dueCountStreamProvider).value ?? 0,
+/// phiên; thẻ chèn lại không làm tăng số. null = đang đọc (R-TN-3: chưa đọc xong không hiện "0").
+final dueTodayCountProvider = Provider.autoDispose<int?>(
+  (ref) => ref.watch(_dueCountStreamProvider).value,
 );
 
 /// Trạng thái Trang chủ (thiết kế 2026-12-08.2).
@@ -45,7 +45,8 @@ final homeViewProvider = Provider.autoDispose<HomeView>((ref) {
     SyncPhase.notConfigured => HomeView.notConnected,
     SyncPhase.syncing when status.firstSync => HomeView.syncing,
     // Chưa biết có thẻ hay không → coi như có, tránh nháy màn lỗi.
-    SyncPhase.failed when !(ref.watch(_hasCardsProvider).value ?? true) => HomeView.readError,
+    SyncPhase.failed when !(ref.watch(_hasCardsProvider).value ?? true) =>
+      HomeView.readError,
     _ => HomeView.words,
   };
 });

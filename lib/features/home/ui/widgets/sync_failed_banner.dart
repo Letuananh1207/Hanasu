@@ -16,7 +16,12 @@ class SyncFailedBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.s20, 0, AppSpacing.s20, AppSpacing.s34),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.s20,
+        0,
+        AppSpacing.s20,
+        AppSpacing.s34,
+      ),
       child: Semantics(
         button: true,
         child: Material(
@@ -37,7 +42,7 @@ class SyncFailedBanner extends StatelessWidget {
                 child: Row(
                   children: [
                     const AppIcon(
-                      AppIconKind.warning,
+                      AppIcons.alert,
                       size: AppSizes.iconHint,
                       color: AppColors.textPrimary,
                     ),
@@ -53,7 +58,7 @@ class SyncFailedBanner extends StatelessWidget {
                     ),
                     const SizedBox(width: AppSpacing.s10),
                     const AppIcon(
-                      AppIconKind.chevronRight,
+                      AppIcons.chevronRight,
                       size: AppSizes.iconHint,
                       color: AppColors.textSecondary,
                     ),

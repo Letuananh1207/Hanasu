@@ -26,16 +26,15 @@ FakeAnkiNote fakeNote(
   String deck = 'N2',
   int intervalDays = 30,
   int noteTypeId = 100,
-}) =>
-    FakeAnkiNote(
-      RawAnkiNote(
-        noteId: id,
-        noteTypeId: noteTypeId,
-        fields: [target, reading, meaning, situations],
-      ),
-      deck: deck,
-      intervalDays: intervalDays,
-    );
+}) => FakeAnkiNote(
+  RawAnkiNote(
+    noteId: id,
+    noteTypeId: noteTypeId,
+    fields: [target, reading, meaning, situations],
+  ),
+  deck: deck,
+  intervalDays: intervalDays,
+);
 
 final class FakeAnkiSource implements AnkiSource {
   FakeAnkiSource({
@@ -60,8 +59,8 @@ final class FakeAnkiSource implements AnkiSource {
   int storeOpened = 0;
   int settingsOpened = 0;
 
-  /// Ngưỡng interval của lần gọi [matureNotes] gần nhất.
-  int? lastMinInterval;
+  /// Ngưỡng interval của các lần gọi [matureNotes] (lần đầu: điều kiện vào app; sau: xếp nấc khoảng ôn).
+  final minIntervals = <int>[];
 
   @override
   Future<AnkiAccess> access() async => accessState;
@@ -77,8 +76,8 @@ final class FakeAnkiSource implements AnkiSource {
     if (throwOnRead) throw Exception('AnkiDroid lỗi');
     return deckList ??
         [
-        for (final (i, name) in notes.map((n) => n.deck).toSet().indexed)
-          AnkiDeck(id: i, name: name),
+          for (final (i, name) in notes.map((n) => n.deck).toSet().indexed)
+            AnkiDeck(id: i, name: name),
         ];
   }
 
@@ -94,10 +93,11 @@ final class FakeAnkiSource implements AnkiSource {
     required int minIntervalDays,
   }) async {
     if (throwOnRead) throw Exception('AnkiDroid lỗi');
-    lastMinInterval = minIntervalDays;
+    minIntervals.add(minIntervalDays);
     return [
       for (final n in notes)
-        if (_inDecks(n.deck, deckNames) && n.intervalDays >= minIntervalDays) n.raw,
+        if (_inDecks(n.deck, deckNames) && n.intervalDays >= minIntervalDays)
+          n.raw,
     ];
   }
 

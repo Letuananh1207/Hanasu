@@ -442,10 +442,10 @@ abstract class AppLocalizations {
   /// **'Cần chọn trường cho mục này'**
   String get ankiFieldRequired;
 
-  /// Ghi chú dưới ô Tình huống; cụm "ít nhất 3 tình huống" in đậm (R-TANG-8, R-VAO-6) (AnkiMapping*).
+  /// Ghi chú dưới ô Tình huống; cụm "lên tầng 3" in đậm (R-TANG-8, R-VAO-6) (AnkiMapping*).
   ///
   /// In vi, this message translates to:
-  /// **'Mỗi dòng trong trường là một tình huống. Thẻ cần ít nhất 3 tình huống mới lên tầng 3; thiếu thì dừng ở tầng 2 — thêm trong Anki, lần mở app sau tự cập nhật.'**
+  /// **'Mỗi dòng trong trường là một tình huống. Thiếu tình huống thẻ vẫn lên tầng 3: ít hơn 3 thì dùng xoay vòng, không có thì app hỏi bằng nghĩa và bạn nói một câu. Thêm trong Anki, lần mở app sau tự cập nhật.'**
   String get ankiSituationsNote;
 
   /// Nhãn thẻ mẫu (AnkiMapping, AnkiMappingMulti).
@@ -559,7 +559,7 @@ abstract class AppLocalizations {
   /// Cụm in đậm trong ankiSituationsNote — phải trùng nguyên văn một đoạn của ankiSituationsNote (thiết kế không có khoá riêng).
   ///
   /// In vi, this message translates to:
-  /// **'ít nhất 3 tình huống'**
+  /// **'lên tầng 3'**
   String get devAnkiSituationsBold;
 
   /// Câu dưới số 0 ở Trang chủ (HomeEmpty), R-VAO-1.
@@ -837,6 +837,174 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Mở cài đặt giọng đọc'**
   String get voiceOpenSettings;
+
+  /// Câu hỏi phần phút luyện mỗi ngày trong khay Cài đặt (SettingsMinutes*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi ngày bạn luyện được bao lâu?'**
+  String get dailyMinutesQuestion;
+
+  /// Nút chọn phút (10/15/20/30/45/60) trong khay Cài đặt.
+  ///
+  /// In vi, this message translates to:
+  /// **'{n} phút'**
+  String dailyMinutesOption(int n);
+
+  /// Dòng ước lượng dưới nút chọn phút khi N ≥ 1 (R-NGAN-2).
+  ///
+  /// In vi, this message translates to:
+  /// **'≈ {n} từ mới mỗi ngày'**
+  String dailyMinutesEstimate(int n);
+
+  /// Dòng ước lượng khi N = 0 (SettingsMinutesNoNew).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ đủ thời gian ôn từ đến hạn'**
+  String get dailyMinutesNoNew;
+
+  /// Thêm sau dòng ước lượng khi vừa đổi số phút (R-NGAN-1, SettingsMinutesChanged).
+  ///
+  /// In vi, this message translates to:
+  /// **'Áp dụng từ ngày mai'**
+  String get dailyMinutesNextDay;
+
+  /// Tiêu đề khay danh sách từ; nhãn dòng trong khay Cài đặt (SettingsWords, Words*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ chờ vào app'**
+  String get wordsTitle;
+
+  /// Tab từ chờ vào app (Words*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang chờ'**
+  String get wordsTabQueue;
+
+  /// Tab từ đã vào app (WordsInApp).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã vào app'**
+  String get wordsTabInApp;
+
+  /// Tab / mục lọc thẻ chưa có tình huống (WordsMissing*, R-VAO-9).
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiếu tình huống'**
+  String get wordsTabMissing;
+
+  /// Dòng hướng dẫn tab Đang chờ.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo thứ tự sẽ vào app. Bỏ chọn từ bạn không cần luyện nói.'**
+  String get wordsQueueIntro;
+
+  /// Dòng hướng dẫn tab Đã vào app (R-VAO-8).
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ chọn để thôi luyện từ đó. Tiến độ vẫn giữ, chọn lại là luyện tiếp.'**
+  String get wordsInAppIntro;
+
+  /// Dòng hướng dẫn tab Thiếu tình huống (R-VAO-9).
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ chưa có tình huống, từ sắp cần đến ở trên. Thêm trong Anki, lần mở app sau tự cập nhật.'**
+  String get wordsMissingIntro;
+
+  /// Tiêu đề trống tab Đang chờ (WordsQueueEmpty).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có từ nào chờ'**
+  String get wordsQueueEmptyTitle;
+
+  /// Mô tả trống tab Đang chờ.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ bạn đã nhớ chắc trong Anki (khoảng cách ôn từ 21 ngày) sẽ hiện ở đây.'**
+  String get wordsQueueEmptyBody;
+
+  /// Tiêu đề trống tab Đã vào app.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có từ nào vào app'**
+  String get wordsInAppEmptyTitle;
+
+  /// Tiêu đề trống tab Thiếu tình huống (WordsMissingEmpty).
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ nào cũng có tình huống'**
+  String get wordsMissingEmptyTitle;
+
+  /// Tiêu đề khay Từ chờ vào app khi chưa kết nối (WordsNotConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối Anki'**
+  String get wordsNotConnectedTitle;
+
+  /// Mô tả (WordsNotConnected).
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết nối Anki để thấy những từ sắp vào app.'**
+  String get wordsNotConnectedBody;
+
+  /// Nút chữ trên dòng từ có nhiều cách đọc chưa chọn (Words*, R-VAO-7).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn cách đọc'**
+  String get wordsPickReading;
+
+  /// Tiêu đề khay con chọn cách đọc (WordsReadingPick).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn cách đọc'**
+  String get readingPickTitle;
+
+  /// Mô tả khay con chọn cách đọc.
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ này có nhiều cách đọc. Chọn cách bạn học trong Anki — chỉ hỏi một lần.'**
+  String get readingPickBody;
+
+  /// Nhãn cạnh cách đọc app đang tạm dùng (WordsReadingPick).
+  ///
+  /// In vi, this message translates to:
+  /// **'đang dùng tạm'**
+  String get readingPickCurrent;
+
+  /// Nhãn trên nút chọn cách đọc ở thẻ kết quả (PracticeReading*).
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ này đọc là'**
+  String get practiceReadingAsk;
+
+  /// Dòng trên mic khi chờ chọn cách đọc (PracticeReadingAsk).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn cách đọc để sang từ tiếp theo'**
+  String get practiceReadingNeeded;
+
+  /// Dòng dưới nút chọn sau khi chọn (PracticeReadingChosen).
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu, lần sau không hỏi nữa'**
+  String get practiceReadingSaved;
+
+  /// Nhãn đề tầng 3 khi thẻ không có tình huống, dưới là nghĩa (TimedNoSituation*, R-CHAM-1).
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói một câu có từ'**
+  String get practicePromptNoSituation;
+
+  /// Báo nhẹ trên mic khi mới nói mỗi từ đích, còn giờ (TimedNoSituationShort, R-CHAM-14).
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói thành câu, thêm vài từ nữa'**
+  String get practiceNeedSentence;
+
+  /// Dòng trên mic khi trượt và đang chờ chọn cách đọc, trước khi phát âm mẫu (FailReadingAsk*, R-VAO-7).
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn cách đọc để nghe âm mẫu'**
+  String get practiceReadingNeededFail;
 }
 
 class _AppLocalizationsDelegate

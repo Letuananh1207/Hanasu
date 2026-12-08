@@ -23,21 +23,20 @@ Future<void> showFieldPicker(
   required bool multiple,
   required ValueChanged<List<String>> onDone,
   String? hint,
-}) =>
-    showAppSheet<void>(
-      context,
-      height: AppSheetHeight.child,
-      builder: (_) => FieldPickerSheet(
-        title: title,
-        noteTypeName: noteTypeName,
-        type: type,
-        sample: sample,
-        selected: selected,
-        multiple: multiple,
-        hint: hint,
-        onDone: onDone,
-      ),
-    );
+}) => showAppSheet<void>(
+  context,
+  height: AppSheetHeight.child,
+  builder: (_) => FieldPickerSheet(
+    title: title,
+    noteTypeName: noteTypeName,
+    type: type,
+    sample: sample,
+    selected: selected,
+    multiple: multiple,
+    hint: hint,
+    onDone: onDone,
+  ),
+);
 
 class FieldPickerSheet extends StatefulWidget {
   const FieldPickerSheet({
@@ -70,7 +69,11 @@ class _FieldPickerSheetState extends State<FieldPickerSheet> {
 
   void _tap(String field) {
     if (widget.multiple) {
-      setState(() => _picked.contains(field) ? _picked.remove(field) : _picked.add(field));
+      setState(
+        () => _picked.contains(field)
+            ? _picked.remove(field)
+            : _picked.add(field),
+      );
       return;
     }
     widget.onDone(_picked.contains(field) ? const [] : [field]);
@@ -82,8 +85,10 @@ class _FieldPickerSheetState extends State<FieldPickerSheet> {
     final l10n = AppLocalizations.of(context);
     final sample = widget.sample;
     // Giữ thứ tự trường như note type khi chọn nhiều.
-    List<String> ordered() =>
-        [for (final f in widget.type.fieldNames) if (_picked.contains(f)) f];
+    List<String> ordered() => [
+      for (final f in widget.type.fieldNames)
+        if (_picked.contains(f)) f,
+    ];
     return AppSheetFrame(
       title: widget.title,
       subtitle: l10n.ankiNoteType(widget.noteTypeName),
@@ -100,7 +105,9 @@ class _FieldPickerSheetState extends State<FieldPickerSheet> {
                   title: f,
                   minHeight: _fieldRowHeight,
                   subtitleEllipsis: true,
-                  subtitle: switch (sample == null ? '' : sampleValue(sample, widget.type, f)) {
+                  subtitle: switch (sample == null
+                      ? ''
+                      : sampleValue(sample, widget.type, f)) {
                     '' => l10n.ankiFieldEmptySample,
                     final v => v,
                   },

@@ -19,7 +19,10 @@ class AnkiDecksView extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return AppSheetBody(
       children: [
-        Text(l10n.ankiDecksIntro, style: AppTextStyles.body.copyWith(height: 1.5)),
+        Text(
+          l10n.ankiDecksIntro,
+          style: AppTextStyles.body.copyWith(height: 1.5),
+        ),
         Semantics(
           label: l10n.ankiDecksHeading,
           container: true,
@@ -33,8 +36,8 @@ class AnkiDecksView extends StatelessWidget {
                   state: state.selected.contains(d.name)
                       ? CheckState.on
                       : state.isIncluded(d.name)
-                          ? CheckState.inherited
-                          : CheckState.off,
+                      ? CheckState.inherited
+                      : CheckState.off,
                   subtitle: state.selected.contains(d.name) && d.childCount > 0
                       ? l10n.ankiDeckChildren(d.childCount)
                       : null,

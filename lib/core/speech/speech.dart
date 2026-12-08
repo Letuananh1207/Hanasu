@@ -40,6 +40,10 @@ abstract interface class SpeechRecognizer {
 
   /// Huỷ lần nghe đang chạy (hết giờ giữa chừng), bỏ kết quả.
   Future<void> cancel();
+
+  /// Âm lượng thật lúc đang nghe, 0 (im lặng) … 1 (to) — vòng ngoài nút mic co giãn theo (design Motion #4).
+  /// Về 0 khi thả / huỷ.
+  Stream<double> get soundLevel;
 }
 
 /// Vị trí từ đích trong câu nghe được (chỉ số ký tự, [end] không tính).
@@ -53,6 +57,9 @@ abstract interface class TargetMatcher {
     required String target,
     required String reading,
   });
+
+  /// Câu có thêm ít nhất một từ nội dung ngoài đoạn từ đích [span] (R-CHAM-14: tầng 3 không có tình huống).
+  Future<bool> hasOtherContentWord(String transcript, MatchSpan span);
 }
 
 /// Phát âm mẫu từ đích (R-TANG-4). Bản thật: `TtsModelVoice`.
@@ -87,6 +94,10 @@ abstract interface class SpeechSystem {
 
   /// Cài đặt nhận giọng nói của máy (SttMissing).
   Future<void> openRecognizerSettings();
+
+  /// Máy đã chọn một dịch vụ nhận giọng nói dùng được (L-3). Không chọn → mọi lần nghe đều lỗi (SttMissing).
+  /// Không biết chắc (máy không trả lời) → `true`, để lúc nghe mới kết luận.
+  Future<bool> recognizerSelected();
 
   /// Cài đặt chuyển văn bản thành giọng nói (VoiceMissing).
   Future<void> openVoiceSettings();

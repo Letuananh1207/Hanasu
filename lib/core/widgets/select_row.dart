@@ -66,7 +66,9 @@ class SelectRow extends StatelessWidget {
                     Text(
                       title,
                       style: AppTextStyles.body.copyWith(
-                        color: inherited ? AppColors.textSecondary : AppColors.textPrimary,
+                        color: inherited
+                            ? AppColors.textSecondary
+                            : AppColors.textPrimary,
                       ),
                     ),
                     if (subtitle != null) ...[
@@ -75,7 +77,9 @@ class SelectRow extends StatelessWidget {
                         subtitle!,
                         style: AppTextStyles.caption,
                         maxLines: subtitleEllipsis ? 1 : null,
-                        overflow: subtitleEllipsis ? TextOverflow.ellipsis : null,
+                        overflow: subtitleEllipsis
+                            ? TextOverflow.ellipsis
+                            : null,
                       ),
                     ],
                   ],
@@ -116,9 +120,11 @@ class CheckDot extends StatelessWidget {
           ? null
           : Center(
               child: AppIcon(
-                AppIconKind.tick,
+                AppIcons.check,
                 size: _tickSize,
-                color: state == CheckState.on ? AppColors.onPrimary : AppColors.textSecondary,
+                color: state == CheckState.on
+                    ? AppColors.onPrimary
+                    : AppColors.textSecondary,
               ),
             ),
     );

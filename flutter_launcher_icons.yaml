@@ -1,0 +1,12 @@
+# Icon ứng dụng (design 2026-12-08.6, artboard AppIcon). Ảnh gốc: python tool/make_branding.py
+# Sinh lại: dart run flutter_launcher_icons
+flutter_launcher_icons:
+  image_path: assets/branding/app_icon_1024.png
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  adaptive_icon_background: "#1A1A1A"
+  adaptive_icon_foreground: assets/branding/app_icon_foreground.png
+  adaptive_icon_monochrome: assets/branding/app_icon_monochrome.png
+  # Ảnh lớp trước đã dựng đúng khung 108 dp (chữ trong vùng an toàn 66 dp) → không thu nhỏ thêm.
+  adaptive_icon_foreground_inset: 0

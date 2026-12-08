@@ -15,6 +15,8 @@ final class SttSpeechRecognizer implements SpeechRecognizer {
     required SpeechSystem system,
     SpeechToText? stt,
     this.finalWait = defaultFinalWait,
+    this.checkWait = defaultCheckWait,
+    this.onMicLive,
   }) : _system = system,
        _stt = stt ?? SpeechToText();
 
@@ -33,10 +35,35 @@ final class SttSpeechRecognizer implements SpeechRecognizer {
 
   final Duration finalWait;
 
+  /// Kiểm ngôn ngữ chờ dịch vụ tối đa ngần này (L-1: gói `speech_to_text` trên Android ≥ 13 có lúc không trả lời).
+  static const defaultCheckWait = Duration(seconds: 2);
+
+  final Duration checkWait;
+
+  /// Gọi một lần mỗi lần nghe, khi micro gửi về mức âm thanh đầu tiên (đã thật sự thu âm) — mốc đo R-TN-5.
+  final void Function()? onMicLive;
+
   /// Giữ mic lâu nhất (máy tự dừng nếu im lặng lâu hơn).
   static const maxListen = Duration(minutes: 1);
 
   final SpeechToText _stt;
+
+  final _levels = StreamController<double>.broadcast();
+
+  @override
+  Stream<double> get soundLevel => _levels.stream;
+
+  /// Dải âm lượng Android báo (`onRmsChanged`, dB): ≈ -2 lúc im lặng tới ≈ 10 khi nói to.
+  static const _quietDb = -2.0;
+  static const _loudDb = 10.0;
+
+  /// Đổi dB của dịch vụ sang 0…1.
+  static double normalizeLevel(double db) =>
+      ((db - _quietDb) / (_loudDb - _quietDb)).clamp(0.0, 1.0);
+
+  void _level(double value) {
+    if (!_levels.isClosed) _levels.add(value);
+  }
 
   /// Lần nghe hiện tại; null = không nghe.
   _Take? _take;
@@ -61,13 +88,54 @@ final class SttSpeechRecognizer implements SpeechRecognizer {
 
   @override
   Future<SpeechFault?> check() async {
+    // L-2: dịch vụ trả lời chậm hoặc không trả lời → đã thấy nhận được tiếng Nhật, hoặc dịch vụ không liệt kê ngôn ngữ,
+    // thì nhớ cho cả lần chạy app (thiếu gói lúc đó lộ ra khi nghe, R-CHAM-13); lần kiểm đang chạy (kiểm sẵn lúc mở
+    // app) thì dùng chung. Thiếu tiếng Nhật không nhớ: tải gói xong kiểm lại phải thấy ngay.
+    // L-3: máy chưa chọn dịch vụ nhận giọng → dịch vụ vẫn "khởi tạo được" nhưng nghe lần nào cũng lỗi; kiểm mỗi lần.
+    if (!await _recognizerReady()) return SpeechFault.sttMissing;
+    if (_noMoreCheck) return null;
+    final running = _checking;
+    if (running != null) return running;
+    final checking = _checking = _checkService();
+    try {
+      return await checking;
+    } finally {
+      if (identical(_checking, checking)) _checking = null;
+    }
+  }
+
+  bool _noMoreCheck = false;
+
+  /// Đã thấy máy chọn dịch vụ nhận giọng → lúc giữ mic không hỏi lại (R-TN-5).
+  bool _recognizerSeen = false;
+
+  Future<bool> _recognizerReady() async {
+    try {
+      return _recognizerSeen = await _system.recognizerSelected();
+    } on Object {
+      return true;
+    }
+  }
+  Future<SpeechFault?>? _checking;
+
+  Future<SpeechFault?> _checkService() async {
     // Không hỏi quyền lúc kiểm: chưa có quyền thì để lúc giữ mic mới biết.
     if (await _system.micPermission() != MicPermission.granted) return null;
+    // Đang nghe / chờ kết quả: micro bận, dịch vụ có thể không trả lời (L-1) → chưa kết luận.
+    if (_take != null || _stopping != null) return null;
     if (!await _init()) return SpeechFault.sttMissing;
-    final locales = await _stt.locales();
+    // Gói `speech_to_text` trên Android ≥ 13 không trả gì khi dịch vụ báo lỗi (L-1) → chờ có hạn, quá thì chưa kết luận.
+    final locales = await _stt.locales().timeout(
+      checkWait,
+      onTimeout: () => const [],
+    );
     // Một số máy không liệt kê ngôn ngữ ngoại tuyến → danh sách rỗng thì chưa kết luận.
-    if (locales.isEmpty) return null;
+    if (locales.isEmpty) {
+      _noMoreCheck = true;
+      return null;
+    }
     final hasJa = locales.any((l) => l.localeId.toLowerCase().startsWith('ja'));
+    if (hasJa) _noMoreCheck = true;
     return hasJa ? null : SpeechFault.sttMissing;
   }
 
@@ -79,12 +147,24 @@ final class SttSpeechRecognizer implements SpeechRecognizer {
       _take = null;
       throw SpeechFaultException(await _classifyInitFailure());
     }
+    if (!_recognizerSeen && !await _recognizerReady()) {
+      _take = null;
+      throw const SpeechFaultException(SpeechFault.sttMissing);
+    }
     // Thả tay trong lúc chờ (vd. hộp xin quyền micro lần đầu) → không nghe nữa.
     if (!identical(_take, take)) return;
     take.listening = true;
     await _stt.listen(
       onResult: (SpeechRecognitionResult r) =>
           take.heard(r.recognizedWords, last: r.finalResult),
+      onSoundLevelChange: (db) {
+        if (!identical(_take, take)) return;
+        if (!take.live) {
+          take.live = true;
+          onMicLive?.call();
+        }
+        _level(normalizeLevel(db));
+      },
       listenOptions: SpeechListenOptions(
         localeId: localeId,
         listenMode: ListenMode.dictation,
@@ -100,6 +180,7 @@ final class SttSpeechRecognizer implements SpeechRecognizer {
     final take = _take;
     _take = null;
     if (take == null || !take.listening) return '';
+    _level(0);
     _stopping = take;
     try {
       if (!take.done.isCompleted) await _stt.stop();
@@ -133,13 +214,19 @@ final class SttSpeechRecognizer implements SpeechRecognizer {
   Future<void> cancel() async {
     final take = _take;
     _take = null;
-    if (take != null && take.listening) await _stt.cancel();
+    if (take != null && take.listening) {
+      _level(0);
+      await _stt.cancel();
+    }
   }
 }
 
 /// Một lần giữ mic.
 final class _Take {
   bool listening = false;
+
+  /// Micro đã gửi mức âm thanh đầu tiên.
+  bool live = false;
 
   /// Dịch vụ báo thiếu gói tiếng Nhật trong lần nghe này.
   bool languageMissing = false;

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/widgets/action_footer.dart';
 import '../../../../core/widgets/app_icon.dart';
 import '../../../../core/widgets/sheet_buttons.dart';
 import '../../../../l10n/gen/app_localizations.dart';
@@ -45,7 +46,7 @@ class SessionDone extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       child: const AppIcon(
-                        AppIconKind.check,
+                        AppIcons.check,
                         size: _tickSize,
                         color: AppColors.onPrimary,
                       ),
@@ -68,14 +69,10 @@ class SessionDone extends StatelessWidget {
             ),
           ),
         ),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpacing.s20,
-            0,
-            AppSpacing.s20,
-            AppSpacing.s48,
-          ),
-          child: PrimaryButton(
+        // Nút đen cùng chỗ với mic (tâm y 676, design `Layout`).
+        ActionFooter(
+          anchor: AppSizes.buttonHeight / 2,
+          primary: PrimaryButton(
             label: l10n.sessionBackHome,
             onPressed: onBackHome,
             fitContent: true,

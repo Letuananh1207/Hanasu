@@ -69,6 +69,16 @@ abstract final class AppTextStyles {
     color: AppColors.textPrimary,
   );
 
+  /// Từ tiếng Nhật trong dòng danh sách và nút chọn cách đọc. Chưa có token — số đo theo HTML `Words*`,
+  /// `PracticeReading*` (Noto Sans JP 17/500).
+  static const wordJa = TextStyle(
+    fontFamily: AppFonts.japanese,
+    fontSize: 17,
+    fontWeight: FontWeight.w500,
+    fontVariations: [FontVariation('wght', 500)],
+    color: AppColors.textPrimary,
+  );
+
   static const sentenceJa = TextStyle(
     fontFamily: AppFonts.japanese,
     fontSize: 18,

@@ -1,6 +1,6 @@
 # Phiếu: Hỏi cách đọc lần đầu khi kết quả **trượt**
 
-- Ngày: 2026-12-08 · Trạng thái: đã vẽ (2026-12-08.9)
+- Ngày: 2026-12-08 · Trạng thái: đã áp (2026-12-08.9)
 - Đợi: không (app đang chỉ hỏi sau kết quả đạt; thẻ trượt sẽ được hỏi ở lần đạt sau)
 
 ## Dán vào canvas

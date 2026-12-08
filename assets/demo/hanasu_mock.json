@@ -1,0 +1,1037 @@
+{
+  "_readme": "Dữ liệu giả cho app Hanasu, theo SPEC §2, §3, §5, §6, §6a. Ngày \"hôm nay\" = 2026-12-08. ankiNotes = những gì app đọc từ Anki (AnkiDroid API). appCards = trạng thái app lưu cho các từ đã vào app. reviewLog = lịch sử luyện. Trường _case chỉ để mô tả trường hợp kiểm thử, app bỏ qua.",
+  "today": "2026-12-08",
+  "settings": {
+    "decks": [
+      "Hanasu::Từ nói thực tế",
+      "Core 2k"
+    ],
+    "fieldMap": {
+      "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)": {
+        "target": "Từ",
+        "meaning": "Nghĩa",
+        "reading": "Cách đọc",
+        "situations": "Tình huống"
+      },
+      "Japanese (recognition)": {
+        "target": "Expression",
+        "meaning": "Meaning",
+        "reading": "Reading",
+        "situations": "Situation"
+      }
+    },
+    "dailyMinutes": 20,
+    "dayStartHour": 4,
+    "eligibleIntervalDays": 21,
+    "secPerCard": 12,
+    "cardsPerWord": 6.5
+  },
+  "ankiNotes": [
+    {
+      "noteId": 1700000000001,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "結局",
+        "Cách đọc": "けっきょく",
+        "Nghĩa": "rốt cuộc, cuối cùng",
+        "Nghĩa check": "rốt cuộc, cuối cùng, kết cục, sau cùng",
+        "Tình huống": "Bạn kể cuối cùng mình đã mua cái rẻ hơn.<br>Bạn nói rốt cuộc anh ấy đã không đến.<br>Bạn kể rốt cuộc chuyến đi bị huỷ.",
+        "STT": "17"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000010,
+          "ord": 0,
+          "interval": 40,
+          "due": "2026-12-21",
+          "queue": "review"
+        }
+      ],
+      "_case": "Tầng 1, từ mới vào app hôm nay"
+    },
+    {
+      "noteId": 1700000000002,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "絶対",
+        "Cách đọc": "ぜったい",
+        "Nghĩa": "tuyệt đối, nhất định",
+        "Nghĩa check": "tuyệt đối, nhất định, chắc chắn, nhất quyết, dứt khoát",
+        "Tình huống": "Bạn hứa nhất định sẽ đến dự đám cưới.<br>Bạn nói tuyệt đối không được nói với ai.<br>Bạn khẳng định đội đó chắc chắn thắng.",
+        "STT": "11"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000020,
+          "ord": 0,
+          "interval": 35,
+          "due": "2026-12-19",
+          "queue": "review"
+        }
+      ],
+      "_case": "Tầng 1, hôm qua đạt nhờ gợi ý"
+    },
+    {
+      "noteId": 1700000000003,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "基本",
+        "Cách đọc": "きほん",
+        "Nghĩa": "cơ bản",
+        "Nghĩa check": "cơ bản, căn bản, nền tảng, về cơ bản",
+        "Tình huống": "Bạn nói về cơ bản là được nghỉ thứ bảy.<br>Bạn nói về cơ bản mình làm ở nhà.<br>Bạn nói phải học từ cái cơ bản trước.",
+        "STT": "36"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000030,
+          "ord": 0,
+          "interval": 33,
+          "due": "2026-12-19",
+          "queue": "review"
+        }
+      ],
+      "_case": "Tầng 2, đến hạn hôm nay"
+    },
+    {
+      "noteId": 1700000000004,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "意外",
+        "Cách đọc": "いがい",
+        "Nghĩa": "không ngờ, bất ngờ",
+        "Nghĩa check": "không ngờ, bất ngờ, ngoài dự đoán, ngạc nhiên",
+        "Tình huống": "Bạn nói bài thi dễ hơn bạn tưởng, bất ngờ thật.<br>Bạn nói không ngờ anh ấy lại giỏi nấu ăn.<br>Bạn nói bất ngờ là món này lại rẻ.",
+        "STT": "37"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000040,
+          "ord": 0,
+          "interval": 50,
+          "due": "2026-12-24",
+          "queue": "review"
+        }
+      ],
+      "_case": "Tầng 2, chưa đến hạn"
+    },
+    {
+      "noteId": 1700000000005,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "実際",
+        "Cách đọc": "じっさい",
+        "Nghĩa": "thực tế, thực ra",
+        "Nghĩa check": "thực tế, thực ra, thật ra, trên thực tế, thực sự",
+        "Tình huống": "Bạn nói trên mạng thấy rẻ nhưng thực tế thì đắt.<br>Bạn nói thực ra mình chưa từng đến đó.<br>Bạn nói thực tế thì không dễ như vậy.",
+        "STT": "53"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000050,
+          "ord": 0,
+          "interval": 45,
+          "due": "2026-12-23",
+          "queue": "review"
+        }
+      ],
+      "_case": "Tầng 3, chưa có ngày đạt"
+    },
+    {
+      "noteId": 1700000000006,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "休憩",
+        "Cách đọc": "きゅうけい",
+        "Nghĩa": "nghỉ giải lao",
+        "Nghĩa check": "",
+        "Tình huống": "Họp đã hai tiếng, bạn đề nghị nghỉ giải lao mười phút.<br>Bạn nói phòng nghỉ của nhân viên ở tầng ba.<br>Bạn hỏi đồng nghiệp mấy giờ được nghỉ.",
+        "STT": "601"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000060,
+          "ord": 0,
+          "interval": 30,
+          "due": "2026-12-18",
+          "queue": "review"
+        }
+      ],
+      "_case": "Tầng 3, đã đạt 1 ngày"
+    },
+    {
+      "noteId": 1700000000007,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "逆",
+        "Cách đọc": "ぎゃく",
+        "Nghĩa": "ngược lại",
+        "Nghĩa check": "ngược lại, ngược, trái lại, đảo ngược",
+        "Tình huống": "Bạn nói thật ra là ngược lại, mình mới phải cảm ơn.<br>Bạn nói đi nhầm hướng ngược lại.<br>Bạn nói mình mặc áo ngược mặt.",
+        "STT": "25"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000070,
+          "ord": 0,
+          "interval": 60,
+          "due": "2026-12-28",
+          "queue": "review"
+        }
+      ],
+      "_case": "Tầng 3, đã đạt 2 ngày: đạt hôm nay là tốt nghiệp"
+    },
+    {
+      "noteId": 1700000000008,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "確認",
+        "Cách đọc": "かくにん",
+        "Nghĩa": "xác nhận, kiểm tra lại",
+        "Nghĩa check": "xác nhận, kiểm tra lại, kiểm tra, xác minh",
+        "Tình huống": "Bạn nói mình sẽ xác nhận lịch rồi báo lại.<br>Bạn hỏi đã kiểm tra hành lý chưa.<br>Bạn nhờ kiểm tra lại số tiền.",
+        "STT": "60"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000080,
+          "ord": 0,
+          "interval": 80,
+          "due": "2027-01-03",
+          "queue": "review"
+        }
+      ],
+      "_case": "Đã tốt nghiệp, kiểm tra lại hôm nay"
+    },
+    {
+      "noteId": 1700000000009,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "仕方ない",
+        "Cách đọc": "しかたない",
+        "Nghĩa": "đành chịu, không còn cách nào",
+        "Nghĩa check": "",
+        "Tình huống": "Bạn an ủi: chuyện đã qua rồi, không còn cách nào khác.<br>Bạn nói mệt quá mà không làm thì không được, đành vậy.<br>Bạn nói tàu dừng thì đành chịu.",
+        "STT": "325"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000090,
+          "ord": 0,
+          "interval": 120,
+          "due": "2027-01-17",
+          "queue": "review"
+        }
+      ],
+      "_case": "Đã tốt nghiệp, chưa đến hạn kiểm tra"
+    },
+    {
+      "noteId": 1700000000010,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "当然",
+        "Cách đọc": "とうぜん",
+        "Nghĩa": "đương nhiên",
+        "Nghĩa check": "",
+        "Tình huống": "Bạn nói đó là điều đương nhiên.<br>Bạn nói đương nhiên là được.<br>Bạn nói đương nhiên phải trả.",
+        "STT": "382"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000100,
+          "ord": 0,
+          "interval": 28,
+          "due": "2026-12-17",
+          "queue": "review"
+        }
+      ],
+      "_case": "Vừa trượt ở tầng 3 hôm qua"
+    },
+    {
+      "noteId": 1700000000011,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "やばい",
+        "Cách đọc": "やばい",
+        "Nghĩa": "nguy rồi, gay; đỉnh (khen)",
+        "Nghĩa check": "nguy rồi, gay, toang, đỉnh, chết rồi, nguy hiểm, nguy, tệ, ghê, kinh khủng, đỉnh quá",
+        "Tình huống": "Bạn nhận ra mình quên ví và kêu lên: gay rồi!<br>Bạn ăn một món cực ngon và khen hết lời.<br>Bạn nói sắp trễ tàu rồi, nguy quá.",
+        "STT": "13"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000110,
+          "ord": 0,
+          "interval": 26,
+          "due": "2026-12-16",
+          "queue": "review"
+        }
+      ],
+      "_case": "Từ chỉ có kana"
+    },
+    {
+      "noteId": 1700000000012,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "チャンス",
+        "Cách đọc": "チャンス",
+        "Nghĩa": "cơ hội",
+        "Nghĩa check": "",
+        "Tình huống": "",
+        "STT": "1050"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000120,
+          "ord": 0,
+          "interval": 23,
+          "due": "2026-12-15",
+          "queue": "review"
+        }
+      ],
+      "_case": "Không có tình huống"
+    },
+    {
+      "noteId": 1700000000013,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "蕎麦屋",
+        "Cách đọc": "そばや",
+        "Nghĩa": "quán mì soba",
+        "Nghĩa check": "",
+        "Tình huống": "",
+        "STT": "1500"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000130,
+          "ord": 0,
+          "interval": 22,
+          "due": "2026-12-15",
+          "queue": "review"
+        }
+      ],
+      "_case": "Không có tình huống, ở tầng 1"
+    },
+    {
+      "noteId": 1700000000014,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "たまたま",
+        "Cách đọc": "たまたま",
+        "Nghĩa": "tình cờ, ngẫu nhiên",
+        "Nghĩa check": "",
+        "Tình huống": "Bạn nói hôm đó chỉ ngẫu nhiên có mặt ở đó.<br>Bạn kể tình cờ gặp bạn cũ ở ga.<br>Bạn nói tình cờ thấy quán này trên đường.",
+        "STT": "104"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000140,
+          "ord": 0,
+          "interval": 90,
+          "due": "2027-01-07",
+          "queue": "review"
+        }
+      ],
+      "_case": "Người học bỏ chọn"
+    },
+    {
+      "noteId": 1700000000015,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "ちゃんと",
+        "Cách đọc": "ちゃんと",
+        "Nghĩa": "đàng hoàng, cẩn thận; đúng cách",
+        "Nghĩa check": "đàng hoàng, cẩn thận, đúng cách, tử tế, nghiêm túc, chu đáo, chỉnh tề, đầy đủ, đúng",
+        "Tình huống": "Bạn nói hôm nay phải ngủ cho đủ giấc.<br>Bạn dặn em ăn uống cho đàng hoàng.<br>Bạn hỏi đã khoá cửa cẩn thận chưa.",
+        "STT": "7"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000150,
+          "ord": 0,
+          "interval": 31,
+          "due": "2026-12-18",
+          "queue": "review"
+        }
+      ],
+      "_case": "Nghĩa nhiều dòng/nhiều nghĩa"
+    },
+    {
+      "noteId": 1700000000016,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "今日",
+        "Cách đọc": "",
+        "Nghĩa": "hôm nay",
+        "Nghĩa check": "hôm nay, ngày hôm nay",
+        "Tình huống": "Bạn nói hôm nay trời đẹp, rủ bạn đi dạo.",
+        "STT": ""
+      },
+      "cards": [
+        {
+          "cardId": 17000000000160,
+          "ord": 0,
+          "interval": 40,
+          "due": "2026-12-21",
+          "queue": "review"
+        }
+      ],
+      "_case": "Từ nhiều cách đọc, trường Cách đọc trống: app tự lấy, phát hiện きょう/こんにち, hỏi người học một lần"
+    },
+    {
+      "noteId": 1700000000017,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "とりあえず",
+        "Cách đọc": "とりあえず",
+        "Nghĩa": "trước mắt, tạm thời cứ",
+        "Nghĩa check": "trước mắt, tạm thời cứ, trước tiên, tạm thời, trước hết, cứ",
+        "Tình huống": "Gọi món ở quán nhậu, bạn nói trước mắt cứ cho bia đã.<br>Bạn nói tạm thời cứ thử làm xem sao.<br>Bạn nói trước mắt cứ về nhà đã.",
+        "STT": "28"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000170,
+          "ord": 0,
+          "interval": 21,
+          "due": "2026-12-15",
+          "queue": "review"
+        }
+      ],
+      "_case": "Đúng 21 ngày: đủ điều kiện, đang ở danh sách Từ chờ vào app"
+    },
+    {
+      "noteId": 1700000000018,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "せっかく",
+        "Cách đọc": "せっかく",
+        "Nghĩa": "mất công, khó khăn lắm mới",
+        "Nghĩa check": "",
+        "Tình huống": "Bạn nói mất công đến rồi mà quán lại nghỉ.<br>Bạn nói khó khăn lắm mới có ngày nghỉ.<br>Bạn bảo đã mất công nấu thì ăn đi.",
+        "STT": "147"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000180,
+          "ord": 0,
+          "interval": 25,
+          "due": "2026-12-16",
+          "queue": "review"
+        }
+      ],
+      "_case": "Đủ điều kiện, chờ vào app"
+    },
+    {
+      "noteId": 1700000000019,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "わざわざ",
+        "Cách đọc": "わざわざ",
+        "Nghĩa": "cất công",
+        "Nghĩa check": "",
+        "Tình huống": "Bạn cảm ơn bạn đã cất công ra tận ga đón mình.<br>Bạn nói không cần cất công đến tận nơi đâu.<br>Bạn nói đã cất công đi xa mua bánh này.",
+        "STT": "201"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000190,
+          "ord": 0,
+          "interval": 40,
+          "due": "2026-12-21",
+          "queue": "review"
+        }
+      ],
+      "_case": "Đủ điều kiện, chờ vào app"
+    },
+    {
+      "noteId": 1700000000020,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "どうせ",
+        "Cách đọc": "どうせ",
+        "Nghĩa": "đằng nào thì",
+        "Nghĩa check": "",
+        "Tình huống": "Bạn nói đằng nào cũng muộn rồi, đi chậm thôi.<br>Bạn nói đằng nào anh ấy cũng không đến.<br>Bạn nói đằng nào thì cũng phải làm.",
+        "STT": "233"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000200,
+          "ord": 0,
+          "interval": 20,
+          "due": "2026-12-14",
+          "queue": "review"
+        }
+      ],
+      "_case": "Khoảng ôn 20 ngày: CHƯA đủ điều kiện"
+    },
+    {
+      "noteId": 1700000000021,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "講師",
+        "Cách đọc": "こうし",
+        "Nghĩa": "giảng viên",
+        "Nghĩa check": "",
+        "Tình huống": "Bạn nói giảng viên lớp tiếng Nhật là người Osaka.<br>Bạn nói làm giảng viên thỉnh giảng ở đại học.<br>Bạn hỏi ai là giảng viên buổi hội thảo.",
+        "STT": "702"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000210,
+          "ord": 0,
+          "interval": 3,
+          "due": "2026-12-09",
+          "queue": "review"
+        }
+      ],
+      "_case": "Đang học trong Anki: chưa đủ điều kiện"
+    },
+    {
+      "noteId": 1700000000022,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "祝日",
+        "Cách đọc": "しゅくじつ",
+        "Nghĩa": "ngày lễ",
+        "Nghĩa check": "",
+        "Tình huống": "",
+        "STT": "1970"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000220,
+          "ord": 0,
+          "interval": 0,
+          "due": "2026-12-08",
+          "queue": "new"
+        }
+      ],
+      "_case": "Thẻ mới, chưa học: chưa đủ điều kiện"
+    },
+    {
+      "noteId": 1700000000023,
+      "deck": "Hanasu::Từ nói thực tế",
+      "model": "Hanasu (Từ/Cách đọc/Nghĩa/Tình huống)",
+      "fields": {
+        "Từ": "面倒",
+        "Cách đọc": "めんどう",
+        "Nghĩa": "phiền phức, rắc rối",
+        "Nghĩa check": "phiền phức, rắc rối, phiền, mệt, ngại, lằng nhằng, chăm sóc",
+        "Tình huống": "Bạn cảm ơn người đã chăm sóc mình bao lâu nay.<br>Bạn nói thủ tục giấy tờ phiền phức quá.<br>Bạn than nấu ăn mỗi ngày thật phiền.",
+        "STT": "38"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000230,
+          "ord": 0,
+          "interval": 19,
+          "due": "2026-12-14",
+          "queue": "review"
+        },
+        {
+          "cardId": 17000000000231,
+          "ord": 1,
+          "interval": 24,
+          "due": "2026-12-16",
+          "queue": "review"
+        }
+      ],
+      "_case": "Ghi chú 2 thẻ: thẻ 1 = 19 ngày, thẻ 2 = 24 ngày → lấy khoảng ôn LỚN NHẤT = 24 → đủ điều kiện"
+    },
+    {
+      "noteId": 1700000000024,
+      "deck": "Core 2k",
+      "model": "Japanese (recognition)",
+      "fields": {
+        "Expression": "<b>諦[あきら]める</b>",
+        "Meaning": "từ bỏ, bỏ cuộc<br><span style=\"color:grey\">(諦めない: không bỏ cuộc)</span>",
+        "Reading": "",
+        "Situation": "Bạn khuyên bạn mình đừng bỏ cuộc dù kỳ thi khó.<div>Bạn kể đã thôi không học piano nữa.</div>",
+        "Audio": "[sound:akirameru.mp3]"
+      },
+      "cards": [
+        {
+          "cardId": 17000000000240,
+          "ord": 0,
+          "interval": 45,
+          "due": "2026-12-23",
+          "queue": "review"
+        }
+      ],
+      "_case": "Deck người dùng tự làm: tên trường tiếng Anh, dạng furigana, có HTML và âm thanh"
+    },
+    {
+      "noteId": 1700000000025,
+      "deck": "Core 2k",
+      "model": "Japanese (recognition)",
+      "fields": {
+        "Expression": "気を配る",
+        "Meaning": "",
+        "Reading": "きをくばる",
+        "Situation": "",
+        "Audio": ""
+      },
+      "cards": [
+        {
+          "cardId": 17000000000250,
+          "ord": 0,
+          "interval": 30,
+          "due": "2026-12-18",
+          "queue": "review"
+        }
+      ],
+      "_case": "Deck người dùng tự làm: thiếu Nghĩa → không vào app dù đủ khoảng ôn"
+    }
+  ],
+  "appCards": [
+    {
+      "ankiNoteId": 1700000000001,
+      "target": "結局",
+      "reading": "けっきょく",
+      "readingSource": "anki",
+      "meaningVi": "rốt cuộc, cuối cùng",
+      "situationsVi": [
+        "Bạn kể cuối cùng mình đã mua cái rẻ hơn.",
+        "Bạn nói rốt cuộc anh ấy đã không đến.",
+        "Bạn kể rốt cuộc chuyến đi bị huỷ."
+      ],
+      "missingSituation": false,
+      "tier": 1,
+      "tier3PassDays": 0,
+      "intervalStep": 0,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-12-08",
+      "_case": "Tầng 1, mới vào hôm nay, đến hạn hôm nay"
+    },
+    {
+      "ankiNoteId": 1700000000002,
+      "target": "絶対",
+      "reading": "ぜったい",
+      "readingSource": "anki",
+      "meaningVi": "tuyệt đối, nhất định",
+      "situationsVi": [
+        "Bạn hứa nhất định sẽ đến dự đám cưới.",
+        "Bạn nói tuyệt đối không được nói với ai.",
+        "Bạn khẳng định đội đó chắc chắn thắng."
+      ],
+      "missingSituation": false,
+      "tier": 1,
+      "tier3PassDays": 0,
+      "intervalStep": 0,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-12-07",
+      "_case": "Tầng 1, đến hạn hôm nay sau một lần đạt nhờ gợi ý"
+    },
+    {
+      "ankiNoteId": 1700000000003,
+      "target": "基本",
+      "reading": "きほん",
+      "readingSource": "anki",
+      "meaningVi": "cơ bản",
+      "situationsVi": [
+        "Bạn nói về cơ bản là được nghỉ thứ bảy.",
+        "Bạn nói về cơ bản mình làm ở nhà.",
+        "Bạn nói phải học từ cái cơ bản trước."
+      ],
+      "missingSituation": false,
+      "tier": 2,
+      "tier3PassDays": 0,
+      "intervalStep": 1,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-12-05",
+      "_case": "Tầng 2, đến hạn hôm nay (giới hạn 3 giây)"
+    },
+    {
+      "ankiNoteId": 1700000000004,
+      "target": "意外",
+      "reading": "いがい",
+      "readingSource": "anki",
+      "meaningVi": "không ngờ, bất ngờ",
+      "situationsVi": [
+        "Bạn nói bài thi dễ hơn bạn tưởng, bất ngờ thật.",
+        "Bạn nói không ngờ anh ấy lại giỏi nấu ăn.",
+        "Bạn nói bất ngờ là món này lại rẻ."
+      ],
+      "missingSituation": false,
+      "tier": 2,
+      "tier3PassDays": 0,
+      "intervalStep": 1,
+      "dueDate": "2026-12-10",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-12-06",
+      "_case": "Tầng 2, đến hạn sau 2 ngày"
+    },
+    {
+      "ankiNoteId": 1700000000005,
+      "target": "実際",
+      "reading": "じっさい",
+      "readingSource": "anki",
+      "meaningVi": "thực tế, thực ra",
+      "situationsVi": [
+        "Bạn nói trên mạng thấy rẻ nhưng thực tế thì đắt.",
+        "Bạn nói thực ra mình chưa từng đến đó.",
+        "Bạn nói thực tế thì không dễ như vậy."
+      ],
+      "missingSituation": false,
+      "tier": 3,
+      "tier3PassDays": 0,
+      "intervalStep": 2,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-11-30",
+      "_case": "Tầng 3, tier3PassDays=0, đến hạn hôm nay (giới hạn 8 giây)"
+    },
+    {
+      "ankiNoteId": 1700000000006,
+      "target": "休憩",
+      "reading": "きゅうけい",
+      "readingSource": "anki",
+      "meaningVi": "nghỉ giải lao",
+      "situationsVi": [
+        "Họp đã hai tiếng, bạn đề nghị nghỉ giải lao mười phút.",
+        "Bạn nói phòng nghỉ của nhân viên ở tầng ba.",
+        "Bạn hỏi đồng nghiệp mấy giờ được nghỉ."
+      ],
+      "missingSituation": false,
+      "tier": 3,
+      "tier3PassDays": 1,
+      "intervalStep": 3,
+      "dueDate": "2026-12-08",
+      "situationIndex": 2,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-11-23",
+      "_case": "Tầng 3, tier3PassDays=1, đến hạn hôm nay, dùng tình huống thứ 3"
+    },
+    {
+      "ankiNoteId": 1700000000007,
+      "target": "逆",
+      "reading": "ぎゃく",
+      "readingSource": "anki",
+      "meaningVi": "ngược lại",
+      "situationsVi": [
+        "Bạn nói thật ra là ngược lại, mình mới phải cảm ơn.",
+        "Bạn nói đi nhầm hướng ngược lại.",
+        "Bạn nói mình mặc áo ngược mặt."
+      ],
+      "missingSituation": false,
+      "tier": 3,
+      "tier3PassDays": 2,
+      "intervalStep": 3,
+      "dueDate": "2026-12-08",
+      "situationIndex": 0,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-11-08",
+      "_case": "Tầng 3, tier3PassDays=2, đến hạn hôm nay; đạt không gợi ý → tốt nghiệp"
+    },
+    {
+      "ankiNoteId": 1700000000008,
+      "target": "確認",
+      "reading": "かくにん",
+      "readingSource": "anki",
+      "meaningVi": "xác nhận, kiểm tra lại",
+      "situationsVi": [
+        "Bạn nói mình sẽ xác nhận lịch rồi báo lại.",
+        "Bạn hỏi đã kiểm tra hành lý chưa.",
+        "Bạn nhờ kiểm tra lại số tiền."
+      ],
+      "missingSituation": false,
+      "tier": "graduated",
+      "tier3PassDays": 3,
+      "intervalStep": 3,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": 30,
+      "selected": true,
+      "enteredAppOn": "2026-10-14",
+      "_case": "Tốt nghiệp, kiểm tra lại lần đầu (30 ngày) đến hạn hôm nay"
+    },
+    {
+      "ankiNoteId": 1700000000009,
+      "target": "仕方ない",
+      "reading": "しかたない",
+      "readingSource": "anki",
+      "meaningVi": "đành chịu, không còn cách nào",
+      "situationsVi": [
+        "Bạn an ủi: chuyện đã qua rồi, không còn cách nào khác.",
+        "Bạn nói mệt quá mà không làm thì không được, đành vậy.",
+        "Bạn nói tàu dừng thì đành chịu."
+      ],
+      "missingSituation": false,
+      "tier": "graduated",
+      "tier3PassDays": 3,
+      "intervalStep": 3,
+      "dueDate": "2027-01-18",
+      "situationIndex": 2,
+      "recheckIntervalDays": 60,
+      "selected": true,
+      "enteredAppOn": "2026-08-20",
+      "_case": "Tốt nghiệp, khoảng kiểm tra 60 ngày, còn 41 ngày"
+    },
+    {
+      "ankiNoteId": 1700000000010,
+      "target": "当然",
+      "reading": "とうぜん",
+      "readingSource": "anki",
+      "meaningVi": "đương nhiên",
+      "situationsVi": [
+        "Bạn nói đó là điều đương nhiên.",
+        "Bạn nói đương nhiên là được.",
+        "Bạn nói đương nhiên phải trả."
+      ],
+      "missingSituation": false,
+      "tier": 2,
+      "tier3PassDays": 0,
+      "intervalStep": 0,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-11-18",
+      "_case": "Hôm qua trượt ở tầng 3 → tầng 2, tier3PassDays=0, intervalStep=0"
+    },
+    {
+      "ankiNoteId": 1700000000011,
+      "target": "やばい",
+      "reading": "やばい",
+      "readingSource": "anki",
+      "meaningVi": "nguy rồi, gay; đỉnh (khen)",
+      "situationsVi": [
+        "Bạn nhận ra mình quên ví và kêu lên: gay rồi!",
+        "Bạn ăn một món cực ngon và khen hết lời.",
+        "Bạn nói sắp trễ tàu rồi, nguy quá."
+      ],
+      "missingSituation": false,
+      "tier": 1,
+      "tier3PassDays": 0,
+      "intervalStep": 0,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-12-07",
+      "_case": "Từ kana: so khớp theo cách đọc = mặt chữ"
+    },
+    {
+      "ankiNoteId": 1700000000012,
+      "target": "チャンス",
+      "reading": "チャンス",
+      "readingSource": "anki",
+      "meaningVi": "cơ hội",
+      "situationsVi": [],
+      "missingSituation": true,
+      "tier": 3,
+      "tier3PassDays": 0,
+      "intervalStep": 2,
+      "dueDate": "2026-12-08",
+      "situationIndex": 0,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-11-26",
+      "_case": "missingSituation=true: tầng 3 dùng đường lùi (Nghĩa + nói một câu)"
+    },
+    {
+      "ankiNoteId": 1700000000013,
+      "target": "蕎麦屋",
+      "reading": "そばや",
+      "readingSource": "anki",
+      "meaningVi": "quán mì soba",
+      "situationsVi": [],
+      "missingSituation": true,
+      "tier": 1,
+      "tier3PassDays": 0,
+      "intervalStep": 0,
+      "dueDate": "2026-12-09",
+      "situationIndex": 0,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-12-07",
+      "_case": "missingSituation=true, còn ở tầng 1: hiện trong mục Thiếu tình huống, xếp sau thẻ sắp lên tầng 3"
+    },
+    {
+      "ankiNoteId": 1700000000014,
+      "target": "たまたま",
+      "reading": "たまたま",
+      "readingSource": "anki",
+      "meaningVi": "tình cờ, ngẫu nhiên",
+      "situationsVi": [
+        "Bạn nói hôm đó chỉ ngẫu nhiên có mặt ở đó.",
+        "Bạn kể tình cờ gặp bạn cũ ở ga.",
+        "Bạn nói tình cờ thấy quán này trên đường."
+      ],
+      "missingSituation": false,
+      "tier": 1,
+      "tier3PassDays": 0,
+      "intervalStep": 0,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": false,
+      "enteredAppOn": "2026-12-03",
+      "_case": "selected=false: không bao giờ hiện trong phiên luyện"
+    },
+    {
+      "ankiNoteId": 1700000000015,
+      "target": "ちゃんと",
+      "reading": "ちゃんと",
+      "readingSource": "anki",
+      "meaningVi": "đàng hoàng, cẩn thận; đúng cách",
+      "situationsVi": [
+        "Bạn nói hôm nay phải ngủ cho đủ giấc.",
+        "Bạn dặn em ăn uống cho đàng hoàng.",
+        "Bạn hỏi đã khoá cửa cẩn thận chưa."
+      ],
+      "missingSituation": false,
+      "tier": 2,
+      "tier3PassDays": 0,
+      "intervalStep": 1,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-12-04",
+      "_case": "Nghĩa có \";\" — đề bài dùng nguyên dòng đầu"
+    },
+    {
+      "ankiNoteId": 1700000000016,
+      "target": "今日",
+      "reading": "きょう",
+      "readingSource": "user",
+      "meaningVi": "hôm nay",
+      "situationsVi": [
+        "Bạn nói hôm nay trời đẹp, rủ bạn đi dạo."
+      ],
+      "missingSituation": false,
+      "tier": 1,
+      "tier3PassDays": 0,
+      "intervalStep": 0,
+      "dueDate": "2026-12-08",
+      "situationIndex": 1,
+      "recheckIntervalDays": null,
+      "selected": true,
+      "enteredAppOn": "2026-12-08",
+      "_case": "readingSource=user: người học đã chọn きょう"
+    }
+  ],
+  "reviewLog": [
+    {
+      "ankiNoteId": 1700000000002,
+      "date": "2026-12-07",
+      "tier": 1,
+      "firstAttempt": true,
+      "result": "hintPass",
+      "hintsUsed": 2,
+      "durationMs": 14800,
+      "sttText": "絶対行くよ"
+    },
+    {
+      "ankiNoteId": 1700000000003,
+      "date": "2026-12-05",
+      "tier": 1,
+      "firstAttempt": true,
+      "result": "pass",
+      "hintsUsed": 0,
+      "durationMs": 6100,
+      "sttText": "基本は土曜休み"
+    },
+    {
+      "ankiNoteId": 1700000000003,
+      "date": "2026-12-07",
+      "tier": 2,
+      "firstAttempt": true,
+      "result": "pass",
+      "hintsUsed": 0,
+      "durationMs": 2400,
+      "sttText": "基本的に"
+    },
+    {
+      "ankiNoteId": 1700000000010,
+      "date": "2026-12-07",
+      "tier": 3,
+      "firstAttempt": true,
+      "result": "fail",
+      "hintsUsed": 3,
+      "durationMs": 8000,
+      "sttText": ""
+    },
+    {
+      "ankiNoteId": 1700000000010,
+      "date": "2026-12-07",
+      "tier": 3,
+      "firstAttempt": false,
+      "result": "fail",
+      "hintsUsed": 0,
+      "durationMs": 9100,
+      "sttText": "当然だよ"
+    },
+    {
+      "ankiNoteId": 1700000000007,
+      "date": "2026-12-06",
+      "tier": 3,
+      "firstAttempt": true,
+      "result": "pass",
+      "hintsUsed": 0,
+      "durationMs": 5200,
+      "sttText": "逆にこっちがありがとう"
+    },
+    {
+      "ankiNoteId": 1700000000011,
+      "date": "2026-12-07",
+      "tier": 1,
+      "firstAttempt": true,
+      "result": "selfReportPass",
+      "hintsUsed": 0,
+      "durationMs": 11300,
+      "sttText": "ヤバい財布忘れた"
+    },
+    {
+      "ankiNoteId": 1700000000006,
+      "date": "2026-12-07",
+      "tier": 3,
+      "firstAttempt": true,
+      "result": "pass",
+      "hintsUsed": 0,
+      "durationMs": 4700,
+      "sttText": "ちょっと休憩しませんか"
+    }
+  ]
+}

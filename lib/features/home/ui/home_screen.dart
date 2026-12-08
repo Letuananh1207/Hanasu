@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/theme/app_text_styles.dart';
+import '../../../core/utils/perf_probe.dart';
+import '../../../core/widgets/action_footer.dart';
 import '../../../core/widgets/app_icon.dart';
 import '../../../core/widgets/app_logo.dart';
 import '../../../core/widgets/header_icon_button.dart';
@@ -51,30 +53,43 @@ class HomeScreen extends ConsumerWidget {
     final count = ref.watch(dueTodayCountProvider);
     final syncFailed = ref.watch(homeSyncFailedProvider);
 
-    final List<Widget> main = switch (view) {
-      HomeView.notConnected => [
+    final startEnabled = count != null && count > 0 && onStart != null;
+    // Phần giữa (căn giữa giữa header và footer) · nút chính ở footer, tâm y 676 (design `Layout`, 2026-12-08.10).
+    final (List<Widget> main, Widget primary, double anchor) = switch (view) {
+      HomeView.notConnected => (
+        [
           MessageBlock(
-            icon: AppIconKind.cards,
+            icon: AppIcons.cards,
             title: l10n.homeConnectTitle,
             body: l10n.homeConnectBody,
             padding: EdgeInsets.zero,
           ),
-          PrimaryButton(
-            label: l10n.ankiTitle,
-            fitContent: true,
-            onPressed: onConnect == null ? null : () => onConnect!(context),
-          ),
         ],
-      HomeView.readError => [
+        PrimaryButton(
+          label: l10n.ankiTitle,
+          fitContent: true,
+          onPressed: onConnect == null ? null : () => onConnect!(context),
+        ),
+        AppSizes.buttonHeight / 2,
+      ),
+      HomeView.readError => (
+        [
           MessageBlock(
-            icon: AppIconKind.warning,
+            icon: AppIcons.alert,
             title: l10n.ankiErrorTitle,
             body: l10n.homeReadErrorBody,
             padding: EdgeInsets.zero,
           ),
-          PrimaryButton(label: l10n.ankiRetry, fitContent: true, onPressed: onRetrySync),
         ],
-      HomeView.syncing => [
+        PrimaryButton(
+          label: l10n.ankiRetry,
+          fitContent: true,
+          onPressed: onRetrySync,
+        ),
+        AppSizes.buttonHeight / 2,
+      ),
+      HomeView.syncing => (
+        [
           Semantics(
             liveRegion: true,
             child: Column(
@@ -88,12 +103,16 @@ class HomeScreen extends ConsumerWidget {
               ],
             ),
           ),
-          _StartButton(label: l10n.homeStart, onTap: null),
         ],
-      HomeView.words => [
+        _StartButton(label: l10n.homeStart, onTap: null),
+        AppSizes.micHome / 2,
+      ),
+      HomeView.words => (
+        [
           Column(
             children: [
-              Text('$count', style: AppTextStyles.count),
+              // Đang đọc số: giữ chỗ, không hiện số (R-TN-3).
+              Text(count == null ? '' : '$count', style: AppTextStyles.count),
               const SizedBox(height: AppSpacing.s8),
               Text(l10n.homeCountLabel, style: AppTextStyles.bodyLarge),
             ],
@@ -111,18 +130,30 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ),
-          _StartButton(label: l10n.homeStart, onTap: count == 0 ? null : onStart),
         ],
+        _StartButton(
+          label: l10n.homeStart,
+          onTap: !startEnabled
+              ? null
+              : () {
+                  ref.read(perfProbeProvider).start('open');
+                  onStart!();
+                },
+        ),
+        AppSizes.micHome / 2,
+      ),
     };
 
     return Scaffold(
+      // Đáy: footer tự tính từ đáy màn (mốc thiết kế đã gồm thanh home).
       body: SafeArea(
+        bottom: false,
         child: Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(
                 AppSpacing.s20,
-                AppSpacing.s20,
+                AppSizes.headerTop,
                 AppSpacing.s20,
                 AppSpacing.s8,
               ),
@@ -133,10 +164,12 @@ class HomeScreen extends ConsumerWidget {
                   Text(l10n.appTitle, style: AppTextStyles.brand),
                   const Spacer(),
                   HeaderIconButton(
-                    icon: AppIconKind.more,
+                    icon: AppIcons.more,
                     semanticLabel: l10n.a11ySettings,
                     color: AppColors.textSecondary,
-                    onPressed: onSettings == null ? null : () => onSettings!(context),
+                    onPressed: onSettings == null
+                        ? null
+                        : () => onSettings!(context),
                   ),
                 ],
               ),
@@ -147,7 +180,7 @@ class HomeScreen extends ConsumerWidget {
                   AppSpacing.s32,
                   0,
                   AppSpacing.s32,
-                  AppSpacing.s80,
+                  AppSpacing.s40,
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -160,6 +193,7 @@ class HomeScreen extends ConsumerWidget {
                 ),
               ),
             ),
+            ActionFooter(primary: primary, anchor: anchor),
             if (syncFailed)
               SyncFailedBanner(
                 text: l10n.homeSyncFailed,
@@ -200,7 +234,9 @@ class _StartButton extends StatelessWidget {
             Text(
               label,
               style: AppTextStyles.button.copyWith(
-                color: enabled ? AppColors.textPrimary : AppColors.textSecondary,
+                color: enabled
+                    ? AppColors.textPrimary
+                    : AppColors.textSecondary,
               ),
             ),
           ],

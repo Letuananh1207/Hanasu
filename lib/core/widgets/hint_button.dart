@@ -39,7 +39,7 @@ class HintButton extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              AppIcon(AppIconKind.hint, size: AppSizes.iconHint, color: color),
+              AppIcon(AppIcons.hint, size: AppSizes.iconHint, color: color),
               const SizedBox(width: AppSpacing.s8),
               Text(
                 label,

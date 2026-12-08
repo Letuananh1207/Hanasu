@@ -18,6 +18,15 @@ description: Bộ chuẩn code của Hanasu (Flutter, Riverpod, go_router, featu
    - `flutter test -r failures-only test/<phần vừa sửa>`
 
    Toàn bộ `flutter test` để dành cho lúc commit.
+5. **Trải nghiệm (R-TN, sổ quy tắc)** — "chạy được" chưa đủ. Việc chạm màn hình, thao tác, chờ dịch vụ:
+   - Không `await` dịch vụ ngoài (nhận giọng, giọng đọc, Anki, kênh native) trong `build()` / `FutureProvider` của
+     màn: chạy nền, có kết quả thì cập nhật (`E-BUILDWAIT`). Mọi lần chờ dịch vụ phải có `timeout`.
+   - Chạm → đổi giao diện trước, gọi dịch vụ sau (R-TN-1). Đang đọc dữ liệu → không hiện trạng thái sai ("0", "hết").
+   - Ghi đĩa / log không chặn kết quả người dùng đang chờ.
+   - Thao tác mới cần đo → thêm mốc `PerfProbe` (`lib/core/utils/perf_probe.dart`) và ngưỡng trong
+     `tool/device_check.py`.
+   - Xong thì **tự đo trên máy**: `python tool/device_check.py --build` (cắm máy) — mọi dòng phải "đạt"; ghi số đo
+     vào kế hoạch / sổ lỗi. Không có máy → nói rõ "chưa đo trên máy", không báo xong.
 
 ## Việc → đọc reference nào
 
@@ -59,6 +68,7 @@ description: Bộ chuẩn code của Hanasu (Flutter, Riverpod, go_router, featu
 | `fontSize:` bằng số ngoài `app_text_styles.dart` | `W-FONT` |
 | Chuỗi tiếng Việt viết thẳng trong `lib/` (phải qua l10n) | `W-STRING` |
 | File > 400 dòng | `W-LONG` |
+| `build()` / `FutureProvider` trong `features/` chờ thứ không phải kho dữ liệu (R-TN-4) | `E-BUILDWAIT` |
 | Sửa tay file sinh tự động (`lib/l10n/gen/`) | không (quy ước) |
 | Dựng tạm giao diện chưa có thiết kế | không (quy ước — xem `/ui-apply phieu`) |
 

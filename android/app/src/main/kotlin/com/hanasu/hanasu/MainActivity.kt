@@ -13,6 +13,9 @@ class MainActivity : FlutterActivity() {
         anki = AnkiDroidChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         morph = MorphChannel(flutterEngine.dartExecutor.binaryMessenger)
         system = SystemSettingsChannel(this, flutterEngine.dartExecutor.binaryMessenger)
+        // Bản Hanasu Demo: tạo thư mục riêng trên bộ nhớ ngoài để tool/device_speak.py đẩy câu "nói" giả vào
+        // (lib/app/demo/scripted_speech.dart). Thư mục này chỉ hệ thống tạo được, app thật không cần.
+        if (packageName.endsWith(".demo")) getExternalFilesDir(null)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {

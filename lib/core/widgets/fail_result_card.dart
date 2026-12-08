@@ -5,6 +5,9 @@ import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_text_styles.dart';
 import 'app_icon.dart';
+import 'motion.dart';
+import 'playing_speaker.dart';
+import 'result_card.dart';
 
 /// Icon loa gạch nhỏ ở hàng "Cách thêm" (design: 16 — không có token riêng).
 const _noteIcon = 16.0;
@@ -34,6 +37,9 @@ class FailResultCard extends StatelessWidget {
     this.footnote,
     this.voiceAvailable = true,
     this.onVoiceHelp,
+    this.readingChoices = const [],
+    this.readingChosen,
+    this.onChooseReading,
   });
 
   /// Từ đích tiếng Nhật.
@@ -60,9 +66,25 @@ class FailResultCard extends StatelessWidget {
   /// Có → hàng "Cách thêm" cuối thẻ, bấm mở khay VoiceMissing.
   final VoidCallback? onVoiceHelp;
 
+  /// Hỏi cách đọc lần đầu khi trượt (FailReading*, R-VAO-7): có [readingChoices] → bỏ dòng cách đọc, hiện khối hỏi;
+  /// chưa chọn ([readingChosen] null) thì chưa có nút loa (âm mẫu phụ thuộc cách đọc).
+  final List<String> readingChoices;
+  final String? readingChosen;
+  final ValueChanged<String>? onChooseReading;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final asking = readingChoices.isNotEmpty;
+    final speaker = asking && readingChosen == null
+        ? null
+        : voiceAvailable
+        ? _SpeakerButton(
+            playing: speakerPlaying,
+            semanticLabel: l10n.a11yReplayModel,
+            onPressed: onReplay,
+          )
+        : _SpeakerOff(semanticLabel: l10n.a11yNoVoice);
     return Semantics(
       container: true,
       label: l10n.a11yResult,
@@ -87,28 +109,32 @@ class FailResultCard extends StatelessWidget {
                         style: AppTextStyles.targetJa,
                         locale: const Locale('ja'),
                       ),
-                      const SizedBox(height: AppSpacing.s4),
-                      Text(
-                        reading,
-                        style: AppTextStyles.body.copyWith(
-                          fontFamily: AppFonts.japanese,
+                      if (!asking) ...[
+                        const SizedBox(height: AppSpacing.s4),
+                        Text(
+                          reading,
+                          style: AppTextStyles.body.copyWith(
+                            fontFamily: AppFonts.japanese,
+                          ),
+                          locale: const Locale('ja'),
                         ),
-                        locale: const Locale('ja'),
-                      ),
+                      ],
                     ],
                   ),
                 ),
                 const SizedBox(width: AppSpacing.s12),
-                if (voiceAvailable)
-                  _SpeakerButton(
-                    playing: speakerPlaying,
-                    semanticLabel: l10n.a11yReplayModel,
-                    onPressed: onReplay,
-                  )
-                else
-                  _SpeakerOff(semanticLabel: l10n.a11yNoVoice),
+                // Nút loa hiện sau khi chọn cách đọc: mờ vào (Motion #11).
+                FadeSwitcher(child: speaker ?? const SizedBox.shrink()),
               ],
             ),
+            if (asking) ...[
+              const SizedBox(height: AppSpacing.s12),
+              ReadingAsk(
+                choices: readingChoices,
+                chosen: readingChosen,
+                onChoose: onChooseReading,
+              ),
+            ],
             const SizedBox(height: AppSpacing.s12),
             ConstrainedBox(
               constraints: const BoxConstraints(minHeight: AppSizes.touchMin),
@@ -175,7 +201,7 @@ class FailBadge extends StatelessWidget {
             shape: BoxShape.circle,
           ),
           child: AppIcon(
-            mark == FailMark.failed ? AppIconKind.dash : AppIconKind.check,
+            mark == FailMark.failed ? AppIcons.minus : AppIcons.check,
             size: 14,
             color: AppColors.onPrimary,
           ),
@@ -217,11 +243,13 @@ class _SpeakerButton extends StatelessWidget {
           child: SizedBox.square(
             dimension: AppSizes.touchMin,
             child: Center(
-              child: AppIcon(
-                AppIconKind.speaker,
-                size: AppSizes.iconHeader,
-                color: playing ? AppColors.onPrimary : AppColors.textPrimary,
-              ),
+              child: playing
+                  ? const PlayingSpeaker()
+                  : const AppIcon(
+                      AppIcons.volume,
+                      size: AppSizes.iconHeader,
+                      color: AppColors.textPrimary,
+                    ),
             ),
           ),
         ),
@@ -251,7 +279,7 @@ class _SpeakerOff extends StatelessWidget {
         ),
         child: const Center(
           child: AppIcon(
-            AppIconKind.speakerOff,
+            AppIcons.volumeOff,
             size: AppSizes.iconHeader,
             color: AppColors.textSecondary,
           ),
@@ -295,7 +323,7 @@ class _VoiceHelpRow extends StatelessWidget {
           child: Row(
             children: [
               const AppIcon(
-                AppIconKind.speakerOff,
+                AppIcons.volumeOff,
                 size: _noteIcon,
                 color: AppColors.textSecondary,
               ),

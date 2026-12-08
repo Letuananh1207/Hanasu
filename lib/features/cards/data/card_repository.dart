@@ -6,7 +6,8 @@ import 'models/card.dart';
 
 /// Kho thẻ trên máy. Bản thật: `DriftCardRepository` (ghi đè trong `app/bootstrap.dart`).
 abstract interface class CardRepository {
-  /// Thẻ đến hạn tính đến ngày học [day] (kể cả thẻ tốt nghiệp đến lịch kiểm tra lại).
+  /// Thẻ đến hạn tính đến ngày học [day] (kể cả thẻ tốt nghiệp đến lịch kiểm tra lại); bỏ thẻ người học bỏ chọn
+  /// (R-VAO-8).
   Future<List<Card>> dueCards(DateTime day);
 
   /// Số thẻ đến hạn ở [day], phát lại mỗi khi kho đổi (Trang chủ, R-PHIEN-6).
@@ -31,8 +32,9 @@ final class InMemoryCardRepository implements CardRepository {
   final _changes = StreamController<void>.broadcast();
 
   @override
-  Future<List<Card>> dueCards(DateTime day) async =>
-      _cards.values.where((c) => !c.dueDate.isAfter(day)).toList();
+  Future<List<Card>> dueCards(DateTime day) async => _cards.values
+      .where((c) => c.selected && !c.dueDate.isAfter(day))
+      .toList();
 
   @override
   Stream<int> watchDueCount(DateTime day) async* {
@@ -52,5 +54,6 @@ final class InMemoryCardRepository implements CardRepository {
   }
 }
 
-final cardRepositoryProvider =
-    Provider<CardRepository>((ref) => InMemoryCardRepository());
+final cardRepositoryProvider = Provider<CardRepository>(
+  (ref) => InMemoryCardRepository(),
+);

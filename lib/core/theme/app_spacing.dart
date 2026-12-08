@@ -81,8 +81,21 @@ abstract final class AppSizes {
   /// Cao tối thiểu dòng chọn deck / trường.
   static const listRow = 52.0;
 
-  /// Khay cao: khoảng từ đỉnh màn.
-  static const sheetTop = 48.0;
+  /// Khay cao: khoảng từ đỉnh khung 390 × 844 (gồm thanh trạng thái `safeTop` 47; 2026-12-08.10, trước là 48).
+  static const sheetTop = 59.0;
+
+  /// Bố cục (design `Layout`, 2026-12-08.10). Thanh trạng thái trên khung vẽ (`safeTop`) — code dùng `SafeArea`; chỉ
+  /// dùng để đổi mốc của thiết kế (tính từ đỉnh khung) sang khoảng dưới vùng an toàn.
+  static const safeTop = 47.0;
+
+  /// Từ mép dưới vùng an toàn trên tới header (header y 51–95).
+  static const headerTop = 4.0;
+
+  /// Từ đáy header tới đỉnh khối đề bài — đề neo cố định (y 183), không căn giữa.
+  static const contentTop = 80.0;
+
+  /// Từ đáy màn tới tâm nút chính (mic Luyện, "Bắt đầu", nút đen) — tâm ở y 676 trên mọi màn.
+  static const actionCenterFromBottom = 168.0;
   static const sheetHandleWidth = 36.0;
   static const sheetHandleHeight = 4.0;
 

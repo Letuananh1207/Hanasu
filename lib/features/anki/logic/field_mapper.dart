@@ -7,13 +7,17 @@ import 'mapping_draft.dart';
 AnkiNote? mapNote(RawAnkiNote raw, AnkiNoteType type, FieldMapping mapping) {
   String field(String? name) => name == null ? '' : fieldValue(raw, type, name);
 
-  final target = targetText(field(mapping.target));
-  final meaning = plainText(field(mapping.meaningVi));
+  final targetField = field(mapping.target);
+  final target = targetText(targetField);
+  // Nghĩa nhiều dòng → chỉ dòng đầu làm đề (SPEC §2a).
+  final meaning = plainText(field(mapping.meaningVi)).split('\n').first;
   if (target.isEmpty || meaning.isEmpty) return null;
+  final reading = targetText(field(mapping.reading));
   return AnkiNote(
     noteId: raw.noteId,
     target: target,
-    reading: targetText(field(mapping.reading)),
+    // Trường Cách đọc trống → cách đọc ghép từ furigana của trường Từ (nếu có); vẫn trống → app tự lấy (R-VAO-7).
+    reading: reading.isNotEmpty ? reading : furiganaReading(targetField),
     meaningVi: meaning,
     situationsVi: [
       for (final name in mapping.situations) ...splitLines(field(name)),
@@ -32,7 +36,10 @@ String fieldValue(RawAnkiNote raw, AnkiNoteType type, String name) {
 String plainText(String html) {
   final text = html
       .replaceAll(RegExp(r'<\s*br\s*/?\s*>', caseSensitive: false), '\n')
-      .replaceAll(RegExp(r'<\s*/?\s*(div|p|li)\b[^>]*>', caseSensitive: false), '\n')
+      .replaceAll(
+        RegExp(r'<\s*/?\s*(div|p|li)\b[^>]*>', caseSensitive: false),
+        '\n',
+      )
       .replaceAll(RegExp(r'<[^>]*>'), '')
       .replaceAll(RegExp(r'\[sound:[^\]]*\]'), '')
       .replaceAll('&nbsp;', ' ')
@@ -49,9 +56,19 @@ String plainText(String html) {
 }
 
 /// Từ đích / cách đọc: chữ thuần, bỏ furigana kiểu Anki (`諦[あきら]める` → `諦める`) và khoảng trắng.
-String targetText(String html) => plainText(html)
-    .replaceAll(RegExp(r'\[[^\]]*\]'), '')
-    .replaceAll(RegExp(r'\s+'), '');
+String targetText(String html) => plainText(
+  html,
+).replaceAll(RegExp(r'\[[^\]]*\]'), '').replaceAll(RegExp(r'\s+'), '');
+
+/// Cách đọc từ furigana kiểu Anki: `諦[あきら]める` → `あきらめる`, `日本[にほん] 語[ご]` → `にほんご`. Không có
+/// furigana → `''`.
+String furiganaReading(String html) {
+  final text = plainText(html);
+  if (!text.contains('[')) return '';
+  return text
+      .replaceAllMapped(RegExp(r'[㐀-鿿豈-﫿々〆ヶ]+\[([^\]]*)\]'), (m) => m[1]!)
+      .replaceAll(RegExp(r'\s+'), '');
+}
 
 /// Mỗi dòng (sau khi bỏ HTML) là một tình huống.
 List<String> splitLines(String html) {
@@ -101,7 +118,40 @@ MappingDraft guessMapping(AnkiNoteType type) {
   );
 }
 
-const _situationKeys = ['situation', 'tình huống', 'tinh huong', 'scenario', '場面'];
-const _readingKeys = ['reading', 'kana', 'furigana', 'cách đọc', 'cach doc', '読み'];
-const _targetKeys = ['expression', 'vocab', 'word', 'term', 'từ', 'tu vung', '単語', '表現', 'kanji', 'front'];
-const _meaningKeys = ['nghĩa', 'nghia', 'vietnamese', 'tiếng việt', 'meaning', 'definition', '意味', 'back'];
+const _situationKeys = [
+  'situation',
+  'tình huống',
+  'tinh huong',
+  'scenario',
+  '場面',
+];
+const _readingKeys = [
+  'reading',
+  'kana',
+  'furigana',
+  'cách đọc',
+  'cach doc',
+  '読み',
+];
+const _targetKeys = [
+  'expression',
+  'vocab',
+  'word',
+  'term',
+  'từ',
+  'tu vung',
+  '単語',
+  '表現',
+  'kanji',
+  'front',
+];
+const _meaningKeys = [
+  'nghĩa',
+  'nghia',
+  'vietnamese',
+  'tiếng việt',
+  'meaning',
+  'definition',
+  '意味',
+  'back',
+];

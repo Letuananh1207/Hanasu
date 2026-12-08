@@ -11,9 +11,12 @@ const _icon = 16.0;
 /// Báo nhẹ thay dòng trên mic (PracticeNotHeard / TimedNotHeard): icon sóng 16 + chữ 14/500 `textPrimary`, gap 6,
 /// đọc ngay cho trình đọc màn hình (`role="status"`).
 class NotHeardStatus extends StatelessWidget {
-  const NotHeardStatus({super.key, required this.text});
+  const NotHeardStatus({super.key, required this.text, this.icon = true});
 
   final String text;
+
+  /// Báo "Nói thành câu" (TimedNoSituationShort) chỉ có chữ.
+  final bool icon;
 
   @override
   Widget build(BuildContext context) {
@@ -22,12 +25,14 @@ class NotHeardStatus extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const AppIcon(
-            AppIconKind.wave,
-            size: _icon,
-            color: AppColors.textPrimary,
-          ),
-          const SizedBox(width: AppSpacing.s6),
+          if (icon) ...[
+            const AppIcon(
+              AppIcons.audioLines,
+              size: _icon,
+              color: AppColors.textPrimary,
+            ),
+            const SizedBox(width: AppSpacing.s6),
+          ],
           Flexible(
             child: Text(
               text,

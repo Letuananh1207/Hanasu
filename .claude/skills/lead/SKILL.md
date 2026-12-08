@@ -63,6 +63,7 @@ Cờ cảnh báo:
 
 ## Kiểm tra cuối
 dart tool/check.dart --changed && flutter analyze && flutter test -r failures-only test/<phần> && dart tool/rule_trace.dart
+python tool/device_check.py --build    # chạm giao diện / luồng: đo trải nghiệm R-TN trên máy, ghi số đo vào đây
 ```
 
 ## 5. Duyệt rồi làm
@@ -71,7 +72,10 @@ dart tool/check.dart --changed && flutter analyze && flutter test -r failures-on
 - **Vừa/lớn**: trình tóm tắt (phạm vi + nhiệm vụ + điểm cần quyết định), dừng chờ duyệt.
 - Khi làm: đọc skill `hanasu-dev` trước; đánh `[x]` ngay khi xong từng nhiệm vụ. Gặp việc ngoài phạm vi → dừng, báo,
   không tự mở rộng.
-- Cuối: chạy Kiểm tra cuối, đổi trạng thái `xong`, báo đã sửa gì và còn chờ gì. Không commit khi chưa được yêu cầu.
+- Mỗi kế hoạch chạm màn hình / thao tác: một mục "Trải nghiệm" — quy tắc R-TN nào liên quan, chờ dịch vụ nào, đo
+  bằng mốc nào (thêm mốc + ngưỡng nếu thao tác mới). Hành vi mới mà sổ R-TN chưa nói → hỏi người dùng ngưỡng.
+- Cuối: chạy Kiểm tra cuối (gồm đo trên máy), đổi trạng thái `xong`, báo đã sửa gì, số đo, và còn chờ gì. Không
+  commit khi chưa được yêu cầu.
 
 ## Bản đồ tính năng
 
@@ -80,12 +84,15 @@ dart tool/check.dart --changed && flutter analyze && flutter test -r failures-on
 | trang chủ, màn chính, số từ hôm nay, nút Bắt đầu | `home` | `lib/features/home/` (artboard `Main`) |
 | luyện, màn luyện, đề bài, nút mic, gợi ý, kết quả, vòng thời gian, hết phiên, bộ kanji | `practice` | `lib/features/practice/` (artboard `Practice`, `Timed`, `Sentence`, `Fail*`, `Hint*`, `Session*`, `Mic*`, `SttMissing`, `VoiceMissing`, `*NotHeard`; khay lỗi `ui/widgets/speech_fault_host.dart`; phiên, chấm, nhắc lại, gợi ý ở `logic/`; bảng bộ kanji ở `data/` + `assets/data/`) |
 | thẻ, từ, tầng, tốt nghiệp, lịch ôn, đến hạn | `cards` | `lib/features/cards/data/` (model `Card`, `CardRepository`); chuyển tầng / lịch ôn ở `practice/logic/grading.dart` |
-| Anki, đồng bộ, deck, ghép trường, từ mới mỗi ngày, interval 21 ngày | `anki` | `lib/features/anki/` (SPEC §3; R-VAO) — đồng bộ `logic/anki_sync.dart`, ghép trường `logic/field_mapper.dart`, AnkiDroid `data/android_anki_source.dart` + Kotlin `AnkiDroidChannel.kt`; khay Kết nối Anki `ui/anki_sheet.dart`, luồng `logic/anki_setup_notifier.dart` |
+| Anki, đồng bộ, deck, ghép trường, từ mới mỗi ngày, interval 21 ngày | `anki` | `lib/features/anki/` (SPEC §3; R-VAO) — đồng bộ `logic/anki_sync.dart`, ghép trường `logic/field_mapper.dart`, AnkiDroid `data/android_anki_source.dart` + Kotlin `AnkiDroidChannel.kt`; khay Kết nối Anki `ui/anki_sheet.dart`, luồng `logic/anki_setup_notifier.dart`; từ chờ vào app / thiếu tình huống / chọn cách đọc `logic/word_queue.dart`, `data/waiting_repository.dart`; cách đọc tự lấy `core/speech/reading_lookup.dart` |
 | lưu trữ, cơ sở dữ liệu, drift | `db` | `lib/core/db/app_database.dart` (bảng), repository ở `features/*/data/` |
 | nhận giọng nói, speech-to-text, chấm, so từ đích, phát âm mẫu, log STT, Kuromoji, quyền micro, lỗi micro, giọng đọc | `speech` | `lib/core/speech/` (SPEC §4; R-CHAM; `decisions/0003-giong-noi.md`) — nhận giọng `stt_speech_recognizer.dart`, so khớp `morph_target_matcher.dart` + Kuromoji `android/.../MorphChannel.kt`, âm mẫu `tts_model_voice.dart`, log `stt_log_repository.dart`, quyền micro + mở cài đặt `device_speech_system.dart` + `SystemSettingsChannel.kt` (`decisions/0004-quyen-micro.md`) |
-| cài đặt, nút ba chấm, khay Cài đặt | `settings` | `lib/features/anki/ui/settings_sheet.dart` — khay trên Trang chủ, chỉ một dòng "Kết nối Anki" (thiết kế 2026-12-08.1) |
+| cài đặt, nút ba chấm, khay Cài đặt | `settings` | `lib/features/anki/ui/settings_sheet.dart` — khay trên Trang chủ: dòng "Kết nối Anki" (2026-12-08.1), dòng "Từ chờ vào app" → khay `ui/words_sheet.dart`, `logic/words_notifier.dart`, `logic/word_queue.dart` (2026-12-08.8) + phút luyện mỗi ngày `ui/daily_minutes_section.dart`, `logic/daily_minutes_notifier.dart` (2026-12-08.7); ngân sách §6a `logic/daily_budget.dart`, `daily_plan.dart`, dữ liệu `lib/features/budget/data/` |
 | điều hướng, route, chuyển màn | `router` | `lib/app/router.dart` |
 | màu, chữ, theme, khoảng cách, kích thước | `theme` | `lib/core/theme/` |
+| icon, bộ icon, chuyển động, hiệu ứng, giảm chuyển động, rung máy, vòng tải | `motion` | `lib/core/widgets/app_icon.dart` (`AppIcons`), `lib/core/theme/app_motion.dart` (`AppMotion`), `lib/core/widgets/motion.dart`, rung `lib/core/utils/haptics.dart` (design 2026-12-08.6; `decisions/0005-icon-chuyen-dong.md`) |
+| icon ứng dụng, màn khởi động, splash | `branding` | ảnh gốc `tool/make_branding.py` → `assets/branding/`, sinh file nền tảng bằng `flutter_launcher_icons.yaml`, `flutter_native_splash.yaml` |
+| chế độ thử nghiệm, demo, dữ liệu giả, Hanasu Demo | `demo` | `lib/app/demo/` (nguồn Anki giả `demo_anki_source.dart`, gieo thẻ `demo_seed.dart`), dữ liệu giả của người dùng `assets/demo/hanasu_mock.json` (đọc cho tool Python: `tool/demo_notes.py`), cờ `HANASU_DEMO` trong `lib/app/bootstrap.dart` + `android/app/build.gradle.kts` |
 | chuỗi, văn bản, dịch | `l10n` | `lib/l10n/app_vi.arb` (khoá theo `design/l10n/vi.arb`) |
 
 Đặc tả: `docs/SPEC.md`. SPEC §7 liệt kê thứ cố ý **không** có — yêu cầu chạm vào đó thì hỏi lại trước khi lập kế

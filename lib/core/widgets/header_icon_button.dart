@@ -13,7 +13,7 @@ class HeaderIconButton extends StatelessWidget {
     this.onPressed,
   });
 
-  final AppIconKind icon;
+  final AppIcons icon;
   final String semanticLabel;
   final Color color;
   final VoidCallback? onPressed;

@@ -41,28 +41,28 @@ class SpeechFaultSheet extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final (icon, title, body, steps, primary) = switch (help) {
       SpeechHelp.micDenied => (
-        AppIconKind.micOff,
+        AppIcons.micOff,
         l10n.micDeniedTitle,
         l10n.micDeniedBody,
         const <String>[],
         l10n.micAllow,
       ),
       SpeechHelp.micBlocked => (
-        AppIconKind.micOff,
+        AppIcons.micOff,
         l10n.micBlockedTitle,
         l10n.micBlockedBody,
         [l10n.micBlockedStep1, l10n.micBlockedStep2, l10n.micBlockedStep3],
         l10n.ankiOpenAppSettings,
       ),
       SpeechHelp.sttMissing => (
-        AppIconKind.wave,
+        AppIcons.audioLines,
         l10n.sttMissingTitle,
         l10n.sttMissingBody,
         [l10n.sttMissingStep1, l10n.sttMissingStep2, l10n.sttMissingStep3],
         l10n.sttOpenSettings,
       ),
       SpeechHelp.voiceMissing => (
-        AppIconKind.speaker,
+        AppIcons.volume,
         l10n.voiceMissingTitle,
         l10n.voiceMissingBody,
         [
