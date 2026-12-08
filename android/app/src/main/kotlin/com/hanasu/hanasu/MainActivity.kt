@@ -5,15 +5,19 @@ import io.flutter.embedding.engine.FlutterEngine
 
 class MainActivity : FlutterActivity() {
     private var anki: AnkiDroidChannel? = null
+    private var morph: MorphChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         anki = AnkiDroidChannel(this, flutterEngine.dartExecutor.binaryMessenger)
+        morph = MorphChannel(flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         anki?.dispose()
         anki = null
+        morph?.dispose()
+        morph = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

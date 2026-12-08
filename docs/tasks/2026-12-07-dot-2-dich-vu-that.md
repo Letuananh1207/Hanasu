@@ -1,7 +1,7 @@
 # Đợt 2: dịch vụ thật — lưu thẻ, Anki, giọng nói
 
 - Yêu cầu: "ghi việc cần làm tiếp theo vào chỗ lead" (tiếp sau `docs/tasks/2026-12-07-logic-loi.md`)
-- Loại: thêm · Cỡ: lớn · Trạng thái: đang làm
+- Loại: thêm · Cỡ: lớn · Trạng thái: xong (còn thử máy; quyết định 9 mở)
 
 ## Bối cảnh
 Logic lõi đã xong và chạy với bản giả (62 test). App thật vẫn hiện 0 từ vì thiếu: nơi lưu thẻ, nguồn thẻ (Anki),
@@ -30,6 +30,11 @@ Quy tắc còn `sửa`: R-VAO-3, R-CHAM-3, R-CHAM-4, R-CHAM-6, R-CHAM-10.
   một trường (mỗi dòng một tình huống) hoặc nhiều trường cộng lại; bỏ thẻ HTML. Cần màn chọn deck / ghép trường →
   chờ thiết kế.
 - 4 → **dịch vụ nhận giọng của hệ điều hành** (gói `speech_to_text`, ja-JP).
+- 5 → **phân tích hình thái native** (Kuromoji trên Android) — 2026-12-08.
+- 6 → **giọng đọc của máy** (`flutter_tts`, ja-JP) — 2026-12-08.
+- 7 → bộ thủ KANJIDIC2 đóng gói (2026-12-08). 10 → xác nhận qua thiết kế 2026-12-08.3.
+- 8 → **bảng log trong DB, giữ 500 dòng**, không màn xem — 2026-12-08.
+- Nhiệm vụ 3, 4, 5, 7: kế hoạch con `docs/tasks/2026-12-08-giong-noi-that.md`.
 
 ## Cần quyết định (hỏi người dùng trước khi làm mục tương ứng)
 1. **Lưu thẻ trên máy**: SQLite (drift / sqflite) hay tệp JSON / key-value. Có cần sao lưu không.
@@ -54,7 +59,7 @@ Quy tắc còn `sửa`: R-VAO-3, R-CHAM-3, R-CHAM-4, R-CHAM-6, R-CHAM-10.
 - [x] 1. Kho thẻ lưu thật (quyết định 1) — `cards/data/drift_card_repository.dart`, `core/db/app_database.dart`,
       nối ở `app/bootstrap.dart` — test: `test/features/cards/data/drift_card_repository_test.dart` (lưu, đọc lại,
       ghi đè, đếm đến hạn, phát lại khi đổi, sống qua lần mở lại). Cần thử máy: mở app lần đầu tạo được DB.
-- [ ] 2. Đọc thẻ Anki + đồng bộ ngầm (quyết định 2, 3 — đã chốt; sổ quy tắc: R-VAO-5, R-VAO-6, R-TANG-8 mới)
+- [x] 2. Đọc thẻ Anki + đồng bộ ngầm (quyết định 2, 3 — đã chốt; sổ quy tắc: R-VAO-5, R-VAO-6, R-TANG-8 mới)
   - [x] 2.1 R-TANG-8: thẻ < 3 tình huống dừng ở tầng 2 — `practice/logic/grading.dart` — test `test/rules/`.
   - [x] 2.2 Chuyển cơ sở dữ liệu sang `lib/core/db/app_database.dart` (thẻ + cấu hình Anki); chưa phát hành nên
         vẫn `schemaVersion` 1.
@@ -72,13 +77,13 @@ Quy tắc còn `sửa`: R-VAO-3, R-CHAM-3, R-CHAM-4, R-CHAM-6, R-CHAM-10.
   - [x] 2.8 Phiếu thiết kế `docs/phieu_thiet_ke/2026-12-07-ket-noi-anki.md` (chọn deck, ghép trường, quyền).
   - [x] 2.9 Giao diện Kết nối Anki — đã áp thiết kế 2026-12-08.1 (`docs/tasks/2026-12-08-ap-ket-noi-anki.md`); trước đây chờ thiết kế (`2026-12-07-ket-noi-anki.md`). Xem trước thẻ mẫu (nếu thiết kế có)
         cần thêm hàm đọc vài note mẫu ở `AnkiSource`.
-- [ ] 3. Speech-to-text + quyền micro (quyết định 4) — `core/speech/` — cần thử máy.
-- [ ] 4. Bộ so từ đích theo hình thái (quyết định 5) — `core/speech/` — test: ví dụ R-CHAM-3, R-CHAM-4, R-NHAC-2
+- [x] 3. Speech-to-text + quyền micro (quyết định 4) — `core/speech/` — cần thử máy.
+- [x] 4. Bộ so từ đích theo hình thái (quyết định 5) — `core/speech/` — test: ví dụ R-CHAM-3, R-CHAM-4, R-NHAC-2
       (`諦めました`, `あきらめた` đạt; `やめました` không; `諦めるました` vẫn đạt).
-- [ ] 5. Phát âm mẫu (quyết định 6) — `core/speech/` — cần thử máy.
-- [ ] 6. Dữ liệu gợi ý 3 mức (quyết định 7) — logic + test R-CHAM-6; giao diện chờ thiết kế.
-- [ ] 7. Log văn bản STT (quyết định 8) — test R-CHAM-10.
-- [ ] 8. Sổ quy tắc: các mã còn `sửa` → `ok`; ghi `decisions/` cho từng gói đã chọn.
+- [x] 5. Phát âm mẫu (quyết định 6) — `core/speech/` — cần thử máy.
+- [x] 6. Dữ liệu gợi ý 3 mức (quyết định 7) — KANJIDIC2 đóng gói; logic + giao diện đã áp (`docs/tasks/2026-12-08-ap-luyen.md`).
+- [x] 7. Log văn bản STT (quyết định 8) — test R-CHAM-10.
+- [x] 8. Sổ quy tắc: các mã còn `sửa` → `ok`; ghi `decisions/` cho từng gói đã chọn (`0002`, `0003`).
 
 ## Song song — việc của phiên thiết kế (`/ui-design`)
 Phiếu `chờ thiết kế`: Đang nghe tầng 1, gợi ý đã mở, hết phiên, Trang chủ 0 từ, Cài đặt, Kết nối Anki (`docs/phieu_thiet_ke/`).

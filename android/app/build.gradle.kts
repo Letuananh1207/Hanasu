@@ -30,15 +30,28 @@ android {
         versionName = flutter.versionName
     }
 
+    packaging {
+        resources {
+            // kuromoji-core và kuromoji-ipadic cùng có các file này (giấy phép Apache 2.0 / IPADIC) — giữ một bản.
+            pickFirsts += listOf("META-INF/CONTRIBUTORS.md", "META-INF/LICENSE.md", "META-INF/NOTICE.md")
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig = signingConfigs.getByName("debug")
+            proguardFiles("proguard-rules.pro")
         }
     }
 }
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Tách từ tiếng Nhật cho so từ đích (R-CHAM-3). Apache 2.0; từ điển IPADIC nằm trong jar (~13 MB).
+    implementation("com.atilika.kuromoji:kuromoji-ipadic:0.9.0")
 }

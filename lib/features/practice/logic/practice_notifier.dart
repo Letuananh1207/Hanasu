@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/speech/speech.dart';
+import '../../../core/speech/stt_log_repository.dart';
 import '../../../core/utils/clock.dart';
 import '../../cards/data/card_repository.dart';
 import '../../cards/data/models/card.dart';
@@ -38,6 +39,8 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
   Duration _elapsed = Duration.zero;
   RepeatStep? _repeat;
 
+  /// Khay lỗi cố định (từ chối quyền micro, thiếu / lỗi nhận giọng) đang mở → đồng hồ tạm dừng (R-CHAM-11).
+  bool _speechFault = false;
   /// Lần trượt hiện tại có phải lần thử đầu trong phiên (chỉ lần này được chấm, R-TANG-5).
   bool _failedOnFirstAttempt = false;
   bool _leavesOnFail = false;
@@ -71,6 +74,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
 
   /// Giữ mic: nói đáp án, hoặc nhắc lại sau khi trượt.
   Future<void> holdStart() async {
+    if (_speechFault) return;
     final repeat = _repeat;
     if (repeat != null) {
       if (repeat.phase != RepeatPhase.awaitRepeat) return;
@@ -81,7 +85,35 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
       return;
     }
     _emit();
-    await ref.read(speechRecognizerProvider).start();
+    try {
+      await ref.read(speechRecognizerProvider).start();
+    } on Object {
+      // Micro bị từ chối / nhận giọng thiếu hoặc lỗi → không tính lần nói; khay lỗi mở, đồng hồ dừng (R-CHAM-11).
+      if (!ref.mounted) return;
+      _speechFault = true;
+      _ticker?.cancel();
+      _heardNothing();
+    }
+  }
+
+  /// Đóng khay lỗi cố định (Đóng, "Để sau", sửa xong): đồng hồ tầng 2–3 chạy tiếp từ chỗ dừng (R-CHAM-11).
+  void dismissSpeechFault() {
+    if (!_speechFault) return;
+    _speechFault = false;
+    if (_repeat == null && _answer == _Answer.waiting) _startTicker();
+    _emit();
+  }
+
+  /// R-CHAM-11: không nghe được gì → quay lại chờ nói (đồng hồ tầng 2–3 chạy tiếp, trừ khi khay lỗi đang mở).
+  void _heardNothing() {
+    final repeat = _repeat;
+    if (repeat != null) {
+      _repeat = repeat.heardNothing();
+    } else if (_answer == _Answer.listening || _answer == _Answer.recognizing) {
+      _answer = _Answer.waiting;
+      if (_ticker?.isActive != true && !_speechFault) _startTicker();
+    }
+    _emit();
   }
 
   /// Thả mic: chấm (R-CHAM-3, 5, 7) hoặc kiểm câu nhắc lại (R-NHAC-2, 3).
@@ -97,11 +129,23 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
       _answer = _Answer.recognizing;
       _emit();
     }
-    final transcript = await ref.read(speechRecognizerProvider).stop();
+    String transcript;
+    try {
+      transcript = await ref.read(speechRecognizerProvider).stop();
+    } on Object {
+      transcript = '';
+    }
     if (!ref.mounted) return;
-    final span = ref
+    if (transcript.trim().isEmpty) {
+      _heardNothing();
+      return;
+    }
+    final span = await ref
         .read(targetMatcherProvider)
         .find(transcript, target: card.target, reading: card.reading);
+    if (!ref.mounted) return;
+    await _log(card, transcript, matched: span != null);
+    if (!ref.mounted) return;
     if (listeningRepeat) {
       _repeat = _repeat!.heard(matched: span != null);
       _emit();
@@ -131,7 +175,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
 
   /// Mở gợi ý mức tiếp theo (R-CHAM-6): chỉ lúc chờ nói; đồng hồ tầng 2–3 vẫn chạy.
   void openHint() {
-    if (_repeat != null || _answer != _Answer.waiting) return;
+    if (_speechFault || _repeat != null || _answer != _Answer.waiting) return;
     if (_hints >= hintLevels) return;
     _hints++;
     _emit();
@@ -164,6 +208,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
     _stopTimers();
     _before = _card;
     _answer = _Answer.waiting;
+    _speechFault = false;
     _hints = 0;
     _elapsed = Duration.zero;
     _repeat = null;
@@ -245,6 +290,28 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
     return finished && _nextSession().isDone;
   }
 
+  /// R-CHAM-10: ghi văn bản nghe được. Lỗi ghi log không được làm hỏng lần luyện.
+  Future<void> _log(
+    Card card,
+    String transcript, {
+    required bool matched,
+  }) async {
+    try {
+      await ref
+          .read(sttLogRepositoryProvider)
+          .add(
+            SttLogEntry(
+              at: ref.read(clockProvider).now(),
+              target: card.target,
+              transcript: transcript,
+              matched: matched,
+            ),
+          );
+    } on Object {
+      // Bỏ qua.
+    }
+  }
+
   Future<void> _save(Card card) async {
     _cards[card.ankiNoteId] = card;
     await _repo.save(card);
@@ -292,6 +359,7 @@ class PracticeNotifier extends AsyncNotifier<PracticeViewState> {
                   const MapKanjiRadicals({}),
             ),
       lastCard: lastCard,
+      speechFaultOpen: _speechFault,
     );
   }
 

@@ -10,4 +10,5 @@ void main() {
   final container = createAppContainer();
   runApp(UncontrolledProviderScope(container: container, child: const HanasuApp()));
   syncAnkiInBackground(container);
+  warmUpSpeech(container);
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hanasu/core/speech/speech.dart';
+import 'package:hanasu/core/speech/stt_log_repository.dart';
 import 'package:hanasu/core/widgets/mic_button.dart';
 import 'package:hanasu/core/utils/clock.dart';
 import 'package:hanasu/features/cards/data/card_repository.dart';
@@ -24,6 +25,7 @@ class Harness {
   final InMemoryCardRepository repo;
   final speech = FakeRecognizer();
   final voice = FakeVoice();
+  final log = InMemorySttLogRepository();
 
   Future<void> start() async {
     await tester.pumpApp(
@@ -34,6 +36,7 @@ class Harness {
         speechRecognizerProvider.overrideWithValue(speech),
         targetMatcherProvider.overrideWithValue(FakeMatcher()),
         modelVoiceProvider.overrideWithValue(voice),
+        sttLogRepositoryProvider.overrideWithValue(log),
         kanjiRadicalsProvider.overrideWithValue(
           const AsyncData(MapKanjiRadicals({'諦': '言'})),
         ),
@@ -309,5 +312,103 @@ void main() {
     await h.say('諦める');
     expect(h.view!.phase, PracticePhase.failDone);
     expect(h.view!.lastCard, isFalse);
+  });
+
+  testWidgets('R-CHAM-11: không nghe được gì → không tính, vẫn chờ nói (kể cả đã mở hết gợi ý)', (tester) async {
+    final h = Harness(tester, [card()]);
+    await h.start();
+    h.n
+      ..openHint()
+      ..openHint()
+      ..openHint();
+    await h.say('');
+    expect(h.view!.phase, PracticePhase.waiting);
+    expect(h.view!.hintsOpened, 3);
+    expect(find.text('Lần nói này là lần cuối'), findsOneWidget);
+    expect((await h.stored(1)).tier, CardTier.tier1);
+    expect((await h.stored(1)).dueDate, day(0));
+  });
+
+  testWidgets('R-CHAM-11: micro lỗi khi bắt đầu nghe → khay lỗi, đóng khay → quay lại chờ nói', (tester) async {
+    final h = Harness(tester, [card()]);
+    await h.start();
+    h.speech.failStart = true;
+    await h.n.holdStart();
+    await tester.pump();
+    expect(h.view!.phase, PracticePhase.waiting);
+    expect(h.view!.speechFaultOpen, isTrue);
+    expect((await h.stored(1)).tier, CardTier.tier1);
+    h.n.dismissSpeechFault();
+    expect(h.view!.speechFaultOpen, isFalse);
+    h.speech.failStart = false;
+    await h.say('途中で諦めました');
+    expect(h.view!.phase, PracticePhase.passed);
+  });
+
+  testWidgets('R-CHAM-11: tầng 2 còn 1,5 giây, bị từ chối quyền micro → đồng hồ đứng; đóng khay → chạy tiếp từ 1,5 giây', (tester) async {
+    final h = Harness(tester, [card(tier: CardTier.tier2)]);
+    await h.start();
+    await tester.pump(const Duration(milliseconds: 1500));
+    h.speech.failStart = true;
+    await h.n.holdStart();
+    await tester.pump();
+    expect(h.view!.speechFaultOpen, isTrue);
+    final left = h.view!.timeRemaining;
+    expect(left, closeTo(0.5, 0.02));
+    // Khay mở lâu hơn cả giới hạn 3 giây → vẫn không trượt, đồng hồ không chạy, không về đầy.
+    await tester.pump(const Duration(seconds: 5));
+    expect(h.view!.phase, PracticePhase.waiting);
+    expect(h.view!.timeRemaining, left);
+    h.n.dismissSpeechFault();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(h.view!.timeRemaining, lessThan(left));
+    expect(h.view!.timeRemaining, greaterThan(0));
+    await tester.pump(const Duration(milliseconds: 1100));
+    expect(h.view!.phase.isFail, isTrue);
+  });
+
+  testWidgets('R-CHAM-11: tầng 2 không nghe được gì (văn bản rỗng) → đồng hồ chạy tiếp, không hiện khay lỗi', (tester) async {
+    final h = Harness(tester, [card(tier: CardTier.tier2)]);
+    await h.start();
+    await tester.pump(const Duration(seconds: 1));
+    await h.say('');
+    final left = h.view!.timeRemaining;
+    expect(h.view!.phase, PracticePhase.waiting);
+    expect(h.view!.speechFaultOpen, isFalse);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(h.view!.timeRemaining, lessThan(left));
+  });
+
+  testWidgets('R-CHAM-11: nhắc lại mà không nghe được gì → vẫn chờ nhắc lại, không tính lần không khớp', (tester) async {
+    final h = Harness(tester, [card(), card(id: 2, target: '気を配る')]);
+    await h.start();
+    h.n
+      ..openHint()
+      ..openHint()
+      ..openHint();
+    await h.say('はい');
+    expect(h.view!.phase, PracticePhase.failAwaitRepeat);
+    await h.say('');
+    expect(h.view!.phase, PracticePhase.failAwaitRepeat);
+    expect(h.voice.plays, 1);
+    await h.say('はい');
+    expect(h.view!.phase, PracticePhase.failAwaitRepeat);
+    expect(h.voice.plays, 2); // lần không khớp đầu tiên → phát mẫu lại (R-NHAC-3)
+  });
+
+  testWidgets('R-CHAM-10: mỗi lần nói (cả nhắc lại) ghi một dòng văn bản; không nghe được gì thì không ghi', (tester) async {
+    final h = Harness(tester, [card(), card(id: 2, target: '気を配る')]);
+    await h.start();
+    await h.say('');
+    await h.say('やめました');
+    h.n
+      ..openHint()
+      ..openHint()
+      ..openHint();
+    await h.say('はい');
+    await h.say('諦めます');
+    final lines = await h.log.recent();
+    expect(lines.map((e) => (e.target, e.transcript, e.matched)), [('諦める', '諦めます', true), ('諦める', 'はい', false), ('諦める', 'やめました', false)]);
+    expect(lines.first.at, DateTime(2026, 12, 1, 10));
   });
 }

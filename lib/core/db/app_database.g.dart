@@ -812,12 +812,357 @@ class AnkiConfigEntriesCompanion extends UpdateCompanion<AnkiConfigRow> {
   }
 }
 
+class $SttLogEntriesTable extends SttLogEntries
+    with TableInfo<$SttLogEntriesTable, SttLogRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SttLogEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _atMeta = const VerificationMeta('at');
+  @override
+  late final GeneratedColumn<DateTime> at = GeneratedColumn<DateTime>(
+    'at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _targetMeta = const VerificationMeta('target');
+  @override
+  late final GeneratedColumn<String> target = GeneratedColumn<String>(
+    'target',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _transcriptMeta = const VerificationMeta(
+    'transcript',
+  );
+  @override
+  late final GeneratedColumn<String> transcript = GeneratedColumn<String>(
+    'transcript',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _matchedMeta = const VerificationMeta(
+    'matched',
+  );
+  @override
+  late final GeneratedColumn<bool> matched = GeneratedColumn<bool>(
+    'matched',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("matched" IN (0, 1))',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, at, target, transcript, matched];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'stt_log_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SttLogRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('at')) {
+      context.handle(_atMeta, at.isAcceptableOrUnknown(data['at']!, _atMeta));
+    } else if (isInserting) {
+      context.missing(_atMeta);
+    }
+    if (data.containsKey('target')) {
+      context.handle(
+        _targetMeta,
+        target.isAcceptableOrUnknown(data['target']!, _targetMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_targetMeta);
+    }
+    if (data.containsKey('transcript')) {
+      context.handle(
+        _transcriptMeta,
+        transcript.isAcceptableOrUnknown(data['transcript']!, _transcriptMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_transcriptMeta);
+    }
+    if (data.containsKey('matched')) {
+      context.handle(
+        _matchedMeta,
+        matched.isAcceptableOrUnknown(data['matched']!, _matchedMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_matchedMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SttLogRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SttLogRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      at: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}at'],
+      )!,
+      target: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}target'],
+      )!,
+      transcript: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}transcript'],
+      )!,
+      matched: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}matched'],
+      )!,
+    );
+  }
+
+  @override
+  $SttLogEntriesTable createAlias(String alias) {
+    return $SttLogEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class SttLogRow extends DataClass implements Insertable<SttLogRow> {
+  final int id;
+  final DateTime at;
+  final String target;
+  final String transcript;
+  final bool matched;
+  const SttLogRow({
+    required this.id,
+    required this.at,
+    required this.target,
+    required this.transcript,
+    required this.matched,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['at'] = Variable<DateTime>(at);
+    map['target'] = Variable<String>(target);
+    map['transcript'] = Variable<String>(transcript);
+    map['matched'] = Variable<bool>(matched);
+    return map;
+  }
+
+  SttLogEntriesCompanion toCompanion(bool nullToAbsent) {
+    return SttLogEntriesCompanion(
+      id: Value(id),
+      at: Value(at),
+      target: Value(target),
+      transcript: Value(transcript),
+      matched: Value(matched),
+    );
+  }
+
+  factory SttLogRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SttLogRow(
+      id: serializer.fromJson<int>(json['id']),
+      at: serializer.fromJson<DateTime>(json['at']),
+      target: serializer.fromJson<String>(json['target']),
+      transcript: serializer.fromJson<String>(json['transcript']),
+      matched: serializer.fromJson<bool>(json['matched']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'at': serializer.toJson<DateTime>(at),
+      'target': serializer.toJson<String>(target),
+      'transcript': serializer.toJson<String>(transcript),
+      'matched': serializer.toJson<bool>(matched),
+    };
+  }
+
+  SttLogRow copyWith({
+    int? id,
+    DateTime? at,
+    String? target,
+    String? transcript,
+    bool? matched,
+  }) => SttLogRow(
+    id: id ?? this.id,
+    at: at ?? this.at,
+    target: target ?? this.target,
+    transcript: transcript ?? this.transcript,
+    matched: matched ?? this.matched,
+  );
+  SttLogRow copyWithCompanion(SttLogEntriesCompanion data) {
+    return SttLogRow(
+      id: data.id.present ? data.id.value : this.id,
+      at: data.at.present ? data.at.value : this.at,
+      target: data.target.present ? data.target.value : this.target,
+      transcript: data.transcript.present
+          ? data.transcript.value
+          : this.transcript,
+      matched: data.matched.present ? data.matched.value : this.matched,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SttLogRow(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('target: $target, ')
+          ..write('transcript: $transcript, ')
+          ..write('matched: $matched')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, at, target, transcript, matched);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SttLogRow &&
+          other.id == this.id &&
+          other.at == this.at &&
+          other.target == this.target &&
+          other.transcript == this.transcript &&
+          other.matched == this.matched);
+}
+
+class SttLogEntriesCompanion extends UpdateCompanion<SttLogRow> {
+  final Value<int> id;
+  final Value<DateTime> at;
+  final Value<String> target;
+  final Value<String> transcript;
+  final Value<bool> matched;
+  const SttLogEntriesCompanion({
+    this.id = const Value.absent(),
+    this.at = const Value.absent(),
+    this.target = const Value.absent(),
+    this.transcript = const Value.absent(),
+    this.matched = const Value.absent(),
+  });
+  SttLogEntriesCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime at,
+    required String target,
+    required String transcript,
+    required bool matched,
+  }) : at = Value(at),
+       target = Value(target),
+       transcript = Value(transcript),
+       matched = Value(matched);
+  static Insertable<SttLogRow> custom({
+    Expression<int>? id,
+    Expression<DateTime>? at,
+    Expression<String>? target,
+    Expression<String>? transcript,
+    Expression<bool>? matched,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (at != null) 'at': at,
+      if (target != null) 'target': target,
+      if (transcript != null) 'transcript': transcript,
+      if (matched != null) 'matched': matched,
+    });
+  }
+
+  SttLogEntriesCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? at,
+    Value<String>? target,
+    Value<String>? transcript,
+    Value<bool>? matched,
+  }) {
+    return SttLogEntriesCompanion(
+      id: id ?? this.id,
+      at: at ?? this.at,
+      target: target ?? this.target,
+      transcript: transcript ?? this.transcript,
+      matched: matched ?? this.matched,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (at.present) {
+      map['at'] = Variable<DateTime>(at.value);
+    }
+    if (target.present) {
+      map['target'] = Variable<String>(target.value);
+    }
+    if (transcript.present) {
+      map['transcript'] = Variable<String>(transcript.value);
+    }
+    if (matched.present) {
+      map['matched'] = Variable<bool>(matched.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SttLogEntriesCompanion(')
+          ..write('id: $id, ')
+          ..write('at: $at, ')
+          ..write('target: $target, ')
+          ..write('transcript: $transcript, ')
+          ..write('matched: $matched')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $CardEntriesTable cardEntries = $CardEntriesTable(this);
   late final $AnkiConfigEntriesTable ankiConfigEntries =
       $AnkiConfigEntriesTable(this);
+  late final $SttLogEntriesTable sttLogEntries = $SttLogEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -825,6 +1170,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     cardEntries,
     ankiConfigEntries,
+    sttLogEntries,
   ];
 }
 
@@ -1251,6 +1597,202 @@ typedef $$AnkiConfigEntriesTableProcessedTableManager =
       AnkiConfigRow,
       PrefetchHooks Function()
     >;
+typedef $$SttLogEntriesTableCreateCompanionBuilder =
+    SttLogEntriesCompanion Function({
+      Value<int> id,
+      required DateTime at,
+      required String target,
+      required String transcript,
+      required bool matched,
+    });
+typedef $$SttLogEntriesTableUpdateCompanionBuilder =
+    SttLogEntriesCompanion Function({
+      Value<int> id,
+      Value<DateTime> at,
+      Value<String> target,
+      Value<String> transcript,
+      Value<bool> matched,
+    });
+
+class $$SttLogEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $SttLogEntriesTable> {
+  $$SttLogEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get at => $composableBuilder(
+    column: $table.at,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get transcript => $composableBuilder(
+    column: $table.transcript,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get matched => $composableBuilder(
+    column: $table.matched,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SttLogEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SttLogEntriesTable> {
+  $$SttLogEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get at => $composableBuilder(
+    column: $table.at,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get target => $composableBuilder(
+    column: $table.target,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get transcript => $composableBuilder(
+    column: $table.transcript,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get matched => $composableBuilder(
+    column: $table.matched,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SttLogEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SttLogEntriesTable> {
+  $$SttLogEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get at =>
+      $composableBuilder(column: $table.at, builder: (column) => column);
+
+  GeneratedColumn<String> get target =>
+      $composableBuilder(column: $table.target, builder: (column) => column);
+
+  GeneratedColumn<String> get transcript => $composableBuilder(
+    column: $table.transcript,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get matched =>
+      $composableBuilder(column: $table.matched, builder: (column) => column);
+}
+
+class $$SttLogEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SttLogEntriesTable,
+          SttLogRow,
+          $$SttLogEntriesTableFilterComposer,
+          $$SttLogEntriesTableOrderingComposer,
+          $$SttLogEntriesTableAnnotationComposer,
+          $$SttLogEntriesTableCreateCompanionBuilder,
+          $$SttLogEntriesTableUpdateCompanionBuilder,
+          (
+            SttLogRow,
+            BaseReferences<_$AppDatabase, $SttLogEntriesTable, SttLogRow>,
+          ),
+          SttLogRow,
+          PrefetchHooks Function()
+        > {
+  $$SttLogEntriesTableTableManager(_$AppDatabase db, $SttLogEntriesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SttLogEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SttLogEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SttLogEntriesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> at = const Value.absent(),
+                Value<String> target = const Value.absent(),
+                Value<String> transcript = const Value.absent(),
+                Value<bool> matched = const Value.absent(),
+              }) => SttLogEntriesCompanion(
+                id: id,
+                at: at,
+                target: target,
+                transcript: transcript,
+                matched: matched,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required DateTime at,
+                required String target,
+                required String transcript,
+                required bool matched,
+              }) => SttLogEntriesCompanion.insert(
+                id: id,
+                at: at,
+                target: target,
+                transcript: transcript,
+                matched: matched,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SttLogEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SttLogEntriesTable,
+      SttLogRow,
+      $$SttLogEntriesTableFilterComposer,
+      $$SttLogEntriesTableOrderingComposer,
+      $$SttLogEntriesTableAnnotationComposer,
+      $$SttLogEntriesTableCreateCompanionBuilder,
+      $$SttLogEntriesTableUpdateCompanionBuilder,
+      (
+        SttLogRow,
+        BaseReferences<_$AppDatabase, $SttLogEntriesTable, SttLogRow>,
+      ),
+      SttLogRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1259,4 +1801,6 @@ class $AppDatabaseManager {
       $$CardEntriesTableTableManager(_db, _db.cardEntries);
   $$AnkiConfigEntriesTableTableManager get ankiConfigEntries =>
       $$AnkiConfigEntriesTableTableManager(_db, _db.ankiConfigEntries);
+  $$SttLogEntriesTableTableManager get sttLogEntries =>
+      $$SttLogEntriesTableTableManager(_db, _db.sttLogEntries);
 }

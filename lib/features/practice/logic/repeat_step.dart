@@ -74,6 +74,10 @@ final class RepeatStep {
   RepeatStep holdStarted() =>
       phase == RepeatPhase.awaitRepeat ? _to(RepeatPhase.listening) : this;
 
+  /// Thả mic mà không nghe được gì → chờ nhắc lại tiếp, không tính lần không khớp (R-CHAM-11).
+  RepeatStep heardNothing() =>
+      phase == RepeatPhase.listening ? _to(RepeatPhase.awaitRepeat) : this;
+
   /// Thả mic, có kết quả so khớp (R-NHAC-2).
   RepeatStep heard({required bool matched}) {
     if (phase != RepeatPhase.listening) return this;

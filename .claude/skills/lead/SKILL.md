@@ -82,7 +82,7 @@ dart tool/check.dart --changed && flutter analyze && flutter test -r failures-on
 | thẻ, từ, tầng, tốt nghiệp, lịch ôn, đến hạn | `cards` | `lib/features/cards/data/` (model `Card`, `CardRepository`); chuyển tầng / lịch ôn ở `practice/logic/grading.dart` |
 | Anki, đồng bộ, deck, ghép trường, từ mới mỗi ngày, interval 21 ngày | `anki` | `lib/features/anki/` (SPEC §3; R-VAO) — đồng bộ `logic/anki_sync.dart`, ghép trường `logic/field_mapper.dart`, AnkiDroid `data/android_anki_source.dart` + Kotlin `AnkiDroidChannel.kt`; khay Kết nối Anki `ui/anki_sheet.dart`, luồng `logic/anki_setup_notifier.dart` |
 | lưu trữ, cơ sở dữ liệu, drift | `db` | `lib/core/db/app_database.dart` (bảng), repository ở `features/*/data/` |
-| nhận giọng nói, speech-to-text, chấm, so từ đích, phát âm mẫu | `speech` | `lib/core/speech/` (SPEC §4; R-CHAM) — mới có lớp trừu tượng |
+| nhận giọng nói, speech-to-text, chấm, so từ đích, phát âm mẫu, log STT, Kuromoji | `speech` | `lib/core/speech/` (SPEC §4; R-CHAM; `decisions/0003-giong-noi.md`) — nhận giọng `stt_speech_recognizer.dart`, so khớp `morph_target_matcher.dart` + Kuromoji `android/.../MorphChannel.kt`, âm mẫu `tts_model_voice.dart`, log `stt_log_repository.dart` |
 | cài đặt, nút ba chấm, khay Cài đặt | `settings` | `lib/features/anki/ui/settings_sheet.dart` — khay trên Trang chủ, chỉ một dòng "Kết nối Anki" (thiết kế 2026-12-08.1) |
 | điều hướng, route, chuyển màn | `router` | `lib/app/router.dart` |
 | màu, chữ, theme, khoảng cách, kích thước | `theme` | `lib/core/theme/` |

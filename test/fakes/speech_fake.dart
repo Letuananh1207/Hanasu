@@ -22,8 +22,14 @@ final class FakeRecognizer implements SpeechRecognizer {
   /// Đặt vào để giữ kết quả nhận dạng lại (trạng thái "Đang nhận dạng…") đến khi hoàn thành.
   Completer<void>? gate;
 
+  /// Bắt đầu nghe lỗi (bị từ chối quyền micro, máy không có dịch vụ nhận giọng).
+  bool failStart = false;
+
   @override
-  Future<void> start() async => listening = true;
+  Future<void> start() async {
+    if (failStart) throw StateError('speech unavailable');
+    listening = true;
+  }
 
   @override
   Future<String> stop() async {
@@ -42,7 +48,7 @@ final class FakeRecognizer implements SpeechRecognizer {
 /// So khớp giả: có mặt chữ hoặc gốc đầu của từ đích (bỏ đuôi る) trong câu. Bộ thật so theo hình thái (đợt 2).
 final class FakeMatcher implements TargetMatcher {
   @override
-  MatchSpan? find(String transcript, {required String target, required String reading}) {
+  Future<MatchSpan?> find(String transcript, {required String target, required String reading}) async {
     for (final w in [target, target.substring(0, target.length - 1)]) {
       final i = transcript.indexOf(w);
       if (i >= 0) return (start: i, end: i + w.length);

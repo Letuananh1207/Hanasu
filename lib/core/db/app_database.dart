@@ -37,9 +37,19 @@ class AnkiConfigEntries extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Log văn bản speech-to-text (R-CHAM-10): mỗi lần nói một dòng, giữ 500 dòng mới nhất. Không lưu âm thanh.
+@DataClassName('SttLogRow')
+class SttLogEntries extends Table {
+  IntColumn get id => integer().autoIncrement()();
+  DateTimeColumn get at => dateTime()();
+  TextColumn get target => text()();
+  TextColumn get transcript => text()();
+  BoolColumn get matched => boolean()();
+}
+
 /// Cơ sở dữ liệu trên máy (quyết định `0002-luu-the-drift.md`). Bảng không chứa nghiệp vụ; repository của từng tính
 /// năng chuyển dòng ↔ model.
-@DriftDatabase(tables: [CardEntries, AnkiConfigEntries])
+@DriftDatabase(tables: [CardEntries, AnkiConfigEntries, SttLogEntries])
 final class AppDatabase extends _$AppDatabase {
   AppDatabase(super.executor);
 
@@ -47,8 +57,9 @@ final class AppDatabase extends _$AppDatabase {
   factory AppDatabase.onDevice() => AppDatabase(driftDatabase(name: 'hanasu'));
 
   /// Đổi cấu trúc bảng → tăng số này và thêm bước chuyển đổi ở [migration], kèm test cho dữ liệu cũ.
+  /// 1 → 2: thêm bảng log STT.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -58,6 +69,9 @@ final class AppDatabase extends _$AppDatabase {
             'card_entries_due_date',
             'CREATE INDEX card_entries_due_date ON card_entries (due_date)',
           ));
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) await m.createTable(sttLogEntries);
         },
       );
 }

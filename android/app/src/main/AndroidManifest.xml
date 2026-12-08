@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Đọc thẻ AnkiDroid (R-VAO-3) — lib/features/anki/data/android_anki_source.dart -->
     <uses-permission android:name="com.ichi2.anki.permission.READ_WRITE_DATABASE" />
+    <!-- Nhận giọng nói (speech_to_text). Chỉ giữ văn bản, không lưu âm thanh (R-CHAM-10). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <application
         android:label="hanasu"
         android:name="${applicationName}"
@@ -40,6 +42,13 @@
          In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
     <queries>
         <package android:name="com.ichi2.anki" />
+        <!-- Dịch vụ nhận giọng của máy (speech_to_text) và giọng đọc (flutter_tts). -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>

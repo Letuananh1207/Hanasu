@@ -84,6 +84,7 @@ final class PracticeViewState {
     this.hintsOpened = 0,
     this.hints,
     this.lastCard = false,
+    this.speechFaultOpen = false,
   }) : sessionDone = false;
 
   /// Hết phiên (SessionDone, R-PHIEN-2): header với tiến độ đầy + lời kết, nút về Trang chủ.
@@ -102,6 +103,7 @@ final class PracticeViewState {
       hintsOpened = 0,
       hints = null,
       lastCard = false,
+      speechFaultOpen = false,
       sessionDone = true;
 
   /// Tiến độ phiên, 0–1.
@@ -135,6 +137,10 @@ final class PracticeViewState {
 
   /// Kết quả đang hiện là của thẻ cuối phiên (SessionLastCard): mic tắt, không Gợi ý, tự chuyển sang hết phiên.
   final bool lastCard;
+
+  /// Khay lỗi cố định đang mở (MicDenied / MicBlocked / SttMissing, R-CHAM-11): đồng hồ tầng 2–3 tạm dừng.
+  /// Đóng bằng `PracticeNotifier.dismissSpeechFault`.
+  final bool speechFaultOpen;
 
   /// Hết phiên (SessionDone).
   final bool sessionDone;

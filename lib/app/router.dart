@@ -30,9 +30,8 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: AppRoutes.practice,
         builder: (context, state) => PracticeScreen(
-          onClose: () => context.canPop()
-              ? context.pop()
-              : context.go(AppRoutes.home),
+          onClose: () =>
+              context.canPop() ? context.pop() : context.go(AppRoutes.home),
         ),
       ),
     ],
