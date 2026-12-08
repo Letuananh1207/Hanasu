@@ -28,6 +28,7 @@ Tham số: $ARGUMENTS
 | Đặc tả màn / widget | `design/docs/screen_specs.md`, `design/docs/components.md` |
 | **Bộ icon** | artboard `design/source/Icons.dc.html` + `components.md` → Icon → `lib/core/widgets/app_icon.dart` (`AppIcons`, SVG chép nguyên path, `flutter_svg`) |
 | **Chuyển động** | artboard `design/source/Motion.dc.html` + `components.md` → Chuyển động + token `motion.*` → `lib/core/theme/app_motion.dart` (`AppMotion`), widget dùng chung `lib/core/widgets/motion.dart` |
+| **Bố cục** | artboard `design/source/Layout.dc.html` + `DESIGN.md` → Bố cục + `components.md` → Khung máy + token `size.safeTop` / `safeBottom` / `headerTop` / `contentTop` / `actionCenter` / `sheetTop` → `AppSizes` |
 | **Icon ứng dụng** | artboard `design/source/AppIcon.dc.html` + `screen_specs.md` → Icon ứng dụng → `flutter_launcher_icons`, `flutter_native_splash` |
 | Nguồn màn | `design/source/Main.dc.html` (Trang chủ) · `Practice.dc.html` (Luyện tầng 1) · `Timed.dc.html` (tầng 2–3) · `Sentence.dc.html` (kết quả đạt) — HTML/số đo là chuẩn; ảnh `design/screens/@3x/` chưa có |
 | Điều hướng | `design/docs/navigation.json` → `lib/app/router.dart` |
@@ -41,7 +42,7 @@ Cài đặt) → phiếu, không dựng tạm.
 
 ## Màn hình + hệ thống
 
-Thiết kế gồm màn hình **và** hai hệ thống đi kèm; áp màn nào cũng áp đúng hệ thống của nó:
+Thiết kế gồm màn hình **và** ba hệ thống đi kèm; áp màn nào cũng áp đúng hệ thống của nó:
 - **Icon**: chỉ qua `AppIcons` (path đúng `Icons.dc.html`, nét 1.8; dấu trong vòng 22 nét 2.5). Không `Icons.*` của
   Material, không gói icon ngoài, không SVG/emoji viết thẳng trong màn. Thiết kế thêm icon → thêm vào `AppIcons` trước.
   Màn cần icon mà `Icons` chưa có → phiếu, không tự vẽ.
@@ -49,7 +50,14 @@ Thiết kế gồm màn hình **và** hai hệ thống đi kèm; áp màn nào c
   thẳng trong màn); dùng widget có sẵn trong `motion.dart` trước khi viết cái mới. Mỗi chuyển động theo đúng ô trong
   `Motion` mà mục màn trỏ tới; tôn trọng giảm chuyển động (`MediaQuery.disableAnimations`) và chỉ rung máy ở các lúc
   `components.md` cho phép. Trạng thái đổi mà thiết kế chưa nói cách chuyển → phiếu, không tự chế hiệu ứng.
-- **Kiểm**: `kiem <Màn>` so cả icon (đúng `AppIcons`, đúng cỡ) và chuyển động (có / đúng ô / giảm chuyển động).
+- **Bố cục**: mọi màn trong `SafeArea` (thanh trạng thái / thanh home trên artboard là khung máy — không vẽ). Đề /
+  nội dung chính neo trên (`AppSizes.contentTop` dưới header), không `Center` cả cột; thứ hiện theo trạng thái mọc xuống
+  dưới đề. Nút chính đặt theo `AppSizes.actionCenterFromBottom` (tâm cách đáy màn 168), cùng chỗ trên mọi màn; nút phụ
+  dưới nó giữ chỗ 44 khi ẩn để nút chính không dịch. Khay cao từ `AppSizes.sheetTop`. Không số khoảng cách viết thẳng
+  thay cho các mốc này.
+- **Kiểm**: `kiem <Màn>` so cả icon (đúng `AppIcons`, đúng cỡ), chuyển động (có / đúng ô / giảm chuyển động) và bố cục
+  (không gì nằm dưới thanh trạng thái / thanh home; đề không nhảy khi trạng thái đổi; tâm nút chính đúng mốc — đo trên
+  máy thật hoặc widget test với `MediaQuery` có padding 47/34).
 
 ## Thiết kế trước, code sau
 
@@ -81,7 +89,7 @@ phiên `/ui-design`. Phần việc không dính giao diện → hỏi làm trư�
 1. **Lấy bản mới**: `git status` sạch phần code → `git pull`. Mục cần làm = mục trong `design/CHANGELOG.md` mới hơn
    `appliedVersion`. Xem file đổi thật bằng `git log --stat -- design/`. Không có mục mới → liệt kê phiếu `chờ thiết kế`
    / `đã vẽ` trong `docs/phieu_thiet_ke/`.
-2. **Chia loại** từng mục: token/chuỗi · icon · chuyển động · giao diện · luồng/luật · dữ liệu. Khoanh file:
+2. **Chia loại** từng mục: token/chuỗi · icon · chuyển động · bố cục · giao diện · luồng/luật · dữ liệu. Khoanh file:
    `dart .claude/skills/lead/scripts/impact.dart <tên màn/widget>`.
 3. **Đối chiếu sổ quy tắc** `docs/testing/quy_tac.md` với mục luồng/luật: khớp → làm; thiết kế đổi luật chưa có trong
    sổ → hỏi người dùng, chốt thì sửa sổ trước → test đỏ → code; thiết kế trái luật đã chốt → **không làm theo thiết
