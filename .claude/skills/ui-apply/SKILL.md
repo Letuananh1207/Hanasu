@@ -26,6 +26,9 @@ Tham số: $ARGUMENTS
 | **Tiến độ** | `docs/thiet_ke_da_ap.md` → `appliedVersion: <mã>` |
 | Token | `design/tokens/design_tokens.json` → `lib/core/theme/app_colors.dart` (`AppColors`), `app_text_styles.dart` (`AppTextStyles`, `AppFonts`), `app_spacing.dart` (`AppSpacing`, `AppRadius`, `AppSizes`) |
 | Đặc tả màn / widget | `design/docs/screen_specs.md`, `design/docs/components.md` |
+| **Bộ icon** | artboard `design/source/Icons.dc.html` + `components.md` → Icon → `lib/core/widgets/app_icon.dart` (`AppIcons`, SVG chép nguyên path, `flutter_svg`) |
+| **Chuyển động** | artboard `design/source/Motion.dc.html` + `components.md` → Chuyển động + token `motion.*` → `lib/core/theme/app_motion.dart` (`AppMotion`), widget dùng chung `lib/core/widgets/motion.dart` |
+| **Icon ứng dụng** | artboard `design/source/AppIcon.dc.html` + `screen_specs.md` → Icon ứng dụng → `flutter_launcher_icons`, `flutter_native_splash` |
 | Nguồn màn | `design/source/Main.dc.html` (Trang chủ) · `Practice.dc.html` (Luyện tầng 1) · `Timed.dc.html` (tầng 2–3) · `Sentence.dc.html` (kết quả đạt) — HTML/số đo là chuẩn; ảnh `design/screens/@3x/` chưa có |
 | Điều hướng | `design/docs/navigation.json` → `lib/app/router.dart` |
 | Chuỗi | `design/l10n/vi.arb` → `lib/l10n/app_vi.arb` (rồi `flutter gen-l10n`) |
@@ -35,6 +38,18 @@ Tham số: $ARGUMENTS
 Thiết kế gốc có sẵn (mục `2026-12-07.1`), **chưa áp vào code** (`appliedVersion: none`) — lần `/ui-apply` đầu tiên
 dựng Trang chủ và Luyện từ đầu. Trạng thái chưa có thiết kế (Đang nghe tầng 1, gợi ý đã mở, hết phiên,
 Cài đặt) → phiếu, không dựng tạm.
+
+## Màn hình + hệ thống
+
+Thiết kế gồm màn hình **và** hai hệ thống đi kèm; áp màn nào cũng áp đúng hệ thống của nó:
+- **Icon**: chỉ qua `AppIcons` (path đúng `Icons.dc.html`, nét 1.8; dấu trong vòng 22 nét 2.5). Không `Icons.*` của
+  Material, không gói icon ngoài, không SVG/emoji viết thẳng trong màn. Thiết kế thêm icon → thêm vào `AppIcons` trước.
+  Màn cần icon mà `Icons` chưa có → phiếu, không tự vẽ.
+- **Chuyển động**: thời lượng / đường cong chỉ qua `AppMotion` (không `Duration(milliseconds: …)`, không `Curves.*` viết
+  thẳng trong màn); dùng widget có sẵn trong `motion.dart` trước khi viết cái mới. Mỗi chuyển động theo đúng ô trong
+  `Motion` mà mục màn trỏ tới; tôn trọng giảm chuyển động (`MediaQuery.disableAnimations`) và chỉ rung máy ở các lúc
+  `components.md` cho phép. Trạng thái đổi mà thiết kế chưa nói cách chuyển → phiếu, không tự chế hiệu ứng.
+- **Kiểm**: `kiem <Màn>` so cả icon (đúng `AppIcons`, đúng cỡ) và chuyển động (có / đúng ô / giảm chuyển động).
 
 ## Thiết kế trước, code sau
 
@@ -49,6 +64,7 @@ Giao diện chưa có thiết kế → **không dựng tạm trong code**. Soạ
 ## Dán vào canvas
 - Màn / widget: …
 - Cần gì: …
+- Icon cần (nếu chưa có trong `Icons`): … · Chuyển động cần (trạng thái nào đổi, cần cách chuyển gì): …
 - Các trạng thái phải vẽ: đang tải · có dữ liệu · trống · lỗi · …
 - Luật phải theo: R-… (trích nguyên văn)
 - Chuỗi có sẵn: `<khoá>` = "…" · chuỗi mới cần: …
@@ -65,7 +81,7 @@ phiên `/ui-design`. Phần việc không dính giao diện → hỏi làm trư�
 1. **Lấy bản mới**: `git status` sạch phần code → `git pull`. Mục cần làm = mục trong `design/CHANGELOG.md` mới hơn
    `appliedVersion`. Xem file đổi thật bằng `git log --stat -- design/`. Không có mục mới → liệt kê phiếu `chờ thiết kế`
    / `đã vẽ` trong `docs/phieu_thiet_ke/`.
-2. **Chia loại** từng mục: token/chuỗi · giao diện · luồng/luật · dữ liệu. Khoanh file:
+2. **Chia loại** từng mục: token/chuỗi · icon · chuyển động · giao diện · luồng/luật · dữ liệu. Khoanh file:
    `dart .claude/skills/lead/scripts/impact.dart <tên màn/widget>`.
 3. **Đối chiếu sổ quy tắc** `docs/testing/quy_tac.md` với mục luồng/luật: khớp → làm; thiết kế đổi luật chưa có trong
    sổ → hỏi người dùng, chốt thì sửa sổ trước → test đỏ → code; thiết kế trái luật đã chốt → **không làm theo thiết
@@ -84,7 +100,7 @@ phiên `/ui-design`. Phần việc không dính giao diện → hỏi làm trư�
 ## `kiem <Màn>`
 
 Đọc mục đặc tả + nguồn HTML của màn, đọc màn trong code. Báo bảng `chỗ · thiết kế · code` (màu, chữ, khoảng cách, chuỗi,
-trạng thái thiếu). Không sửa.
+icon, chuyển động, trạng thái thiếu). Không sửa.
 
 ## Khi sửa quy tắc
 
