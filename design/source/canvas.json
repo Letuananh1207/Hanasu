@@ -499,6 +499,13 @@
       "w": 390,
       "h": 844,
       "title": "Luyện · trượt, đã chọn cách đọc → phát âm mẫu"
+    },
+    "Layout.dc.html": {
+      "x": 4080,
+      "y": 1224,
+      "w": 1280,
+      "h": 1100,
+      "title": "Hệ thống · vùng an toàn và lưới bố cục"
     }
   },
   "order": [
@@ -571,7 +578,8 @@
     "FailReadingChosen.dc.html",
     "AppIcon.dc.html",
     "Icons.dc.html",
-    "Motion.dc.html"
+    "Motion.dc.html",
+    "Layout.dc.html"
   ],
   "notes": {
     "t1": {
@@ -612,9 +620,9 @@
     "t6": {
       "x": 0,
       "y": 964,
-      "text": "Hệ thống · icon và hiệu ứng",
+      "text": "Hệ thống · icon, hiệu ứng, bố cục",
       "kind": "title1",
-      "maxW": 4000
+      "maxW": 5400
     },
     "t7": {
       "x": 22090,

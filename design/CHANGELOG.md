@@ -3,6 +3,26 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.10 · Hệ thống — vùng an toàn và lưới bố cục (mọi màn)
+
+- Loại: token · giao diện (bố cục)
+- Yêu cầu: người dùng ("chưa tính thanh trạng thái; chưa áp dụng quy luật thị giác để phần quan trọng nằm đúng nơi"),
+  không có phiếu. Quyết định: chuẩn chung hai nền (trên 47, dưới 34); áp toàn bộ màn.
+- Artboard mới: `Layout` (hàng Hệ thống, x 4080) — sơ đồ mốc + 6 luật.
+- Sửa 67 artboard màn:
+  - thêm thanh trạng thái + thanh home (khung máy); header từ y 51 (padding trên 20 → 51); khay cao từ y 59 (48 → 59);
+  - màn Luyện / trượt / gợi ý / hết phiên: đề bài **neo trên** (padding 80 28 24) thay vì căn giữa — thẻ kết quả mọc
+    xuống, đề không nhảy;
+  - tâm nút chính y 676 trên mọi màn: footer Luyện padding đáy 60 / 124 / 50 / 110 theo có Gợi ý / vòng thời gian;
+  - Trang chủ (`Main`, `Home*`): nút "Bắt đầu" / nút đen tách xuống footer, cùng chỗ với mic màn Luyện.
+  Không đổi chữ, màu, icon, chuyển động.
+- Token mới: `size.safeTop` 47, `size.safeBottom` 34, `size.headerTop` 4, `size.contentTop` 80, `size.actionCenter`
+  168. Đổi: `size.sheetTop` 48 → 59.
+- File: `source/canvas.json`, `source/Layout.dc.html`, 67 `source/*.dc.html`, `DESIGN.md` (Bố cục),
+  `docs/components.md` (Khung máy, khay cao), `docs/screen_specs.md` (Trang chủ, Luyện chung, trượt, khay cao),
+  `tokens/design_tokens.json`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.9 · Luyện — hỏi cách đọc lần đầu khi trượt
 
 - Loại: giao diện · chuỗi

@@ -47,6 +47,26 @@ File HTML từng màn hình nằm trong thư mục `design/` (mở bằng trình
 | Vùng chạm tối thiểu | 44 × 44 |
 | Lề ngang màn hình | 20–28 |
 
+## Bố cục (2026-12-08.10) · artboard `Layout`
+
+Khung 390 × 844; mọi artboard vẽ sẵn thanh trạng thái và thanh home để thấy chỗ thật.
+
+| Mốc | Giá trị | Ghi chú |
+| --- | --- | --- |
+| Vùng an toàn trên | 0–47 (`safeTop`) | không đặt chữ / nút; code dùng `SafeArea` |
+| Header | y 51–95 (cao 44, cách vùng an toàn 4) | Đóng / logo, tiến độ, ba chấm |
+| Đề bài | bắt đầu y 183 (`contentTop` 80 dưới header) | **neo cố định**, không căn giữa; nghĩa / tình huống quanh đường 1/3 (y 281) |
+| Thẻ kết quả, gợi ý | dưới đề, cách 28 | mọc xuống, đề không nhảy |
+| Vùng ngón cái | y 563–844 (1/3 dưới) | nút chính nằm đây |
+| Nút chính | tâm y 676 (`actionCenter` 168 từ đáy) | mic Luyện, "Bắt đầu" Trang chủ, nút đen khi không có mic — cùng một chỗ |
+| Nút phụ (Gợi ý) | cao 44 dưới nút chính | giữ chỗ khi ẩn để mic không dịch |
+| Vùng an toàn dưới | 810–844 (`safeBottom`) | đáy khay chừa đúng 34 |
+| Khay cao | từ y 59 (`sheetTop`) | khay con vẫn từ y 120 |
+
+Luật thị giác: (1) đề neo cố định, nội dung trạng thái mọc xuống dưới; (2) nút chính một chỗ trong vùng ngón cái;
+(3) mỗi màn một điểm nhấn — một khối đen đặc (nút chính) và một cỡ chữ lớn nhất; (4) đọc trên xuống: điều hướng → đề →
+kết quả → hành động; trạng thái ngắn ("Đang nghe…", báo nhẹ) ngay trên nút chính.
+
 ## Icon
 
 Nét mảnh (stroke 1.8, lưới 24; bộ đầy đủ ở `docs/components.md` → Icon), bo tròn đầu nét: mic, đóng (X), bóng đèn (gợi ý), dấu tích, ba chấm (cài đặt). Flutter: dùng đúng SVG của bộ icon (`design/source/Icons.dc.html`, tên `AppIcons.*`), không dùng gói icon có sẵn.

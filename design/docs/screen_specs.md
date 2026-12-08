@@ -5,11 +5,14 @@ Nguồn: `docs/SPEC.md` §1, `design/DESIGN.md`, `design/source/*.dc.html`. Khun
 ## Trang chủ (`Main`) · route `/`
 
 - Mục đích: số từ cần nói hôm nay + nút mic "Bắt đầu". **Không** thống kê, chuỗi ngày, thanh tab (SPEC §1, §7).
-- Header (padding 20/20/8): logo 32 × 32 bo 9, nền `textPrimary`, chữ 話 (`logo`) · "Hanasu" (`brand`) · nút ba chấm
+- Bố cục theo `Layout` (2026-12-08.10): thanh trạng thái 47, header y 51–95, nút chính tâm y 676.
+- Header (padding 51/20/8 — gồm `safeTop` 47 + 4): logo 32 × 32 bo 9, nền `textPrimary`, chữ 話 (`logo`) · "Hanasu" (`brand`) · nút ba chấm
   44 × 44 bo 12, icon 22 `textSecondary`, nhãn trợ năng "Cài đặt".
-- Giữa (padding ngang 32, dưới 80, gap 40): số từ (`count`, 64) + "từ để nói hôm nay" (`bodyLarge`), gap 8.
-- Nút mic 96, nền `textPrimary`, vòng ngoài 10 `surfaceMuted`, icon mic 34 → nhãn "Bắt đầu" (`button`), gap 14.
-  Bấm → Luyện.
+- Giữa (căn giữa vùng giữa header và footer, padding ngang 32, dưới 40, gap 40): số từ (`count`, 64) + "từ để nói hôm
+  nay" (`bodyLarge`), gap 8.
+- Footer (2026-12-08.10, tách khỏi phần giữa): nút mic 96, nền `textPrimary`, vòng ngoài 10 `surfaceMuted`, icon mic 34 →
+  nhãn "Bắt đầu" (`button`), gap 14; padding đáy 86 → **tâm mic y 676, trùng mic màn Luyện**. Bấm → Luyện. Các trạng
+  thái Trang chủ khác: nút chính (mic tắt, hoặc nút đen cao 52 với padding đáy 142) cũng ở footer, tâm y 676.
 - Chuỗi: `appTitle`, `homeCountLabel`, `homeStart`, `a11ySettings`.
 - Bấm ba chấm → khay **Cài đặt** (`Settings`, xem mục Cài đặt).
 ### Trạng thái trống / đồng bộ / chưa kết nối (2026-12-08.2)
@@ -35,9 +38,11 @@ dùng lại `homeCountLabel`, `homeStart`, `ankiTitle`, `ankiErrorTitle`, `ankiR
 
 ## Luyện (`Practice`, `Timed`, `Sentence`) · route `/practice`
 
-Chung: header (padding 20/20/8, gap 12): nút Đóng (X) 44 × 44 về Trang chủ · thanh tiến độ cao 4, nền `track`,
-phần đã làm `textPrimary`, bo `pill`, lề phải 16. Nội dung giữa: padding ngang 28, gap 12. Footer: padding 0 20 48,
-căn giữa. **Không** có nút Bỏ qua / Tiếp (SPEC §1).
+Chung: header (padding 51/20/8, gap 12): nút Đóng (X) 44 × 44 về Trang chủ · thanh tiến độ cao 4, nền `track`,
+phần đã làm `textPrimary`, bo `pill`, lề phải 16. Nội dung giữa (2026-12-08.10): **neo trên**, không căn giữa —
+padding 80 28 24 (đề bắt đầu y 183), gap 12 (28 khi có thẻ kết quả); thẻ kết quả / gợi ý mọc xuống dưới đề. Footer căn
+giữa, tâm mic luôn ở y 676: padding đáy 60 (mic + nút Gợi ý), 124 (mic, không Gợi ý), 50 (vòng thời gian + Gợi ý), 110
+(vòng thời gian, không Gợi ý); gap 20 (16 khi có vòng thời gian). Hết phiên: nút đen, padding đáy 142. **Không** có nút Bỏ qua / Tiếp (SPEC §1).
 
 | Trạng thái | Artboard | Nội dung |
 |---|---|---|
@@ -148,8 +153,8 @@ thẻ quay lại trong phiên), R-CHAM-8 (không Bỏ qua / Tiếp / tự đánh
 ("Tôi đã nói đúng"), R-NHAC-1…5 (bước nhắc lại), R-PHIEN-1, R-PHIEN-5 (chèn lại tối đa 2 lần), SPEC §7 (không điểm).
 Tự chạy hết chuỗi trạng thái, người học chỉ thao tác ở bước nhắc lại (hoặc bấm "Tôi đã nói đúng").
 
-Bố cục chung như `Sentence`: header giữ nguyên; `main` căn giữa, gap 28, padding 0 28 24 — khối đề bài giữ nguyên
-(gap 12) + **thẻ kết quả trượt**. Footer padding 0 20 48, căn giữa, gap 20 (16 khi có vòng thời gian). **Không** có
+Bố cục chung như `Sentence`: header giữ nguyên; `main` neo trên, gap 28, padding 80 28 24 — khối đề bài giữ nguyên
+(gap 12) + **thẻ kết quả trượt**. Footer căn giữa, tâm mic y 676 (xem Chung), gap 20 (16 khi có vòng thời gian). **Không** có
 nút "Gợi ý" sau khi trượt.
 
 Thẻ kết quả trượt (nền `surface`, bo `card` 20, padding 18, gap 12, nhãn trợ năng `a11yResult`):
@@ -281,7 +286,7 @@ Phiếu: `docs/phieu_thiet_ke/2026-12-08-phut-moi-ngay.md`. Luật: R-NGAN-1, R-
 Phiếu: `docs/phieu_thiet_ke/2026-12-08-tu-cho-vao-app.md` (mục 1, 2). Luật: R-VAO-2, R-VAO-7, R-VAO-8, R-VAO-9, SPEC §3, §7.
 Mở từ dòng "Từ chờ vào app" trong khay Cài đặt (`SettingsWords`).
 
-- Khung: khay cao như Kết nối Anki (từ y = 48, `scrim`, tay kéo, header tiêu đề `wordsTitle` + nút Đóng). Thân padding
+- Khung: khay cao như Kết nối Anki (từ y = 59, `scrim`, tay kéo, header tiêu đề `wordsTitle` + nút Đóng). Thân padding
   8 20 0, cuộn dọc.
 - **Tab** (`role=tablist`): nền `track`, bo `pill`, padding 4; 3 tab co theo chữ, cao 36, padding ngang 12, chữ 14/500:
   đang chọn nền `textPrimary` chữ `onPrimary`; chưa chọn nền trong suốt chữ `textSecondary`. Tab: `wordsTabQueue` "Đang
@@ -314,7 +319,7 @@ Mở từ khay Cài đặt (và sau này từ Trang chủ khi chưa kết nối 
 
 ### Khung chung
 
-- Lớp phủ như Cài đặt (Trang chủ + `scrim`). Khay từ y = 48 (`sheetTop`) tới đáy, nền `background`, bo trên `card` 20.
+- Lớp phủ như Cài đặt (Trang chủ + `scrim`). Khay từ y = 59 (`sheetTop`, 2026-12-08.10; trước là 48) tới đáy, nền `background`, bo trên `card` 20.
 - Tay kéo 36 × 4 như Cài đặt. Header (padding 4 8 8 20, space-between): cột (gap 2) tiêu đề `ankiTitle` (`brand`) +
   (tuỳ) dòng bước (`caption`): `ankiStepDecks` "Bước 1/2 · Chọn deck" / `ankiStepFields` "Bước 2/2 · Ghép trường" ·
   nút Đóng 44 × 44. Đóng giữa chừng → không lưu gì.

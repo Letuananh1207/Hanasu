@@ -51,7 +51,12 @@
     "badge":            { "value": 22,  "use": "vòng tròn dấu tích Đạt", "code": "AppSizes.badge" },
     "buttonHeight":     { "value": 52,  "use": "nút chính trong khay", "code": "AppSizes.buttonHeight" },
     "listRow":          { "value": 52,  "use": "cao tối thiểu dòng chọn deck/trường", "code": "AppSizes.listRow" },
-    "sheetTop":         { "value": 48,  "use": "khay cao: khoảng từ đỉnh màn", "code": "AppSizes.sheetTop" },
+    "sheetTop":         { "value": 59,  "use": "khay cao: khoảng từ đỉnh màn (safeTop + 12; trước 2026-12-08.10 là 48)", "code": "AppSizes.sheetTop" },
+    "safeTop":          { "value": 47,  "use": "vùng thanh trạng thái trên artboard; code dùng SafeArea / MediaQuery.padding.top", "code": "-" },
+    "safeBottom":       { "value": 34,  "use": "vùng thanh home / cử chỉ ở đáy; code dùng SafeArea", "code": "-" },
+    "headerTop":        { "value": 4,   "use": "khoảng từ mép dưới vùng an toàn trên tới header (header y 51–95 trên khung 390 × 844)", "code": "AppSizes.headerTop" },
+    "contentTop":       { "value": 80,  "use": "từ đáy header (y 103) tới đỉnh khối đề bài — đề neo ở y 183, không căn giữa", "code": "AppSizes.contentTop" },
+    "actionCenter":     { "value": 168, "use": "từ đáy màn (gồm safeBottom) tới tâm nút chính — tâm ở y 676 trên mọi màn", "code": "AppSizes.actionCenterFromBottom" },
     "sheetHandle":      { "value": "36x4", "use": "tay kéo khay", "code": "AppSizes.sheetHandleWidth / AppSizes.sheetHandleHeight" },
     "messageIcon":      { "value": 64,  "use": "vòng icon khối thông báo", "code": "AppSizes.messageIcon" },
     "iconStroke":       { "value": 1.8, "code": "-" }
