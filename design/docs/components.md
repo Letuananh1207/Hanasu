@@ -16,10 +16,10 @@ Nguồn: `design/source/*.dc.html`, `design/DESIGN.md`. Cột "Code" điền khi
 | Dấu Chưa đạt | vòng 22 `textPrimary`, gạch ngang trắng 14 nét 2.5 + "Chưa đạt" (`bodyStrong`); không màu. Biến thể **Đã ghi nhận**: dấu tích trắng thay gạch ngang | `badge`, `textPrimary`, `onPrimary` | Fail*, FailClaimed | — |
 | Nút chữ "Tôi đã nói đúng" | chữ `caption` (14, `textSecondary`), gạch chân cách 3, không nền/viền, cao 44; chỉ trên màn trượt (R-CHAM-9) | `touchMin`, `textSecondary` | FailTimeout, FailHints, FailModel, FailRepeat, FailRepeatMismatch | — |
 | Nút loa (nghe lại âm mẫu) | 44 × 44 bo `pill`, icon loa 22 nét 1.8; đang phát: nền `textPrimary`, icon `onPrimary`; nghỉ: nền `background`, viền 1 `border`; **không có giọng đọc**: nền `track`, icon loa gạch `textSecondary`, tắt | `touchMin`, `iconHeader`, `border` | Fail* | — |
-| Khay đáy (sheet) | phủ trên Trang chủ hoặc màn Luyện + `scrim`; nền `background`, bo trên `card` 20; tay kéo 36 × 4 `border`; header tiêu đề `brand` + (tuỳ) dòng phụ `caption` + nút Đóng 44; **thấp** (Cài đặt, cao theo nội dung) · **cao** (từ y = 59 tới đáy) · **con** (từ y = 120, phủ trên khay cao) | `scrim`, `card`, `sheetHandle`, `sheetTop` | Settings, SettingsMinutes*, SettingsWords, Words*, Anki*, MicDenied, MicBlocked, SttMissing, VoiceMissing | — |
+| Khay đáy (sheet) | phủ trên Trang chủ hoặc màn Luyện + `scrim`; nền `background`, bo trên `card` 20; tay kéo 36 × 4 `border`; header tiêu đề `brand` + (tuỳ) dòng phụ `caption` + nút Đóng 44; **thấp** (Cài đặt, cao theo nội dung) · **cao** (từ y = 59 tới đáy) · **con** (từ y = 120, phủ trên khay cao) | `scrim`, `card`, `sheetHandle`, `sheetTop` | Settings, SettingsMinutes*, SettingsWords, Words*, Anki*, MicDenied, MicBlocked, SttMissing, SttNotSelected, SttNoService, VoiceMissing | — |
 | Nút chính | cao 52, rộng hết khay (trong khay) hoặc **vừa chữ** padding ngang 28 (Trang chủ), bo `pill`, nền `textPrimary`, chữ `onPrimary` (`button`); tắt: nền `track`, chữ `textSecondary` | `buttonHeight`, `button` | Anki*, HomeNotConnected, HomeReadError, SessionDone | — |
 | Nút chữ | `caption` gạch chân cách 3, không nền/viền, cao 44 (cùng kiểu "Tôi đã nói đúng"); biến thể đậm 15/500 `textPrimary` ("Đổi deck") | `touchMin` | Fail*, Anki* | — |
-| Khối thông báo | căn giữa, gap 16: vòng icon 64 `surfaceMuted` + icon 28 · tiêu đề `situation` · mô tả `body` | `messageIcon` | AnkiNotInstalled, AnkiIos, AnkiPermission*, AnkiError, HomeNotConnected, HomeReadError, SessionDone (biến thể nền `textPrimary`, dấu tích trắng), Mic*, SttMissing, VoiceMissing | — |
+| Khối thông báo | căn giữa, gap 16: vòng icon 64 `surfaceMuted` + icon 28 · tiêu đề `situation` · mô tả `body` | `messageIcon` | AnkiNotInstalled, AnkiIos, AnkiPermission*, AnkiError, HomeNotConnected, HomeReadError, SessionDone (biến thể nền `textPrimary`, dấu tích trắng), Mic*, SttMissing, SttNotSelected, SttNoService, VoiceMissing | — |
 | Dòng chọn (checkbox tròn) | cao ≥ 52, gap 12, viền dưới `border`; ô tích tròn 22: chưa chọn (viền 1.5 `border`) · đã chọn (nền `textPrimary`, tích trắng) · gồm theo cha (nền `track`, tích `textSecondary`, tắt); thụt 34 cho deck con | `badge`, `listRow`, `s34` | AnkiDecks*, AnkiFieldPicker | — |
 | Ô chọn trường | nhãn `label` + nút cao ≥ 48 bo `field` 12 nền `surface` + chevron 18; trống / có giá trị / chip (chọn nhiều) / lỗi (viền 1.5 `textPrimary` + dòng lỗi) | `field`, `label` | AnkiMapping* | — |
 | Tab note type | cao 44 bo `pill`; chọn: nền `textPrimary`; chưa: viền `border` | `touchMin` | AnkiMappingMulti, AnkiMappingMissing | — |
@@ -31,7 +31,7 @@ Nguồn: `design/source/*.dc.html`, `design/DESIGN.md`. Cột "Code" điền khi
 | Khối cảnh báo | nền `surface`, bo 12, padding 12 14, icon cảnh báo 18 + chữ 14 | `field` | AnkiMappingMissing | — |
 | Vòng xoay tải | 32, nền `track` nét 3 + cung 1/4 `textPrimary` | `track` | AnkiLoading, HomeSyncing | — |
 | Dải báo lỗi đồng bộ | dưới đáy Trang chủ, cao ≥ 44, bo `field`, nền `surface`: icon cảnh báo 18 + chữ 14 + chevron 18; bấm được | `field`, `touchMin` | HomeSyncFailed | — |
-| Danh sách bước | `ol` đánh số, chữ 15 lh 1.5 `textPrimary`, gap 6, căn trái; tên mục cài đặt in 500 | — | MicBlocked, SttMissing, VoiceMissing | — |
+| Danh sách bước | `ol` đánh số, chữ 15 lh 1.5 `textPrimary`, gap 6, căn trái; tên mục cài đặt in 500 | — | MicBlocked, SttMissing, SttNotSelected, SttNoService, VoiceMissing | — |
 | Báo nhẹ trên mic | thay dòng `caption` trên mic trong 3 giây: icon sóng 16 + chữ 14/500 `textPrimary`, `role="status"` | — | PracticeNotHeard, TimedNotHeard, (FailRepeat) | — |
 | Logo | 32 × 32 bo 9, nền `textPrimary`, chữ 話 | `logo` | Main | — |
 
@@ -51,7 +51,7 @@ Ngoại lệ: dấu tích / gạch ngang 14 trong vòng 22 (`badge`) dùng nét 
 |---|---|---|---|
 | `mic` | mic | `Mic` | nút mic |
 | `micOff` | mic gạch | `MicOff` | MicDenied, MicBlocked |
-| `audioLines` | 5 vạch sóng | `AudioLines` | báo nhẹ "chưa nghe rõ", SttMissing |
+| `audioLines` | 5 vạch sóng | `AudioLines` | báo nhẹ "chưa nghe rõ", SttMissing, SttNotSelected, SttNoService |
 | `volume` | loa + 2 sóng | `Volume2` | nút loa nghe lại |
 | `volumeOff` | loa + × | `VolumeX` | không có giọng đọc |
 | `hint` | bóng đèn | `Lightbulb` | nút Gợi ý |

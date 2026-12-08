@@ -500,6 +500,20 @@
       "h": 844,
       "title": "Luyện · trượt, đã chọn cách đọc → phát âm mẫu"
     },
+    "SttNotSelected.dc.html": {
+      "x": 31490,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · máy chưa chọn dịch vụ nhận giọng nói"
+    },
+    "SttNoService.dc.html": {
+      "x": 31960,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · máy chưa có dịch vụ nhận giọng nói"
+    },
     "Layout.dc.html": {
       "x": 4080,
       "y": 1224,
@@ -576,6 +590,8 @@
     "FailReadingAsk.dc.html",
     "FailReadingAskTimed.dc.html",
     "FailReadingChosen.dc.html",
+    "SttNotSelected.dc.html",
+    "SttNoService.dc.html",
     "AppIcon.dc.html",
     "Icons.dc.html",
     "Motion.dc.html",

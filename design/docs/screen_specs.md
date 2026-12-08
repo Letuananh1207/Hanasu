@@ -131,6 +131,13 @@ Hai loại:
 | 1 | Vừa từ chối quyền micro (còn hỏi lại được) | `MicDenied` | icon mic gạch · `micDeniedTitle` · `micDeniedBody` · nút `micAllow` (gọi lại hộp thoại quyền của hệ điều hành) · `micLater`. Hiện khi giữ mic lần đầu bị từ chối. |
 | 2 | Từ chối hẳn ("không hỏi lại") | `MicBlocked` | icon mic gạch · `micBlockedTitle` · `micBlockedBody` · bước `micBlockedStep1…3` · nút `ankiOpenAppSettings` (mở cài đặt ứng dụng) · `micLater`. Quay lại app có quyền → khay tự đóng. |
 | 3 | Máy chưa có nhận giọng / gói tiếng Nhật | `SttMissing` | icon sóng âm · `sttMissingTitle` · `sttMissingBody` · bước `sttMissingStep1…3` · nút `sttOpenSettings` (mở cài đặt nhận giọng nói của máy) · `ankiRetry` (kiểm lại). **Kiểm khi bấm Bắt đầu** ở Trang chủ (khay hiện ngay khi vào Luyện, trước thẻ đầu); gặp giữa chừng cũng hiện khay này. |
+| 3a | Máy có dịch vụ nhận giọng nói nhưng **chưa chọn** cái nào (Android `voice_recognition_service` rỗng) | `SttNotSelected` (2026-12-08.11) | như `SttMissing`, chữ: `sttNotSelectedTitle` · `sttNotSelectedBody` · bước `sttNotSelectedStep1…3` (bước 2: "Google", "Trợ lý kỹ thuật số" in 500) · nút `sttOpenSettings` (mở trang chọn dịch vụ nhập giọng nói / trợ lý của máy) · `ankiRetry`. |
+| 3b | Máy **không có** dịch vụ nhận giọng nói nào | `SttNoService` (2026-12-08.11) | như `SttMissing`, chữ: `sttNoServiceTitle` · `sttNoServiceBody` · bước `sttNoServiceStep1…2` ("Google" in 500) · nút `sttOpenStore` (mở trang ứng dụng Google trên CH Play) · `ankiRetry`. |
+
+**Thứ tự kiểm nhận giọng (3b → 3a → 3)** — mỗi lần chỉ hiện khay của bước còn thiếu đầu tiên: không có dịch vụ nào →
+`SttNoService`; có nhưng chưa chọn → `SttNotSelected`; đã chọn mà chưa nhận được tiếng Nhật → `SttMissing`. Bấm
+`ankiRetry` / quay lại app → kiểm lại: còn thiếu bước sau thì **khay giữ nguyên, nội dung đổi** (chuyển động #11, mờ
+chéo `fast`); hết thiếu → khay đóng (#8). Mở / đóng khay: #8. Không icon mới (`audioLines`). Luật R-CHAM-13.
 | 4 | Không nghe được gì (văn bản rỗng, ồn, thả sớm) | `PracticeNotHeard` (tầng 1), `TimedNotHeard` (tầng 3) | dòng trên mic đổi thành **báo nhẹ** (`role="status"`): icon sóng 16 + chữ 14/500 `textPrimary`, gap 6 — tầng 1 `practiceNotHeard`, tầng 2–3 `practiceNotHeardShort`. Giữ 3 giây (hoặc tới lần giữ mic kế) rồi về dòng thường. Mic bật như chờ nói. Tầng 2–3: vòng thời gian **chạy tiếp** (chỉ lỗi thoáng qua; khay lỗi cố định thì tạm dừng, xem dưới bảng). Bước nhắc lại (`FailRepeat`) dùng cùng cách, chữ `practiceNotHeard`. |
 | 5 | Không có giọng đọc tiếng Nhật (âm mẫu khi trượt) | `FailNoVoice` | như `FailRepeat` (bỏ bước phát mẫu, vào thẳng chờ nhắc lại) nhưng nút loa **tắt**: nền `track`, icon loa gạch `textSecondary`, `aria-label` = `a11yNoVoice`. Cuối thẻ một hàng (viền trên `border`, cao ≥ 44, gap 8, chữ 14 `textSecondary`): icon loa gạch 16 + `noVoiceNote` + liên kết `noVoiceHowTo` (500, `textPrimary`, gạch chân) → khay `VoiceMissing`. Hàng này chỉ hiện ở **lần trượt đầu tiên trong phiên**; các lần sau chỉ có nút loa tắt. Dòng trên mic: `practiceReadThenRepeat`. |
 | 5b | Cách thêm giọng đọc | `VoiceMissing` | khay: icon loa · `voiceMissingTitle` · `voiceMissingBody` · bước `voiceMissingStep1…3` · nút `voiceOpenSettings` (mở cài đặt chuyển văn bản thành giọng nói) · `micLater`. |
@@ -142,7 +149,9 @@ trường hợp bị từ chối quyền micro / dịch vụ lỗi — phiên co
 
 Chuỗi mới: `micDeniedTitle`, `micDeniedBody`, `micAllow`, `micLater`, `micBlockedTitle`, `micBlockedBody`,
 `micBlockedStep1`, `micBlockedStep2`, `micBlockedStep3`, `sttMissingTitle`, `sttMissingBody`, `sttMissingStep1`,
-`sttMissingStep2`, `sttMissingStep3`, `sttOpenSettings`, `practiceNotHeard`, `practiceNotHeardShort`, `a11yNoVoice`,
+`sttMissingStep2`, `sttMissingStep3`, `sttOpenSettings`, (2026-12-08.11) `sttNotSelectedTitle`, `sttNotSelectedBody`,
+`sttNotSelectedStep1`, `sttNotSelectedStep2`, `sttNotSelectedStep3`, `sttNoServiceTitle`, `sttNoServiceBody`,
+`sttNoServiceStep1`, `sttNoServiceStep2`, `sttOpenStore`, `practiceNotHeard`, `practiceNotHeardShort`, `a11yNoVoice`,
 `noVoiceNote`, `noVoiceHowTo`, `practiceReadThenRepeat`, `voiceMissingTitle`, `voiceMissingBody`, `voiceMissingStep1`,
 `voiceMissingStep2`, `voiceMissingStep3`, `voiceOpenSettings`; dùng lại `ankiOpenAppSettings`, `ankiRetry`.
 

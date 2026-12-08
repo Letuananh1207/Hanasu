@@ -3,6 +3,24 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.11 · Luyện — khay nhận giọng khi máy chưa có / chưa chọn dịch vụ
+
+- Loại: giao diện · chuỗi · luồng
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-08-stt-chua-chon-dich-vu.md` (lỗi L-3). Luật: R-CHAM-13.
+- Quyết định (người dùng chốt): tách hai khay riêng, gọi đích danh Google.
+  - `SttNotSelected` — có dịch vụ nhưng chưa chọn: bước mở cài đặt → chọn Google (có máy ở mục "Trợ lý kỹ thuật số")
+    → quay lại; nút `sttOpenSettings`.
+  - `SttNoService` — không có dịch vụ nào: cài ứng dụng Google từ CH Play → quay lại, Thử lại; nút mới `sttOpenStore`.
+  - Thứ tự kiểm: không có dịch vụ → chưa chọn → chưa có tiếng Nhật (`SttMissing`); "Thử lại" còn thiếu bước sau thì
+    khay giữ nguyên, nội dung đổi (#11); hết thiếu → khay đóng (#8).
+- Icon: không mới (`audioLines`). Chuyển động: #8, #11 có sẵn. Bố cục: khung khay như `SttMissing`.
+- Chuỗi mới: `sttNotSelectedTitle`, `sttNotSelectedBody`, `sttNotSelectedStep1…3`, `sttNoServiceTitle`,
+  `sttNoServiceBody`, `sttNoServiceStep1…2`, `sttOpenStore`.
+- File: `source/canvas.json`, `source/SttNotSelected.dc.html`, `source/SttNoService.dc.html`,
+  `docs/screen_specs.md` (Lỗi micro, nhận giọng — 3a, 3b, thứ tự kiểm), `docs/components.md`, `docs/navigation.json`,
+  `l10n/vi.arb`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.10 · Hệ thống — vùng an toàn và lưới bố cục (mọi màn)
 
 - Loại: token · giao diện (bố cục)

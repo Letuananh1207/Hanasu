@@ -39,6 +39,8 @@
         "MicDenied",
         "MicBlocked",
         "SttMissing",
+        "SttNotSelected",
+        "SttNoService",
         "PracticeNotHeard",
         "TimedNotHeard",
         "FailNoVoice",
@@ -295,12 +297,22 @@
       "trigger": "bấm \"Bắt đầu\" khi máy không có dịch vụ / gói tiếng Nhật"
     },
     {
+      "from": "Trang chủ",
+      "to": "Luyện · khay nhận giọng (SttNoService / SttNotSelected)",
+      "trigger": "bấm \"Bắt đầu\" khi máy không có dịch vụ nhận giọng nói nào / có mà chưa chọn"
+    },
+    {
+      "from": "Luyện · khay nhận giọng (SttNoService → SttNotSelected → SttMissing)",
+      "to": "khay của bước còn thiếu kế tiếp",
+      "trigger": "bấm \"Thử lại\" / quay lại app, đã sửa bước này nhưng còn thiếu bước sau (nội dung khay đổi, #11)"
+    },
+    {
       "from": "Luyện · chờ nói / chờ nhắc lại",
       "to": "Luyện · khay micro (MicDenied / MicBlocked)",
       "trigger": "giữ mic, quyền micro bị từ chối / từ chối hẳn (R-CHAM-11)"
     },
     {
-      "from": "Luyện · khay lỗi (MicDenied / MicBlocked / SttMissing / VoiceMissing)",
+      "from": "Luyện · khay lỗi (MicDenied / MicBlocked / SttMissing / SttNotSelected / SttNoService / VoiceMissing)",
       "to": "Luyện · chờ nói",
       "trigger": "Đóng / \"Để sau\" / đã sửa xong"
     },
