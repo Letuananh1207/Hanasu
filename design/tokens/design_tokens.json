@@ -54,7 +54,7 @@
     "sheetTop":         { "value": 48,  "use": "khay cao: khoảng từ đỉnh màn", "code": "AppSizes.sheetTop" },
     "sheetHandle":      { "value": "36x4", "use": "tay kéo khay", "code": "AppSizes.sheetHandleWidth / AppSizes.sheetHandleHeight" },
     "messageIcon":      { "value": 64,  "use": "vòng icon khối thông báo", "code": "AppSizes.messageIcon" },
-    "iconStroke":       { "value": "1.7–1.8", "code": "-" }
+    "iconStroke":       { "value": 1.8, "code": "-" }
   },
   "spacing": {
     "s2":  { "value": 2,  "code": "AppSpacing.s2" },
@@ -82,5 +82,25 @@
     "field":      { "value": 12,  "use": "ô chọn trường, khối cảnh báo, ô icon dòng Cài đặt", "code": "AppRadius.field" },
     "card":       { "value": 20,  "use": "thẻ kết quả", "code": "AppRadius.card" },
     "pill":       { "value": 999, "use": "nút, thanh tiến độ, mic", "code": "AppRadius.pill" }
+  },
+  "motion": {
+    "fast":    { "value": "150ms", "use": "nhấn, mờ chữ, báo nhẹ, giảm chuyển động", "code": "AppMotion.fast" },
+    "base":    { "value": "250ms", "use": "chuyển thẻ, hiện kết quả, thanh tiến độ", "code": "AppMotion.base" },
+    "slow":    { "value": "300ms", "use": "khay đáy mở, chuyển màn", "code": "AppMotion.slow" },
+    "easeOut": { "value": "cubic-bezier(0.2, 0, 0, 1)", "use": "vào: chậm dần", "code": "AppMotion.easeOut" },
+    "easeIn":  { "value": "cubic-bezier(0.3, 0, 1, 1)", "use": "ra: nhanh dần", "code": "AppMotion.easeIn" },
+    "shift":   { "value": 8,  "use": "độ trượt khi mờ vào (màn, kết quả)", "code": "AppMotion.shift" },
+    "shiftCard": { "value": 16, "use": "độ trượt khi chuyển thẻ", "code": "AppMotion.shiftCard" }
+  },
+  "icon": {
+    "grid":   { "value": 24, "use": "lưới vẽ mọi icon", "code": "-" },
+    "stroke": { "value": 1.8, "use": "nét mọi icon (thay iconStroke 1.7–1.8)", "code": "-" },
+    "strokeBadge": { "value": 2.5, "use": "dấu tích / gạch ngang 14 trong vòng 22", "code": "-" },
+    "set": { "value": "mic, micOff, audioLines, volume, volumeOff, hint, close, more, check, minus, chevronRight, chevronDown, cards, sync, alert, lock, phone", "use": "17 icon, SVG trong design/source/Icons.dc.html", "code": "AppIcons.<tên>" }
+  },
+  "appIcon": {
+    "background": { "value": "#1A1A1A", "use": "nền icon ứng dụng (textPrimary)", "code": "-" },
+    "glyph":      { "value": "話 · Noto Sans JP 700 · #FFFFFF · cao 55% cạnh", "use": "lớp trước icon; adaptive Android trong vùng an toàn 66/108 dp", "code": "-" },
+    "splash":     { "value": "#FFFFFF", "use": "nền màn khởi động, icon ở giữa", "code": "-" }
   }
 }

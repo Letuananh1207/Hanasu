@@ -338,6 +338,27 @@
    "w": 390,
    "h": 844,
    "title": "Luyện · cách thêm giọng đọc tiếng Nhật (khay)"
+  },
+  "AppIcon.dc.html": {
+   "x": 0,
+   "y": 1224,
+   "w": 1280,
+   "h": 900,
+   "title": "Hệ thống · icon ứng dụng"
+  },
+  "Icons.dc.html": {
+   "x": 1360,
+   "y": 1224,
+   "w": 1280,
+   "h": 900,
+   "title": "Hệ thống · bộ icon"
+  },
+  "Motion.dc.html": {
+   "x": 2720,
+   "y": 1224,
+   "w": 1280,
+   "h": 1480,
+   "title": "Hệ thống · hiệu ứng chuyển động"
   }
  },
  "order": [
@@ -387,7 +408,10 @@
   "PracticeNotHeard.dc.html",
   "TimedNotHeard.dc.html",
   "FailNoVoice.dc.html",
-  "VoiceMissing.dc.html"
+  "VoiceMissing.dc.html",
+  "AppIcon.dc.html",
+  "Icons.dc.html",
+  "Motion.dc.html"
  ],
  "notes": {
   "t1": {
@@ -424,6 +448,13 @@
    "text": "Luyện · lỗi micro, nhận giọng, giọng đọc",
    "kind": "title1",
    "maxW": 3210
+  },
+  "t6": {
+   "x": 0,
+   "y": 964,
+   "text": "Hệ thống · icon và hiệu ứng",
+   "kind": "title1",
+   "maxW": 4000
   }
  },
  "designSystems": []

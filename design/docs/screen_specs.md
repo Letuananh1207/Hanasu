@@ -188,6 +188,17 @@ Chuyển: trượt → (ngay) phát âm mẫu → chờ nhắc lại → giữ m
 - không khớp lần 1 → `FailRepeatMismatch` → `FailRepeat`; không khớp lần 2 → chấp nhận → `FailDone` / `FailDoneLast`.
 Bấm "Tôi đã nói đúng" ở bất kỳ trạng thái có nút → `FailClaimed` → thẻ tiếp theo.
 
+## Icon ứng dụng và màn khởi động (`AppIcon`) · 2026-12-08.6
+
+- Icon: chữ 話 (Noto Sans JP 700, `onPrimary`, cao 55 % cạnh, căn giữa quang học) trên nền `textPrimary` — cùng logo ở
+  header Trang chủ. Không chữ Latin, không viền, không bóng. Bản gốc 1024 × 1024 trong `AppIcon`.
+- iOS: hình vuông, hệ thống tự bo góc. Android adaptive: lớp nền `#1A1A1A` kín 108 dp, lớp trước chữ 話 trong vùng an toàn
+  66 dp; **đơn sắc** (Android 13): chỉ hình chữ, hệ thống tô màu. Icon thông báo: hình chữ 話 trắng trong suốt nền.
+- Kiểm cỡ nhỏ 60 / 40 / 29 / 20 — chữ vẫn đọc được.
+- Màn khởi động: nền `background`, icon ~56 ở giữa, không chữ, không vòng xoay. Android 12+: API splash hệ thống với
+  cùng nền và icon. Xong → Trang chủ bằng chuyển động #1 (`docs/components.md` → Chuyển động).
+- Xuất file (phiên code): `flutter_launcher_icons` + `flutter_native_splash` từ một ảnh gốc 1024 dựng theo `AppIcon`.
+
 ## Cài đặt (`Settings`) · khay trên Trang chủ (2026-12-08.1)
 
 SPEC §1 (chỉ 2 màn) → Cài đặt **không** là màn thứ ba mà là khay đáy phủ trên Trang chủ.

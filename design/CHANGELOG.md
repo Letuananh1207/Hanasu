@@ -3,6 +3,23 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.6 · Hệ thống — icon ứng dụng, bộ icon, chuyển động
+
+- Loại: token · giao diện · luồng
+- Yêu cầu: người dùng ("icon và hiệu ứng, chuyên nghiệp và đơn giản"), không có phiếu.
+- Artboard mới (hàng "Hệ thống", y = 1224): `AppIcon` (icon ứng dụng theo nền tảng, cỡ nhỏ, màn khởi động), `Icons`
+  (17 icon `AppIcons.*`), `Motion` (10 chuyển động, rung máy, giảm chuyển động, những thứ không dùng).
+- Thống nhất icon trên 34 artboard cũ: nét 1.7 → 1.8 (ba chấm, bóng đèn); dấu tích `M5 12.5l4.5 4.5L19 7.5` →
+  `M5 12l5 5L19 7` (AnkiConnected, AnkiDecks, AnkiFieldPicker); icon cảnh báo 16 nét 2 → 1.8 (AnkiMappingMissing).
+  Không đổi bố cục, chữ, màu.
+- Token mới: `motion.fast`, `motion.base`, `motion.slow`, `motion.easeOut`, `motion.easeIn`, `motion.shift`,
+  `motion.shiftCard`; `icon.*`; `appIcon.*`. `size.iconStroke` = 1.8.
+- Chuỗi mới: không.
+- File: `source/canvas.json`, `source/{AppIcon,Icons,Motion}.dc.html`, 34 `source/*.dc.html` (nét icon),
+  `docs/components.md` (mục Icon, Chuyển động), `docs/screen_specs.md` (Icon ứng dụng và màn khởi động),
+  `docs/navigation.json`, `tokens/design_tokens.json`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.5 · Luyện — tạm dừng đồng hồ khi khay lỗi cố định đang mở
 
 - Loại: luồng/luật

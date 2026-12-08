@@ -31,6 +31,59 @@ Nguồn: `design/source/*.dc.html`, `design/DESIGN.md`. Cột "Code" điền khi
 | Báo nhẹ trên mic | thay dòng `caption` trên mic trong 3 giây: icon sóng 16 + chữ 14/500 `textPrimary`, `role="status"` | — | PracticeNotHeard, TimedNotHeard, (FailRepeat) | — |
 | Logo | 32 × 32 bo 9, nền `textPrimary`, chữ 話 | `logo` | Main | — |
 
-Icon: nét mảnh 1.7–1.8, đầu nét tròn — mic, đóng (X), bóng đèn, dấu tích, gạch ngang, loa, ba chấm, thẻ (hai thẻ chồng),
-khoá, điện thoại, cảnh báo (vòng tròn + chấm than), đồng bộ (hai mũi tên vòng), chevron phải / xuống, mic gạch, sóng âm (5 vạch), loa gạch (loa + dấu ×). Gợi ý cho Flutter: `lucide_icons`
-hoặc tự vẽ (DESIGN.md).
+## Icon (2026-12-08.6) · artboard `Icons`
+
+Một kiểu duy nhất: lưới 24, nét **1.8**, đầu và góc nét tròn, không tô, màu = màu chữ (`currentColor`). Cỡ: 16 (trong
+dòng chữ, báo nhẹ) · 18 (nút Gợi ý, chevron, khối cảnh báo) · 22 (header, nút loa) · 28 (khối thông báo) · 32–34 (mic).
+Ngoại lệ: dấu tích / gạch ngang 14 trong vòng 22 (`badge`) dùng nét 2.5.
+
+| `AppIcons.` | Hình | Gần với Lucide | Dùng ở |
+|---|---|---|---|
+| `mic` | mic | `Mic` | nút mic |
+| `micOff` | mic gạch | `MicOff` | MicDenied, MicBlocked |
+| `audioLines` | 5 vạch sóng | `AudioLines` | báo nhẹ "chưa nghe rõ", SttMissing |
+| `volume` | loa + 2 sóng | `Volume2` | nút loa nghe lại |
+| `volumeOff` | loa + × | `VolumeX` | không có giọng đọc |
+| `hint` | bóng đèn | `Lightbulb` | nút Gợi ý |
+| `close` | X | `X` | Đóng màn / khay |
+| `more` | ba chấm ngang | `Ellipsis` | Cài đặt |
+| `check` | dấu tích `M5 12l5 5L19 7` | `Check` | Đạt, đã chọn, Đã ghi nhận |
+| `minus` | gạch ngang | `Minus` | Chưa đạt |
+| `chevronRight` | › | `ChevronRight` | dòng mở tiếp |
+| `chevronDown` | ⌄ | `ChevronDown` | ô chọn trường |
+| `cards` | hai thẻ chồng | `Copy` | Anki, deck |
+| `sync` | hai mũi tên vòng | `RefreshCw` | đồng bộ lại |
+| `alert` | vòng tròn + chấm than | `CircleAlert` | lỗi, thiếu ô |
+| `lock` | khoá | `Lock` | quyền AnkiDroid |
+| `phone` | điện thoại | `Smartphone` | iOS chưa hỗ trợ |
+
+Đường nét SVG chuẩn nằm trong `design/source/Icons.dc.html`. Flutter: dùng đúng SVG này (vd. `flutter_svg`, tô theo
+màu chữ) thay vì gói icon có sẵn — Lucide trong Flutter nét 2, dày hơn thiết kế. Vòng xoay tải (32, nét 3) là widget
+riêng, không thuộc bộ icon.
+
+## Chuyển động (2026-12-08.6) · artboard `Motion`
+
+Token `motion.*` (`design/tokens/design_tokens.json`): `fast` 150 ms · `base` 250 ms · `slow` 300 ms · vào `easeOut`
+cubic-bezier(0.2, 0, 0, 1) · ra `easeIn` cubic-bezier(0.3, 0, 1, 1) · trượt `shift` 8 / `shiftCard` 16.
+
+| # | Chỗ | Chuyển động |
+|---|---|---|
+| 1 | Chuyển màn Trang chủ ↔ Luyện, màn khởi động → Trang chủ | mờ qua: màn cũ mờ 100 ms; màn mới mờ vào + trượt lên `shift` 200 ms `easeOut` |
+| 2 | Chuyển thẻ | đề cũ mờ + lùi trái `shiftCard` `fast` `easeIn`; đề mới vào từ phải `shiftCard` `base` `easeOut`; thanh tiến độ dài ra `base` |
+| 3 | Nhấn giữ mic | nhấn: scale 0.94 trong 100 ms; thả: về 1.0 `fast` |
+| 4 | Đang nghe | vòng ngoài co giãn tới `micRingListening` theo âm lượng thật, làm mượt 80 ms; im lặng = mức nhỏ nhất, không "thở" giả |
+| 5 | Vòng thời gian | tuyến tính theo giờ thật (3 s / 8 s), không easing, không đổi màu / nhấp nháy ở giây cuối |
+| 6 | Hiện kết quả | thẻ kết quả mờ vào + lên `shift`, `base` `easeOut`. Đạt: vòng `success` scale 0.6 → 1 trong 200 ms rồi vẽ dấu tích `fast`. Chưa đạt / Đã ghi nhận: chỉ mờ vào, không rung lắc |
+| 7 | Mở gợi ý | vạch xám mờ đi, chữ mờ vào tại chỗ 200 ms; thẻ gợi ý không đổi chiều cao |
+| 8 | Khay đáy | mở: trượt lên `slow` `easeOut`, `scrim` mờ vào 200 ms; đóng: trượt xuống 200 ms `easeIn`; kéo xuống quá 1/3 thì đóng |
+| 9 | Loa đang phát · đang tải | loa: hai sóng sáng lần lượt, chu kỳ 900 ms, chỉ khi đang phát; vòng xoay tải: 900 ms tuyến tính, chỉ hiện nếu chờ quá 400 ms |
+| 10 | Báo nhẹ trên mic | mờ chéo `fast`, giữ 3 s, mờ về 200 ms |
+
+**Giảm chuyển động** (cài đặt máy): bỏ mọi trượt / scale / vẽ dấu tích, chỉ mờ `fast`; vòng mic đang nghe giữ ở 22;
+vòng thời gian vẫn chạy (là thông tin).
+
+**Rung máy (haptic)** chỉ 3 lúc: bắt đầu nghe (nhẹ) · thả mic (nhẹ) · Đạt (thành công). Không rung khi trượt, chuyển
+thẻ, bấm nút khác.
+
+**Không dùng**: pháo hoa / sao / điểm bay / âm thanh mừng khi đạt (SPEC §7); rung lắc hay chữ đỏ khi trượt; nảy (spring
+vượt đích), xoay, lật thẻ 3D, parallax; mic "thở" khi im lặng; đổi màu vòng thời gian ở giây cuối.

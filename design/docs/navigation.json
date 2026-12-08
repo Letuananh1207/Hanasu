@@ -76,6 +76,11 @@
   ],
   "transitions": [
     {
+      "from": "Màn khởi động (AppIcon)",
+      "to": "Trang chủ",
+      "trigger": "khởi động xong; mờ qua (Motion #1)"
+    },
+    {
       "from": "Trang chủ",
       "to": "Luyện",
       "trigger": "bấm nút mic \"Bắt đầu\""

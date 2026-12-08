@@ -49,4 +49,4 @@ File HTML từng màn hình nằm trong thư mục `design/` (mở bằng trình
 
 ## Icon
 
-Nét mảnh (stroke 1.7–1.8), bo tròn đầu nét: mic, đóng (X), bóng đèn (gợi ý), dấu tích, ba chấm (cài đặt). Gợi ý cho Flutter: `lucide_icons` hoặc tự vẽ SVG.
+Nét mảnh (stroke 1.8, lưới 24; bộ đầy đủ ở `docs/components.md` → Icon), bo tròn đầu nét: mic, đóng (X), bóng đèn (gợi ý), dấu tích, ba chấm (cài đặt). Gợi ý cho Flutter: `lucide_icons` hoặc tự vẽ SVG.
