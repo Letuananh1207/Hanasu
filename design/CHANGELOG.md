@@ -3,6 +3,17 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.9 · Luyện — hỏi cách đọc lần đầu khi trượt
+
+- Loại: giao diện · chuỗi
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-08-hoi-cach-doc-khi-truot.md`. Luật: R-VAO-7, R-NHAC-1, R-CHAM-9.
+- Đề xuất thiết kế (người dùng chốt): hỏi ngay khi hiện trượt, trước khi phát âm mẫu; lúc hỏi không có nút loa, mic tắt,
+  "Tôi đã nói đúng" vẫn bấm được; chọn xong → phát mẫu → nhắc lại như cũ.
+- Artboard mới: `FailReadingAsk`, `FailReadingAskTimed`, `FailReadingChosen`.
+- Chuỗi mới: `practiceReadingNeededFail`. Icon mới: không. Chuyển động: không ô mới (#11, #9).
+- File: `source/canvas.json`, `source/FailReading*.dc.html`, `docs/screen_specs.md`, `docs/navigation.json`, `l10n/vi.arb`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.8 · Từ chờ vào app · chọn cách đọc · tầng 3 không tình huống
 
 - Loại: giao diện · chuỗi · token (icon)

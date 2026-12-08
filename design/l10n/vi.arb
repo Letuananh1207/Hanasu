@@ -298,5 +298,7 @@
   "practicePromptNoSituation": "Nói một câu có từ",
   "@practicePromptNoSituation": { "description": "Nhãn đề tầng 3 khi thẻ không có tình huống, dưới là nghĩa (TimedNoSituation*, R-CHAM-1)." },
   "practiceNeedSentence": "Nói thành câu, thêm vài từ nữa",
-  "@practiceNeedSentence": { "description": "Báo nhẹ trên mic khi mới nói mỗi từ đích, còn giờ (TimedNoSituationShort, R-CHAM-14)." }
+  "@practiceNeedSentence": { "description": "Báo nhẹ trên mic khi mới nói mỗi từ đích, còn giờ (TimedNoSituationShort, R-CHAM-14)." },
+  "practiceReadingNeededFail": "Chọn cách đọc để nghe âm mẫu",
+  "@practiceReadingNeededFail": { "description": "Dòng trên mic khi trượt và đang chờ chọn cách đọc, trước khi phát âm mẫu (FailReadingAsk*, R-VAO-7)." }
 }

@@ -204,6 +204,16 @@ Phiếu: `docs/phieu_thiet_ke/2026-12-08-tu-cho-vao-app.md` (mục 2). Luật: R
 - Chọn xong: hiện `practiceReadingSaved` "Đã lưu, lần sau không hỏi nữa" (`caption`) dưới hàng nút, dòng trên mic về
   `practiceNextCard` "Đang chuyển sang từ tiếp theo…" rồi chuyển thẻ như thường.
 - Chuyển động: đổi nút chọn #11; chuyển thẻ #2.
+- **Khi trượt** (`FailReading*`, 2026-12-08.9; phiếu `docs/phieu_thiet_ke/2026-12-08-hoi-cach-doc-khi-truot.md`): hỏi
+  **ngay khi hiện kết quả trượt, trước khi phát âm mẫu** (âm mẫu và câu nhắc lại phụ thuộc cách đọc). Thẻ trượt: từ đích
+  (không dòng cách đọc) · khối hỏi như trên · dòng "Chưa đạt" + "Tôi đã nói đúng".
+  - Đang hỏi: **không** có nút loa, chưa phát mẫu; mic tắt; dòng trên mic `practiceReadingNeededFail` "Chọn cách đọc để
+    nghe âm mẫu" (`caption` 500 `textPrimary`); "Tôi đã nói đúng" vẫn bấm được (R-CHAM-9) — bấm thì cách đọc chưa chọn,
+    hỏi lại ở lần sau. Không tự chuyển, không giới hạn giờ (R-NHAC-1).
+  - Chọn xong: `practiceReadingSaved` dưới hàng nút, nút loa hiện ở trạng thái đang phát, dòng trên mic
+    `practicePlayingModel` "Đang phát âm mẫu…" → tiếp luồng Kết quả trượt như cũ (`FailRepeat` → `FailDone`).
+  - Artboard: `FailReadingAsk` (tầng 1, 2 cách đọc), `FailReadingAskTimed` (tầng 2 hết giờ, 3 cách đọc), `FailReadingChosen`.
+  - Chuyển động: đổi nút chọn #11; nút loa hiện #11 rồi #9 (đang phát).
 
 ### Tầng 3, thẻ không có tình huống (`TimedNoSituation*`) · 2026-12-08.8
 

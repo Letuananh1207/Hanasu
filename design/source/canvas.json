@@ -478,6 +478,27 @@
       "w": 390,
       "h": 844,
       "title": "Luyện · tầng 3 không tình huống, mới nói mỗi từ"
+    },
+    "FailReadingAsk.dc.html": {
+      "x": 30080,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt, hỏi cách đọc trước âm mẫu"
+    },
+    "FailReadingAskTimed.dc.html": {
+      "x": 30550,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · hết giờ, hỏi cách đọc (3 cách)"
+    },
+    "FailReadingChosen.dc.html": {
+      "x": 31020,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt, đã chọn cách đọc → phát âm mẫu"
     }
   },
   "order": [
@@ -545,6 +566,9 @@
     "PracticeReadingChosen.dc.html",
     "TimedNoSituation.dc.html",
     "TimedNoSituationShort.dc.html",
+    "FailReadingAsk.dc.html",
+    "FailReadingAskTimed.dc.html",
+    "FailReadingChosen.dc.html",
     "AppIcon.dc.html",
     "Icons.dc.html",
     "Motion.dc.html"
@@ -605,6 +629,13 @@
       "text": "Từ chờ vào app · chọn cách đọc · tầng 3 không tình huống",
       "kind": "title1",
       "maxW": 6000
+    },
+    "t9": {
+      "x": 30080,
+      "y": -260,
+      "text": "Luyện · trượt, hỏi cách đọc lần đầu",
+      "kind": "title1",
+      "maxW": 1400
     }
   },
   "designSystems": []

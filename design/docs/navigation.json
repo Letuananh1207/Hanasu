@@ -46,7 +46,10 @@
         "PracticeReadingAsk",
         "PracticeReadingChosen",
         "TimedNoSituation",
-        "TimedNoSituationShort"
+        "TimedNoSituationShort",
+        "FailReadingAsk",
+        "FailReadingAskTimed",
+        "FailReadingChosen"
       ],
       "route": "/practice",
       "code": null
