@@ -210,7 +210,32 @@ SPEC §1 (chỉ 2 màn) → Cài đặt **không** là màn thứ ba mà là kha
   bo 12 nền `surfaceMuted` (icon thẻ 22) · cột (gap 2) `ankiTitle` (`button`, 16/500) + trạng thái (`caption`):
   `ankiStatusNotConnected` / `ankiStatusConnected` · chevron phải 20 `textSecondary`. Bấm → luồng **Kết nối Anki**.
 - Chuỗi: `settingsTitle`, `ankiTitle`, `ankiStatusNotConnected`, `ankiStatusConnected`, `a11yClose`.
-- Không thêm mục nào khác (thống kê, mục tiêu ngày… — SPEC §7).
+- Không thêm mục nào khác ngoài phần **Phút luyện mỗi ngày** bên dưới (không thống kê, mục tiêu ngày… — SPEC §7).
+
+### Phút luyện mỗi ngày (`SettingsMinutes*`) · 2026-12-08.7
+
+Phiếu: `docs/phieu_thiet_ke/2026-12-08-phut-moi-ngay.md`. Luật: R-NGAN-1, R-NGAN-2, R-NGAN-3, SPEC §6a, §7.
+
+- Vị trí: dưới dòng "Kết nối Anki", cách bằng đường kẻ 1 `border` (lề ngang 20, trên 8). Khối padding 20 20 4.
+- Câu hỏi `dailyMinutesQuestion` (`button`, 16/500).
+- Nhóm chọn một (radiogroup), cách câu hỏi 14: lưới 3 cột gap 8, sáu nút `dailyMinutesOption` cho 10 / 15 / 20 / 30 /
+  45 / 60. Nút cao 44 (`touchMin`), bo `pill`, chữ `button`; **đang chọn**: nền `textPrimary`, chữ `onPrimary`;
+  **chưa chọn**: nền `background`, viền 1 `border`, chữ `textPrimary`. Mặc định 20 (R-NGAN-1). Bấm là lưu ngay, không có
+  nút Lưu.
+- Dòng ước lượng (cách lưới 14, `caption`, lh 20, aria-live polite) — chỉ "≈ N từ mới mỗi ngày", **không** có
+  "Đợt 1 xong khoảng <ngày>" (người dùng bỏ nửa sau, 2026-12-08). N tính theo R-NGAN-2 với giá trị đang chọn:
+  - N ≥ 1 → `dailyMinutesEstimate`.
+  - N = 0 (thẻ đến hạn dùng hết ngân sách) → `dailyMinutesNoNew` "Chỉ đủ thời gian ôn từ đến hạn". Thẻ đến hạn vẫn hiện
+    đủ (R-NGAN-3) — không báo lỗi, không gợi ý tăng phút.
+  - Vừa đổi khác giá trị đang có hiệu lực hôm nay → thêm sau dòng ước lượng " · " + `dailyMinutesNextDay` "Áp dụng từ
+    ngày mai" (màu `textPrimary`). Chọn lại đúng giá trị đang có hiệu lực → bỏ phần này.
+  - Chưa kết nối Anki → **ẩn** dòng ước lượng (chưa có thẻ để tính); vẫn chọn phút được.
+- Artboard: `SettingsMinutes` (mặc định 20), `SettingsMinutesChanged` (vừa đổi sang 30), `SettingsMinutesNoNew`
+  (N = 0), `SettingsMinutesNoAnki` (chưa kết nối). Số N trên artboard là ví dụ.
+- Chuyển động: khay #8; đổi nút chọn và đổi chữ dòng ước lượng #11 (mờ chéo `fast`). Giảm chuyển động: giữ nguyên (đã
+  chỉ là mờ).
+- Chuỗi: `dailyMinutesQuestion`, `dailyMinutesOption`, `dailyMinutesEstimate`, `dailyMinutesNoNew`,
+  `dailyMinutesNextDay`.
 
 ## Kết nối Anki (`Anki*`) · khay cao trên Trang chủ (2026-12-08.1)
 

@@ -244,5 +244,15 @@
   "voiceMissingStep3": "Tải Tiếng Nhật (日本語)",
   "@voiceMissingStep3": { "description": "Bước 3 (VoiceMissing); tên ngôn ngữ in đậm." },
   "voiceOpenSettings": "Mở cài đặt giọng đọc",
-  "@voiceOpenSettings": { "description": "Nút chính mở cài đặt chuyển văn bản thành giọng nói (VoiceMissing)." }
+  "@voiceOpenSettings": { "description": "Nút chính mở cài đặt chuyển văn bản thành giọng nói (VoiceMissing)." },
+  "dailyMinutesQuestion": "Mỗi ngày bạn luyện được bao lâu?",
+  "@dailyMinutesQuestion": { "description": "Câu hỏi phần phút luyện mỗi ngày trong khay Cài đặt (SettingsMinutes*)." },
+  "dailyMinutesOption": "{n} phút",
+  "@dailyMinutesOption": { "description": "Nút chọn phút (10/15/20/30/45/60) trong khay Cài đặt.", "placeholders": { "n": { "type": "int" } } },
+  "dailyMinutesEstimate": "≈ {n} từ mới mỗi ngày",
+  "@dailyMinutesEstimate": { "description": "Dòng ước lượng dưới nút chọn phút khi N ≥ 1 (R-NGAN-2).", "placeholders": { "n": { "type": "int" } } },
+  "dailyMinutesNoNew": "Chỉ đủ thời gian ôn từ đến hạn",
+  "@dailyMinutesNoNew": { "description": "Dòng ước lượng khi N = 0 (SettingsMinutesNoNew)." },
+  "dailyMinutesNextDay": "Áp dụng từ ngày mai",
+  "@dailyMinutesNextDay": { "description": "Thêm sau dòng ước lượng khi vừa đổi số phút (R-NGAN-1, SettingsMinutesChanged)." }
 }

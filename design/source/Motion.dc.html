@@ -31,11 +31,13 @@ a{color:#1A1A1A;text-decoration:none}a:hover{color:#000}
 @keyframes hnWave2{0%,100%{opacity:.25}60%{opacity:1}}
 @keyframes hnSpin{to{transform:rotate(360deg)}}
 @keyframes hnToast{0%,10%{opacity:0}15%,70%{opacity:1}78%,100%{opacity:0}}
+@keyframes hnChipOff{0%,10%{background:#1A1A1A;color:#FFFFFF;border-color:#1A1A1A}14%,70%{background:#FFFFFF;color:#1A1A1A;border-color:#E7E7E4}74%,100%{background:#1A1A1A;color:#FFFFFF;border-color:#1A1A1A}}
+@keyframes hnChipOn{0%,10%{background:#FFFFFF;color:#1A1A1A;border-color:#E7E7E4}14%,70%{background:#1A1A1A;color:#FFFFFF;border-color:#1A1A1A}74%,100%{background:#FFFFFF;color:#1A1A1A;border-color:#E7E7E4}}
 @keyframes hnToastOut{0%,10%{opacity:1}15%,70%{opacity:0}78%,100%{opacity:1}}
 @media (prefers-reduced-motion: reduce){.hn-demo *{animation-duration:0s !important;animation-iteration-count:1 !important}}
 </style>
 </helmet>
-<div class="hn-demo" style="width: 1280px; height: 1480px; box-sizing: border-box; padding: 56px 64px; background: #FFFFFF; color: #1A1A1A; font-family: Inter, 'Noto Sans JP', system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
+<div class="hn-demo" style="width: 1280px; height: 1820px; box-sizing: border-box; padding: 56px 64px; background: #FFFFFF; color: #1A1A1A; font-family: Inter, 'Noto Sans JP', system-ui, sans-serif; display: flex; flex-direction: column; gap: 32px">
   <div style="display: flex; justify-content: space-between; gap: 48px; align-items: flex-start">
     <div style="display: flex; flex-direction: column; gap: 8px; max-width: 560px">
       <h1 style="margin: 0; font-size: 36px; font-weight: 600; letter-spacing: -0.02em">Hiệu ứng chuyển động</h1>
@@ -208,6 +210,24 @@ a{color:#1A1A1A;text-decoration:none}a:hover{color:#000}
       </div>
     </li>
 
+    <li style="display: flex; flex-direction: column; gap: 12px">
+      <div aria-hidden="true" style="height: 220px; border-radius: 20px; background: #F7F7F5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+        <div style="display: flex; gap: 8px">
+          <span style="height: 36px; width: 84px; border-radius: 999px; border: 1px solid #E7E7E4; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; background: #FFFFFF">15 phút</span>
+          <span style="height: 36px; width: 84px; border-radius: 999px; border: 1px solid #E7E7E4; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; background: #FFFFFF; animation: hnChipOff 4.5s linear infinite">20 phút</span>
+          <span style="height: 36px; width: 84px; border-radius: 999px; border: 1px solid #E7E7E4; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; background: #FFFFFF; animation: hnChipOn 4.5s linear infinite">30 phút</span>
+        </div>
+        <div style="position: relative; width: 280px; height: 20px; display: flex; justify-content: center; font-size: 13px">
+          <span style="position: absolute; color: #5F5F5F; animation: hnToastOut 4.5s cubic-bezier(.2,0,0,1) infinite">≈ 10 từ mới mỗi ngày</span>
+          <span style="position: absolute; color: #5F5F5F; white-space: nowrap; animation: hnToast 4.5s cubic-bezier(.2,0,0,1) infinite">≈ 18 từ mới mỗi ngày · <span style="color: #1A1A1A">Áp dụng từ ngày mai</span></span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 style="margin: 0; font-size: 15px; font-weight: 600">11 · Đổi lựa chọn trong khay</h2>
+        <p style="margin: 0; font-size: 14px; color: #5F5F5F; line-height: 1.5">Nút chọn phút đổi nền và chữ, dòng ước lượng đổi chữ: mờ chéo 150 ms. Không trượt, không bật; dòng ước lượng giữ chỗ để khay không nhảy chiều cao.</p>
+      </div>
+    </li>
+
     <li style="display: flex; flex-direction: column; gap: 12px; grid-column: span 2">
       <div style="height: 220px; box-sizing: border-box; border-radius: 20px; border: 1px solid #E7E7E4; padding: 20px 24px; display: flex; flex-direction: column; gap: 10px">
         <h2 style="margin: 0; font-size: 15px; font-weight: 600">Không dùng</h2>
@@ -227,7 +247,7 @@ a{color:#1A1A1A;text-decoration:none}a:hover{color:#000}
   </ul>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1480}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":1820}}'>
 class Component extends DCLogic {
 renderVals() { return {}; }
 }

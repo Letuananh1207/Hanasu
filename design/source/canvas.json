@@ -1,461 +1,500 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-07T09:00:00Z"
- },
- "title": "Giao diện app luyện nói từ vựng tiếng Nhật",
- "launch": {
-  "view": "canvas"
- },
- "pages": [],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Trang chủ"
+  "v": 3,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T09:00:00Z"
   },
-  "Practice.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · tầng 1, không giới hạn thời gian"
+  "title": "Giao diện app luyện nói từ vựng tiếng Nhật",
+  "launch": {
+    "view": "canvas"
   },
-  "Timed.dc.html": {
-   "x": 940,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · tầng 2–3, vòng thời gian quanh mic"
+  "pages": [],
+  "boards": {
+    "Main.dc.html": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Trang chủ"
+    },
+    "Practice.dc.html": {
+      "x": 470,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 1, không giới hạn thời gian"
+    },
+    "Timed.dc.html": {
+      "x": 940,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 2–3, vòng thời gian quanh mic"
+    },
+    "Sentence.dc.html": {
+      "x": 1410,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · kết quả (cùng màn hình)"
+    },
+    "FailTimeout.dc.html": {
+      "x": 1880,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt vì hết giờ (tầng 3)"
+    },
+    "FailHints.dc.html": {
+      "x": 2350,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt vì đã mở hết 3 gợi ý (tầng 1)"
+    },
+    "FailModel.dc.html": {
+      "x": 2820,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt, đang phát âm mẫu"
+    },
+    "FailRepeat.dc.html": {
+      "x": 3290,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt, chờ nhắc lại (chờ mãi, không giới hạn giờ)"
+    },
+    "FailRepeatListening.dc.html": {
+      "x": 3760,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt, đang nghe lần nhắc lại"
+    },
+    "FailDone.dc.html": {
+      "x": 4230,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt, nhắc xong → chuyển thẻ (lần 1–2 trong phiên)"
+    },
+    "FailRepeatMismatch.dc.html": {
+      "x": 4700,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt, nhắc lại chưa khớp lần 1 → phát mẫu lại"
+    },
+    "FailDoneLast.dc.html": {
+      "x": 5170,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt lần 3 trong phiên, nhắc xong → chuyển thẻ"
+    },
+    "FailClaimed.dc.html": {
+      "x": 5640,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · đã bấm \"Tôi đã nói đúng\" → chuyển thẻ"
+    },
+    "Settings.dc.html": {
+      "x": 6110,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Trang chủ · Cài đặt (khay từ nút ba chấm)"
+    },
+    "AnkiNotInstalled.dc.html": {
+      "x": 6580,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · chưa cài AnkiDroid (Android)"
+    },
+    "AnkiIos.dc.html": {
+      "x": 7050,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · iOS, chưa hỗ trợ"
+    },
+    "AnkiPermission.dc.html": {
+      "x": 7520,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · chưa cấp quyền đọc AnkiDroid"
+    },
+    "AnkiPermissionDenied.dc.html": {
+      "x": 7990,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · đã từ chối quyền"
+    },
+    "AnkiLoading.dc.html": {
+      "x": 8460,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · đang tải deck / note type"
+    },
+    "AnkiDecksEmpty.dc.html": {
+      "x": 8930,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · chọn deck, chưa chọn gì"
+    },
+    "AnkiDecks.dc.html": {
+      "x": 9400,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · chọn deck, đã chọn vài deck"
+    },
+    "AnkiMapping.dc.html": {
+      "x": 9870,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · ghép trường, một note type, đoán sẵn"
+    },
+    "AnkiMappingMulti.dc.html": {
+      "x": 10340,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · ghép trường, nhiều note type (tình huống từ nhiều trường)"
+    },
+    "AnkiMappingMissing.dc.html": {
+      "x": 10810,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · ghép trường, thiếu ô bắt buộc"
+    },
+    "AnkiFieldPicker.dc.html": {
+      "x": 11280,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · chọn trường cho Tình huống (chọn nhiều)"
+    },
+    "AnkiConnected.dc.html": {
+      "x": 11750,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · đã kết nối (xem lại, đổi deck, đổi cách ghép)"
+    },
+    "AnkiError.dc.html": {
+      "x": 12220,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Kết nối Anki · đọc AnkiDroid lỗi"
+    },
+    "HomeEmpty.dc.html": {
+      "x": 12690,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Trang chủ · 0 từ hôm nay"
+    },
+    "HomeSyncing.dc.html": {
+      "x": 13160,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Trang chủ · đang đồng bộ Anki lần đầu"
+    },
+    "HomeNotConnected.dc.html": {
+      "x": 13630,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Trang chủ · chưa kết nối Anki"
+    },
+    "HomeSyncFailed.dc.html": {
+      "x": 14100,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Trang chủ · không đọc được Anki (vẫn luyện từ đã có)"
+    },
+    "HomeReadError.dc.html": {
+      "x": 14570,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Trang chủ · không đọc được Anki, chưa có từ nào"
+    },
+    "PracticeListening.dc.html": {
+      "x": 15040,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 1, đang nghe (đang giữ mic)"
+    },
+    "PracticeRecognizing.dc.html": {
+      "x": 15510,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 1, vừa thả mic, đang nhận dạng"
+    },
+    "HintOne.dc.html": {
+      "x": 15980,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · gợi ý mở 1 mức (âm đầu)"
+    },
+    "HintTwo.dc.html": {
+      "x": 16450,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · gợi ý mở 2 mức (+ bộ kanji)"
+    },
+    "HintAll.dc.html": {
+      "x": 16920,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · đã mở hết 3 gợi ý (nút Gợi ý tắt)"
+    },
+    "HintTimed.dc.html": {
+      "x": 17390,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 3, gợi ý mở khi vòng thời gian đang chạy"
+    },
+    "SessionLastCard.dc.html": {
+      "x": 17860,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · vừa xong thẻ cuối của phiên"
+    },
+    "SessionDone.dc.html": {
+      "x": 18330,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · hết phiên (hết thẻ đến hạn)"
+    },
+    "MicDenied.dc.html": {
+      "x": 18800,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · lỗi micro: vừa từ chối quyền (còn hỏi lại được)"
+    },
+    "MicBlocked.dc.html": {
+      "x": 19270,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · lỗi micro: đã từ chối hẳn (chỉ còn cài đặt)"
+    },
+    "SttMissing.dc.html": {
+      "x": 19740,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · máy chưa nhận được giọng tiếng Nhật"
+    },
+    "PracticeNotHeard.dc.html": {
+      "x": 20210,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 1, không nghe được gì (báo nhẹ, không tính lần nói)"
+    },
+    "TimedNotHeard.dc.html": {
+      "x": 20680,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · tầng 3, không nghe được gì (đồng hồ chạy tiếp)"
+    },
+    "FailNoVoice.dc.html": {
+      "x": 21150,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · trượt, máy không có giọng đọc tiếng Nhật (bỏ âm mẫu, chờ nhắc lại)"
+    },
+    "VoiceMissing.dc.html": {
+      "x": 21620,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Luyện · cách thêm giọng đọc tiếng Nhật (khay)"
+    },
+    "AppIcon.dc.html": {
+      "x": 0,
+      "y": 1224,
+      "w": 1280,
+      "h": 900,
+      "title": "Hệ thống · icon ứng dụng"
+    },
+    "Icons.dc.html": {
+      "x": 1360,
+      "y": 1224,
+      "w": 1280,
+      "h": 900,
+      "title": "Hệ thống · bộ icon"
+    },
+    "Motion.dc.html": {
+      "x": 2720,
+      "y": 1224,
+      "w": 1280,
+      "h": 1820,
+      "title": "Hệ thống · hiệu ứng chuyển động"
+    },
+    "SettingsMinutes.dc.html": {
+      "x": 22090,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cài đặt · phút mỗi ngày (mặc định 20)"
+    },
+    "SettingsMinutesChanged.dc.html": {
+      "x": 22560,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cài đặt · vừa đổi sang 30 phút (áp dụng từ mai)"
+    },
+    "SettingsMinutesNoNew.dc.html": {
+      "x": 23030,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cài đặt · đến hạn nhiều, không còn chỗ từ mới"
+    },
+    "SettingsMinutesNoAnki.dc.html": {
+      "x": 23500,
+      "y": 0,
+      "w": 390,
+      "h": 844,
+      "title": "Cài đặt · chưa kết nối Anki (ẩn ước lượng)"
+    }
   },
-  "Sentence.dc.html": {
-   "x": 1410,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · kết quả (cùng màn hình)"
+  "order": [
+    "Main.dc.html",
+    "Practice.dc.html",
+    "Timed.dc.html",
+    "Sentence.dc.html",
+    "FailTimeout.dc.html",
+    "FailHints.dc.html",
+    "FailModel.dc.html",
+    "FailRepeat.dc.html",
+    "FailRepeatListening.dc.html",
+    "FailDone.dc.html",
+    "FailRepeatMismatch.dc.html",
+    "FailDoneLast.dc.html",
+    "FailClaimed.dc.html",
+    "Settings.dc.html",
+    "AnkiNotInstalled.dc.html",
+    "AnkiIos.dc.html",
+    "AnkiPermission.dc.html",
+    "AnkiPermissionDenied.dc.html",
+    "AnkiLoading.dc.html",
+    "AnkiDecksEmpty.dc.html",
+    "AnkiDecks.dc.html",
+    "AnkiMapping.dc.html",
+    "AnkiMappingMulti.dc.html",
+    "AnkiMappingMissing.dc.html",
+    "AnkiFieldPicker.dc.html",
+    "AnkiConnected.dc.html",
+    "AnkiError.dc.html",
+    "HomeEmpty.dc.html",
+    "HomeSyncing.dc.html",
+    "HomeNotConnected.dc.html",
+    "HomeSyncFailed.dc.html",
+    "HomeReadError.dc.html",
+    "PracticeListening.dc.html",
+    "PracticeRecognizing.dc.html",
+    "HintOne.dc.html",
+    "HintTwo.dc.html",
+    "HintAll.dc.html",
+    "HintTimed.dc.html",
+    "SessionLastCard.dc.html",
+    "SessionDone.dc.html",
+    "MicDenied.dc.html",
+    "MicBlocked.dc.html",
+    "SttMissing.dc.html",
+    "PracticeNotHeard.dc.html",
+    "TimedNotHeard.dc.html",
+    "FailNoVoice.dc.html",
+    "VoiceMissing.dc.html",
+    "SettingsMinutes.dc.html",
+    "SettingsMinutesChanged.dc.html",
+    "SettingsMinutesNoNew.dc.html",
+    "SettingsMinutesNoAnki.dc.html",
+    "AppIcon.dc.html",
+    "Icons.dc.html",
+    "Motion.dc.html"
+  ],
+  "notes": {
+    "t1": {
+      "x": 0,
+      "y": -260,
+      "text": "Hanasu · luyện nói từ vựng tiếng Nhật",
+      "kind": "title1",
+      "maxW": 1800
+    },
+    "t2": {
+      "x": 6110,
+      "y": -260,
+      "text": "Cài đặt · Kết nối Anki",
+      "kind": "title1",
+      "maxW": 6500
+    },
+    "t3": {
+      "x": 12690,
+      "y": -260,
+      "text": "Trang chủ · trống, đồng bộ, chưa kết nối",
+      "kind": "title1",
+      "maxW": 2270
+    },
+    "t4": {
+      "x": 15040,
+      "y": -260,
+      "text": "Luyện · đang nghe, gợi ý, hết phiên",
+      "kind": "title1",
+      "maxW": 3680
+    },
+    "t5": {
+      "x": 18800,
+      "y": -260,
+      "text": "Luyện · lỗi micro, nhận giọng, giọng đọc",
+      "kind": "title1",
+      "maxW": 3210
+    },
+    "t6": {
+      "x": 0,
+      "y": 964,
+      "text": "Hệ thống · icon và hiệu ứng",
+      "kind": "title1",
+      "maxW": 4000
+    },
+    "t7": {
+      "x": 22090,
+      "y": -260,
+      "text": "Cài đặt · phút luyện mỗi ngày",
+      "kind": "title1",
+      "maxW": 1800
+    }
   },
-  "FailTimeout.dc.html": {
-   "x": 1880,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt vì hết giờ (tầng 3)"
-  },
-  "FailHints.dc.html": {
-   "x": 2350,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt vì đã mở hết 3 gợi ý (tầng 1)"
-  },
-  "FailModel.dc.html": {
-   "x": 2820,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt, đang phát âm mẫu"
-  },
-  "FailRepeat.dc.html": {
-   "x": 3290,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt, chờ nhắc lại (chờ mãi, không giới hạn giờ)"
-  },
-  "FailRepeatListening.dc.html": {
-   "x": 3760,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt, đang nghe lần nhắc lại"
-  },
-  "FailDone.dc.html": {
-   "x": 4230,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt, nhắc xong → chuyển thẻ (lần 1–2 trong phiên)"
-  },
-  "FailRepeatMismatch.dc.html": {
-   "x": 4700,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt, nhắc lại chưa khớp lần 1 → phát mẫu lại"
-  },
-  "FailDoneLast.dc.html": {
-   "x": 5170,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt lần 3 trong phiên, nhắc xong → chuyển thẻ"
-  },
-  "FailClaimed.dc.html": {
-   "x": 5640,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · đã bấm \"Tôi đã nói đúng\" → chuyển thẻ"
-  },
-  "Settings.dc.html": {
-   "x": 6110,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Trang chủ · Cài đặt (khay từ nút ba chấm)"
-  },
-  "AnkiNotInstalled.dc.html": {
-   "x": 6580,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · chưa cài AnkiDroid (Android)"
-  },
-  "AnkiIos.dc.html": {
-   "x": 7050,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · iOS, chưa hỗ trợ"
-  },
-  "AnkiPermission.dc.html": {
-   "x": 7520,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · chưa cấp quyền đọc AnkiDroid"
-  },
-  "AnkiPermissionDenied.dc.html": {
-   "x": 7990,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · đã từ chối quyền"
-  },
-  "AnkiLoading.dc.html": {
-   "x": 8460,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · đang tải deck / note type"
-  },
-  "AnkiDecksEmpty.dc.html": {
-   "x": 8930,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · chọn deck, chưa chọn gì"
-  },
-  "AnkiDecks.dc.html": {
-   "x": 9400,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · chọn deck, đã chọn vài deck"
-  },
-  "AnkiMapping.dc.html": {
-   "x": 9870,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · ghép trường, một note type, đoán sẵn"
-  },
-  "AnkiMappingMulti.dc.html": {
-   "x": 10340,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · ghép trường, nhiều note type (tình huống từ nhiều trường)"
-  },
-  "AnkiMappingMissing.dc.html": {
-   "x": 10810,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · ghép trường, thiếu ô bắt buộc"
-  },
-  "AnkiFieldPicker.dc.html": {
-   "x": 11280,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · chọn trường cho Tình huống (chọn nhiều)"
-  },
-  "AnkiConnected.dc.html": {
-   "x": 11750,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · đã kết nối (xem lại, đổi deck, đổi cách ghép)"
-  },
-  "AnkiError.dc.html": {
-   "x": 12220,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Kết nối Anki · đọc AnkiDroid lỗi"
-  },
-  "HomeEmpty.dc.html": {
-   "x": 12690,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Trang chủ · 0 từ hôm nay"
-  },
-  "HomeSyncing.dc.html": {
-   "x": 13160,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Trang chủ · đang đồng bộ Anki lần đầu"
-  },
-  "HomeNotConnected.dc.html": {
-   "x": 13630,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Trang chủ · chưa kết nối Anki"
-  },
-  "HomeSyncFailed.dc.html": {
-   "x": 14100,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Trang chủ · không đọc được Anki (vẫn luyện từ đã có)"
-  },
-  "HomeReadError.dc.html": {
-   "x": 14570,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Trang chủ · không đọc được Anki, chưa có từ nào"
-  },
-  "PracticeListening.dc.html": {
-   "x": 15040,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · tầng 1, đang nghe (đang giữ mic)"
-  },
-  "PracticeRecognizing.dc.html": {
-   "x": 15510,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · tầng 1, vừa thả mic, đang nhận dạng"
-  },
-  "HintOne.dc.html": {
-   "x": 15980,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · gợi ý mở 1 mức (âm đầu)"
-  },
-  "HintTwo.dc.html": {
-   "x": 16450,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · gợi ý mở 2 mức (+ bộ kanji)"
-  },
-  "HintAll.dc.html": {
-   "x": 16920,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · đã mở hết 3 gợi ý (nút Gợi ý tắt)"
-  },
-  "HintTimed.dc.html": {
-   "x": 17390,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · tầng 3, gợi ý mở khi vòng thời gian đang chạy"
-  },
-  "SessionLastCard.dc.html": {
-   "x": 17860,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · vừa xong thẻ cuối của phiên"
-  },
-  "SessionDone.dc.html": {
-   "x": 18330,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · hết phiên (hết thẻ đến hạn)"
-  },
-  "MicDenied.dc.html": {
-   "x": 18800,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · lỗi micro: vừa từ chối quyền (còn hỏi lại được)"
-  },
-  "MicBlocked.dc.html": {
-   "x": 19270,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · lỗi micro: đã từ chối hẳn (chỉ còn cài đặt)"
-  },
-  "SttMissing.dc.html": {
-   "x": 19740,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · máy chưa nhận được giọng tiếng Nhật"
-  },
-  "PracticeNotHeard.dc.html": {
-   "x": 20210,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · tầng 1, không nghe được gì (báo nhẹ, không tính lần nói)"
-  },
-  "TimedNotHeard.dc.html": {
-   "x": 20680,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · tầng 3, không nghe được gì (đồng hồ chạy tiếp)"
-  },
-  "FailNoVoice.dc.html": {
-   "x": 21150,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · trượt, máy không có giọng đọc tiếng Nhật (bỏ âm mẫu, chờ nhắc lại)"
-  },
-  "VoiceMissing.dc.html": {
-   "x": 21620,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Luyện · cách thêm giọng đọc tiếng Nhật (khay)"
-  },
-  "AppIcon.dc.html": {
-   "x": 0,
-   "y": 1224,
-   "w": 1280,
-   "h": 900,
-   "title": "Hệ thống · icon ứng dụng"
-  },
-  "Icons.dc.html": {
-   "x": 1360,
-   "y": 1224,
-   "w": 1280,
-   "h": 900,
-   "title": "Hệ thống · bộ icon"
-  },
-  "Motion.dc.html": {
-   "x": 2720,
-   "y": 1224,
-   "w": 1280,
-   "h": 1480,
-   "title": "Hệ thống · hiệu ứng chuyển động"
-  }
- },
- "order": [
-  "Main.dc.html",
-  "Practice.dc.html",
-  "Timed.dc.html",
-  "Sentence.dc.html",
-  "FailTimeout.dc.html",
-  "FailHints.dc.html",
-  "FailModel.dc.html",
-  "FailRepeat.dc.html",
-  "FailRepeatListening.dc.html",
-  "FailDone.dc.html",
-  "FailRepeatMismatch.dc.html",
-  "FailDoneLast.dc.html",
-  "FailClaimed.dc.html",
-  "Settings.dc.html",
-  "AnkiNotInstalled.dc.html",
-  "AnkiIos.dc.html",
-  "AnkiPermission.dc.html",
-  "AnkiPermissionDenied.dc.html",
-  "AnkiLoading.dc.html",
-  "AnkiDecksEmpty.dc.html",
-  "AnkiDecks.dc.html",
-  "AnkiMapping.dc.html",
-  "AnkiMappingMulti.dc.html",
-  "AnkiMappingMissing.dc.html",
-  "AnkiFieldPicker.dc.html",
-  "AnkiConnected.dc.html",
-  "AnkiError.dc.html",
-  "HomeEmpty.dc.html",
-  "HomeSyncing.dc.html",
-  "HomeNotConnected.dc.html",
-  "HomeSyncFailed.dc.html",
-  "HomeReadError.dc.html",
-  "PracticeListening.dc.html",
-  "PracticeRecognizing.dc.html",
-  "HintOne.dc.html",
-  "HintTwo.dc.html",
-  "HintAll.dc.html",
-  "HintTimed.dc.html",
-  "SessionLastCard.dc.html",
-  "SessionDone.dc.html",
-  "MicDenied.dc.html",
-  "MicBlocked.dc.html",
-  "SttMissing.dc.html",
-  "PracticeNotHeard.dc.html",
-  "TimedNotHeard.dc.html",
-  "FailNoVoice.dc.html",
-  "VoiceMissing.dc.html",
-  "AppIcon.dc.html",
-  "Icons.dc.html",
-  "Motion.dc.html"
- ],
- "notes": {
-  "t1": {
-   "x": 0,
-   "y": -260,
-   "text": "Hanasu · luyện nói từ vựng tiếng Nhật",
-   "kind": "title1",
-   "maxW": 1800
-  },
-  "t2": {
-   "x": 6110,
-   "y": -260,
-   "text": "Cài đặt · Kết nối Anki",
-   "kind": "title1",
-   "maxW": 6500
-  },
-  "t3": {
-   "x": 12690,
-   "y": -260,
-   "text": "Trang chủ · trống, đồng bộ, chưa kết nối",
-   "kind": "title1",
-   "maxW": 2270
-  },
-  "t4": {
-   "x": 15040,
-   "y": -260,
-   "text": "Luyện · đang nghe, gợi ý, hết phiên",
-   "kind": "title1",
-   "maxW": 3680
-  },
-  "t5": {
-   "x": 18800,
-   "y": -260,
-   "text": "Luyện · lỗi micro, nhận giọng, giọng đọc",
-   "kind": "title1",
-   "maxW": 3210
-  },
-  "t6": {
-   "x": 0,
-   "y": 964,
-   "text": "Hệ thống · icon và hiệu ứng",
-   "kind": "title1",
-   "maxW": 4000
-  }
- },
- "designSystems": []
+  "designSystems": []
 }

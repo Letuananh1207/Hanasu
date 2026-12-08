@@ -3,6 +3,23 @@
 Mỗi mục một mã `<YYYY-MM-DD>.<n>`, mới nhất ở trên. Mỗi mục ghi: màn/widget, loại (token · chuỗi · giao diện ·
 luồng/luật · dữ liệu), phiếu đáp (nếu có), file đổi.
 
+## 2026-12-08.7 · Cài đặt — phút luyện mỗi ngày
+
+- Loại: giao diện · chuỗi
+- Phiếu đáp: `docs/phieu_thiet_ke/2026-12-08-phut-moi-ngay.md`. Luật: R-NGAN-1, R-NGAN-2, R-NGAN-3.
+- Artboard mới: `SettingsMinutes`, `SettingsMinutesChanged`, `SettingsMinutesNoNew`, `SettingsMinutesNoAnki` (nhóm
+  "Cài đặt · phút luyện mỗi ngày"). Khay Cài đặt thêm câu hỏi + 6 nút chọn phút + dòng ước lượng.
+- Quyết định (người dùng): dòng ước lượng chỉ "≈ N từ mới mỗi ngày", bỏ "Đợt 1 xong khoảng <ngày>" — SPEC §6a còn ghi
+  nửa sau, phiên code cần sửa SPEC cho khớp.
+- Đề xuất thiết kế: vừa đổi → thêm "Áp dụng từ ngày mai"; N = 0 → "Chỉ đủ thời gian ôn từ đến hạn"; chưa kết nối Anki →
+  ẩn dòng ước lượng.
+- Chuyển động mới: #11 (mờ chéo `fast` khi đổi lựa chọn trong khay). Icon mới: không. Token mới: không.
+- Chuỗi mới: `dailyMinutesQuestion`, `dailyMinutesOption`, `dailyMinutesEstimate`, `dailyMinutesNoNew`,
+  `dailyMinutesNextDay`.
+- File: `source/canvas.json`, `source/SettingsMinutes*.dc.html`, `source/Motion.dc.html` (ô 11), `docs/screen_specs.md`, `docs/components.md`,
+  `docs/navigation.json`, `l10n/vi.arb`.
+- Ảnh màn: chưa có ảnh.
+
 ## 2026-12-08.6 · Hệ thống — icon ứng dụng, bộ icon, chuyển động
 
 - Loại: token · giao diện · luồng
